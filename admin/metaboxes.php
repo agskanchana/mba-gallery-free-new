@@ -216,8 +216,8 @@ function medbeafgallery_image_pairs_metabox($post) {
         ?>
         <p class="description medbeafgallery-pro-hint">
             <span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
-            <?php esc_html_e('More angles per case, case details and dated progress photos come with the Pro add-on.', 'medical-before-after-gallery'); ?>
-            <a href="<?php echo esc_url(admin_url('admin.php?page=medbeafgallery-gallery-pro-features')); ?>"><?php esc_html_e('See Pro features', 'medical-before-after-gallery'); ?></a>
+            <?php esc_html_e('The Pro add-on has a phone app that lines up the after photo with the before photo for you.', 'medical-before-after-gallery'); ?>
+            <a href="<?php echo esc_url(admin_url('admin.php?page=' . MEDBEAFGALLERY_PHOTO_APP_PAGE)); ?>"><?php esc_html_e('See the photo app', 'medical-before-after-gallery'); ?></a>
         </p>
         <?php endif; ?>
     </div>

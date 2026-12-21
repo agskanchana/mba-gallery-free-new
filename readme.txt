@@ -4,7 +4,7 @@ Tags: before-after, medical, gallery, comparison, healthcare
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://buymeacoffee.com/wpplugindev
@@ -41,6 +41,7 @@ https://www.youtube.com/watch?v=LHW8qlbSHco
 
 The optional [Pro add-on](https://medicalbeforeaftergallery.com/) adds:
 
+* **A photo app for your phone** that lines up the after photo with the before photo: it tells you to step closer, move or turn, and both photos get the same frame. It runs from your own website (https needed), works without a connection, accepts a before photo you already have, and does the matching on the phone; no photo goes to an AI company. In plans with the photo app
 * Unlimited cases and categories, multiple photo pairs (angles) per case
 * Case filters (age, gender, procedure and your own), search, sort, filter by doctor, shareable links
 * A live map: visitors point at the face, body or smile and the results appear beside it
@@ -52,7 +53,7 @@ The optional [Pro add-on](https://medicalbeforeaftergallery.com/) adds:
 * Single-case embed for procedure pages and blog posts, in side-by-side, stacked or compact card layouts, and a category carousel embed
 * Progress timeline with real, dated photos (6 weeks, 3 months, 1 year…), in every case window and in the single-case embed
 * "Find by area" body and face map, and "Help me choose" guided search
-* Ghost camera for matching after photos, a photo line-up tool, and transformation reels for social media
+* A photo line-up tool for photos you already have, and short before-and-after videos for social media
 * Watermarks that never touch your original photos, a sensitive-content notice, annotations with a "What to notice" tour
 * Live design preview, a setup wizard and a ready-to-publish checklist
 
@@ -134,6 +135,11 @@ They are kept, unless you tick "Also delete all cases, categories and their imag
 
 == Changelog ==
 
+= 1.6.0 =
+* Added: a "Photo App (Pro)" page that shows how the Pro add-on's phone app matches after photos to before photos
+* Changed: a shorter Pro Features page with pictures and one comparison table
+* Changed: plans and prices are only on the website, so an installed plugin never shows an old one
+
 = 1.5.1 =
 * Security: a user who can write posts (Contributor or higher) could make the gallery run a script through the `default_category` shortcode option
 * Privacy: photos of draft, deleted and password-protected cases, and photos you replaced, no longer appear in WordPress's public media list (`/wp-json/wp/v2/media`) or on attachment pages. Photos your gallery shows, and what your team sees in the Media Library, are unchanged
@@ -205,6 +211,9 @@ They are kept, unless you tick "Also delete all cases, categories and their imag
 * Optimized image loading performance
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+Shows what the Pro add-on's new photo app does. Coming from 1.5.0 or older, this also brings the security and privacy fixes of 1.5.1.
 
 = 1.5.1 =
 Security and privacy update: closes a script-injection hole open to users who can write posts, and keeps photos of unpublished cases out of WordPress's public media list. Please update.

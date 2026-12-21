@@ -776,7 +776,7 @@ function medbeafgallery_cs_enqueue($hook_suffix) {
         return;
     }
 
-    $version = defined('MEDBEAFGALLERY_VERSION') ? MEDBEAFGALLERY_VERSION : '1.5.1';
+    $version = defined('MEDBEAFGALLERY_VERSION') ? MEDBEAFGALLERY_VERSION : '1.6.0';
     $base    = plugin_dir_url(__FILE__);
 
     wp_enqueue_style('medbeafgallery-cases-manager', $base . 'css/cases-manager.css', array('dashicons'), $version);
@@ -1140,7 +1140,7 @@ function medbeafgallery_cases_manager_page() {
     $results = medbeafgallery_cs_results($state, $counts);
     $state['paged'] = $results['paged'];
     $usage   = medbeafgallery_cs_usage();
-    $upgrade = 'https://medicalbeforeaftergallery.com/';
+    $upgrade = medbeafgallery_pro_pricing_url();
     $add_url = admin_url('post-new.php?post_type=medbeafgallery_case');
     $can_add = current_user_can(medbeafgallery_cs_cap('create_posts'));
 

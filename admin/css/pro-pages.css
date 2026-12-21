@@ -1,0 +1,271 @@
+/* "Photo App (Pro)" and "Pro Features" (admin/pro-pages.php) */
+.medbeafgallery-pp {
+    --pp-soft: #50575e;
+    --pp-line: #dcdcde;
+    --pp-accent: #0f766e;
+    max-width: 1160px;
+    color: #1d2327;
+}
+
+.medbeafgallery-pp h1.medbeafgallery-pp-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0 6px;
+}
+
+.medbeafgallery-pp-tag {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #d7efec;
+    color: #0b4f4a;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.medbeafgallery-pp h2 {
+    margin: 34px 0 12px;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.medbeafgallery-pp h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+}
+
+.medbeafgallery-pp p,
+.medbeafgallery-pp li {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.medbeafgallery-pp .medbeafgallery-pp-lead {
+    max-width: 68ch;
+    font-size: 16px;
+}
+
+.medbeafgallery-pp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 0;
+}
+
+/* The app */
+.medbeafgallery-pp-hero {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) auto;
+    gap: 40px;
+    align-items: center;
+    margin: 20px 0 0;
+    padding: 36px 40px;
+    border: 1px solid var(--pp-line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.medbeafgallery-pp .medbeafgallery-pp-hero h2 {
+    margin-top: 0;
+    font-size: 26px;
+}
+
+.medbeafgallery-pp-phones {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+}
+
+.medbeafgallery-pp-phone {
+    width: 176px;
+    margin: 0;
+    text-align: center;
+}
+
+.medbeafgallery-pp-phone img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    border: 6px solid #14181b;
+    border-radius: 26px;
+    background: #14181b;
+}
+
+.medbeafgallery-pp-phone figcaption {
+    margin-top: 10px;
+    color: var(--pp-soft);
+    font-size: 13px;
+}
+
+.medbeafgallery-pp-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: pp-step;
+}
+
+.medbeafgallery-pp-steps li {
+    counter-increment: pp-step;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 2px solid var(--pp-accent);
+}
+
+.medbeafgallery-pp-steps h3::before {
+    content: counter(pp-step) ". ";
+}
+
+.medbeafgallery-pp-steps p,
+.medbeafgallery-pp-facts p {
+    margin: 0;
+    color: var(--pp-soft);
+}
+
+.medbeafgallery-pp-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 40px;
+    margin: 0;
+}
+
+.medbeafgallery-pp-facts li {
+    display: flex;
+    gap: 14px;
+    margin: 0;
+}
+
+.medbeafgallery-pp-facts .dashicons {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    color: var(--pp-accent);
+    font-size: 24px;
+}
+
+.medbeafgallery-pp .medbeafgallery-pp-note {
+    margin-top: 26px;
+    color: var(--pp-soft);
+    font-size: 13px;
+}
+
+/* Pro Features */
+.medbeafgallery-pp-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.medbeafgallery-pp-group {
+    overflow: hidden;
+    border: 1px solid var(--pp-line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.medbeafgallery-pp-group img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--pp-line);
+}
+
+.medbeafgallery-pp-group > div {
+    padding: 22px 26px 18px;
+}
+
+.medbeafgallery-pp .medbeafgallery-pp-group h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.medbeafgallery-pp-group ul {
+    margin: 0 0 0 18px;
+    list-style: disc;
+}
+
+.medbeafgallery-pp-table {
+    max-width: 860px;
+}
+
+.medbeafgallery-pp-table th,
+.medbeafgallery-pp-table td {
+    padding: 11px 14px;
+    font-size: 14px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.medbeafgallery-pp-table tbody th {
+    font-weight: 400;
+}
+
+.medbeafgallery-pp-table .dashicons-yes {
+    color: var(--pp-accent);
+}
+
+.medbeafgallery-pp-table .dashicons-minus {
+    color: #787c82;
+}
+
+.medbeafgallery-pp-reviews {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.medbeafgallery-pp-reviews blockquote {
+    margin: 0;
+    padding-left: 16px;
+    border-left: 3px solid var(--pp-line);
+}
+
+.medbeafgallery-pp-reviews p {
+    margin: 0 0 8px;
+}
+
+@media (max-width: 1180px) {
+    .medbeafgallery-pp-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .medbeafgallery-pp-phones {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 782px) {
+    .medbeafgallery-pp-hero {
+        padding: 24px 20px;
+    }
+
+    .medbeafgallery-pp-steps,
+    .medbeafgallery-pp-facts,
+    .medbeafgallery-pp-groups,
+    .medbeafgallery-pp-reviews {
+        grid-template-columns: 1fr;
+    }
+
+    .medbeafgallery-pp-phones {
+        gap: 10px;
+    }
+
+    .medbeafgallery-pp-phone {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        max-width: 190px;
+    }
+
+    .medbeafgallery-pp-phone img {
+        border-width: 4px;
+        border-radius: 18px;
+    }
+}

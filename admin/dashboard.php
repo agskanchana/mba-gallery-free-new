@@ -58,27 +58,6 @@ function medbeafgallery_admin_page() {
     <div class="wrap medbeafgallery-admin-wrap">
         <h1><?php esc_html_e('Medical Before After Gallery Dashboard', 'medical-before-after-gallery'); ?></h1>
 
-        <?php if ( ! apply_filters( 'medbeafgallery_has_valid_pro_license', false ) ) : ?>
-        <!-- Small CTA Banner -->
-        <div class="medbeafgallery-header-cta">
-            <div class="header-cta-content">
-                <div class="header-cta-icon">
-                    <span class="dashicons dashicons-star-filled"></span>
-                </div>
-                <div class="header-cta-text">
-                    <strong><?php esc_html_e('Upgrade to the Pro Add-on', 'medical-before-after-gallery'); ?></strong>
-                    <span><?php esc_html_e('One-time payment • Lifetime access • Unlimited cases', 'medical-before-after-gallery'); ?></span>
-                </div>
-                <div class="header-cta-button">
-                    <a href="https://medicalbeforeaftergallery.com/" target="_blank" class="button button-primary">
-                        <span class="dashicons dashicons-cart"></span>
-                        <?php esc_html_e('Get the Pro Add-on', 'medical-before-after-gallery'); ?>
-                    </a>
-                </div>
-            </div>
-        </div>
-        <?php endif; ?>
-
         <div class="medbeafgallery-admin-header">
             <div class="medbeafgallery-admin-header-info">
                 <h2><?php esc_html_e('Before & After Gallery Management', 'medical-before-after-gallery'); ?></h2>
@@ -432,25 +411,25 @@ function medbeafgallery_dashboard_diagnostic() {
  */
 function medbeafgallery_display_pro_overview() {
     $features = array(
+        array('dashicons-smartphone', __('Phone app that lines up the after photo with the before photo', 'medical-before-after-gallery')),
         array('dashicons-images-alt2', __('Unlimited cases and categories', 'medical-before-after-gallery')),
         array('dashicons-filter', __('Case filters, search, sort and doctor filter', 'medical-before-after-gallery')),
         array('dashicons-welcome-view-site', __('Masonry layout and five case-window styles', 'medical-before-after-gallery')),
         array('dashicons-chart-line', __('Progress timeline with dated photos', 'medical-before-after-gallery')),
         array('dashicons-location', __('"Find by area" body map and "Help me choose"', 'medical-before-after-gallery')),
-        array('dashicons-camera', __('Ghost camera, photo line-up tool and transformation reels', 'medical-before-after-gallery')),
+        array('dashicons-camera', __('Line up photos you already have, and make before-and-after videos', 'medical-before-after-gallery')),
         array('dashicons-art', __('Watermarks that never touch your originals', 'medical-before-after-gallery')),
-        array('dashicons-screenoptions', __('Eight category styles, with icons you choose', 'medical-before-after-gallery')),
     );
     ?>
     <div class="medbeafgallery-admin-box medbeafgallery-pro-overview">
         <div class="medbeafgallery-pro-overview-head">
             <div>
                 <h2><?php esc_html_e('Do more with the Pro add-on', 'medical-before-after-gallery'); ?></h2>
-                <p><?php esc_html_e('One-time payment, lifetime updates. Your cases and settings carry over.', 'medical-before-after-gallery'); ?></p>
+                <p><?php esc_html_e('A separate add-on. Your cases and settings carry over.', 'medical-before-after-gallery'); ?></p>
             </div>
             <div class="medbeafgallery-pro-overview-actions">
                 <a href="<?php echo esc_url(admin_url('admin.php?page=medbeafgallery-gallery-pro-features')); ?>" class="button"><?php esc_html_e('See all Pro features', 'medical-before-after-gallery'); ?></a>
-                <a href="https://medicalbeforeaftergallery.com/" target="_blank" rel="noopener noreferrer" class="button button-primary"><?php esc_html_e('Get the Pro add-on', 'medical-before-after-gallery'); ?></a>
+                <a href="<?php echo esc_url(medbeafgallery_pro_pricing_url()); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary"><?php esc_html_e('See Pro plans', 'medical-before-after-gallery'); ?></a>
             </div>
         </div>
         <ul class="medbeafgallery-pro-overview-grid">

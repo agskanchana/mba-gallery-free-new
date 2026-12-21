@@ -363,7 +363,7 @@ function medbeafgallery_cm_enqueue($hook_suffix) {
         return;
     }
 
-    $version = defined('MEDBEAFGALLERY_VERSION') ? MEDBEAFGALLERY_VERSION : '1.5.1';
+    $version = defined('MEDBEAFGALLERY_VERSION') ? MEDBEAFGALLERY_VERSION : '1.6.0';
     $base    = plugin_dir_url(__FILE__);
 
     wp_enqueue_media();
@@ -381,7 +381,7 @@ function medbeafgallery_cm_enqueue($hook_suffix) {
         'all'         => medbeafgallery_cm_all_data(),
         'usage'       => $usage,
         'usageText'   => medbeafgallery_cm_usage_text($usage),
-        'upgradeUrl'  => 'https://medicalbeforeaftergallery.com/',
+        'upgradeUrl'  => medbeafgallery_pro_pricing_url(),
         'isPro'       => $is_pro,
         'fields'      => medbeafgallery_cm_extra_fields(),
         'can'         => array(
@@ -1236,7 +1236,7 @@ function medbeafgallery_categories_manager_page() {
         array('taxonomy' => 'medbeafgallery_category', 'post_type' => 'medbeafgallery_case'),
         admin_url('edit-tags.php')
     );
-    $upgrade  = 'https://medicalbeforeaftergallery.com/';
+    $upgrade  = medbeafgallery_pro_pricing_url();
     ?>
     <div class="wrap medbeafgallery-cm" id="medbeafgallery-cm">
         <h1 class="medbeafgallery-cm-title"><?php esc_html_e('Categories', 'medical-before-after-gallery'); ?></h1>

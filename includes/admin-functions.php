@@ -112,6 +112,7 @@ function medbeafgallery_admin_enqueue_scripts($hook) {
 add_action('admin_enqueue_scripts', 'medbeafgallery_admin_enqueue_scripts');
 
 // Include admin files
+require_once MEDBEAFGALLERY_PATH . 'admin/pro-pages.php';
 require_once MEDBEAFGALLERY_PATH . 'admin/menu.php';
 require_once MEDBEAFGALLERY_PATH . 'admin/dashboard.php';
 require_once MEDBEAFGALLERY_PATH . 'admin/settings.php';

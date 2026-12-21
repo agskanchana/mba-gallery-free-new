@@ -3,7 +3,7 @@
  * Plugin Name: Medical Before After Gallery
  * Plugin URI: https://medicalbeforeaftergallery.com/
  * Description: Professional before-after image gallery plugin with filtering and categories for healthcare professionals. Free version with core features.
- * Version: 1.5.1
+ * Version: 1.6.0
  * Author: Medical Before After Gallery
  * Text Domain: medical-before-after-gallery
  * Domain Path: /languages
@@ -231,7 +231,7 @@ function medbeafgallery_advanced_filters_enabled() {
 
 
 // Define plugin constants
-define('MEDBEAFGALLERY_VERSION', '1.5.1');
+define('MEDBEAFGALLERY_VERSION', '1.6.0');
 define('MEDBEAFGALLERY_DB_VERSION', '1.0.0');
 // The Pro add-on release this version was built and tested with. An older Pro
 // keeps working; the owner is asked to update it (includes/pro-compat.php).
@@ -698,7 +698,7 @@ function medbeafgallery_display_limit_notices() {
         return;
     }
 
-    $pro_url = 'https://medicalbeforeaftergallery.com/';
+    $pro_url = medbeafgallery_pro_pricing_url();
     $pro_link = '<a href="' . esc_url($pro_url) . '" target="_blank" style="font-weight:bold;">' . esc_html__('Upgrade to Pro', 'medical-before-after-gallery') . '</a>';
 
     // Show case limit redirect notice
