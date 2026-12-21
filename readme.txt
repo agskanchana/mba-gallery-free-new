@@ -139,6 +139,9 @@ They are kept, unless you tick "Also delete all cases, categories and their imag
 * Added: a "Photo App (Pro)" page that shows how the Pro add-on's phone app matches after photos to before photos
 * Changed: a shorter Pro Features page with pictures and one comparison table
 * Changed: plans and prices are only on the website, so an installed plugin never shows an old one
+* Changed: a page shows one gallery. A second `[medbeafgallery]` on the same page shows people who can edit the page a short note and visitors nothing (two galleries on one page never worked: the second stayed empty)
+* Fixed: deleting a staff account with "Delete all content" deleted the photos they had uploaded for the gallery. Those photos are now kept and given to the administrator who deletes the account, and the confirmation screen says so
+* Fixed: saving a case kept every photo as the editor had loaded it, so a photo added meanwhile (for example from the Pro add-on's phone app) was replaced. The main before and after photos are now saved only when you changed them
 
 = 1.5.1 =
 * Security: a user who can write posts (Contributor or higher) could make the gallery run a script through the `default_category` shortcode option

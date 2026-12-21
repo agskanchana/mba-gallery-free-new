@@ -198,3 +198,227 @@ function medbeafgallery_mark_photos_of_deleted_case($post_id) {
     }
 }
 add_action('before_delete_post', 'medbeafgallery_mark_photos_of_deleted_case');
+
+/**
+ * The gallery's own images that one person uploaded: photos a case uses, photos
+ * attached to a case or marked as patient photos, category pictures and doctor
+ * portraits. WordPress deletes everything a person uploaded when their account
+ * is deleted with "Delete all content", including the photos of live cases;
+ * these are kept instead (see medbeafgallery_keep_photos_of_deleted_user()).
+ *
+ * @since 1.6.0
+ * @param int $user_id User ID.
+ * @return int[] Attachment IDs owned by that user.
+ */
+function medbeafgallery_user_gallery_photo_ids($user_id) {
+    global $wpdb;
+    $user_id = absint($user_id);
+    if (!$user_id) {
+        return array();
+    }
+
+    // phpcs:disable WordPress.DB.DirectDatabaseQuery -- runs only while an account is deleted or its deletion is confirmed.
+    $owned = $wpdb->get_results($wpdb->prepare("SELECT ID, post_parent FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_author = %d", $user_id));
+    if (!$owned) {
+        return array();
+    }
+    $owned_ids = array_map('absint', wp_list_pluck($owned, 'ID'));
+    $keep      = array();
+
+    // Attached to a case.
+    $parents = array_values(array_unique(array_filter(array_map('absint', wp_list_pluck($owned, 'post_parent')))));
+    $cases   = array();
+    foreach (array_chunk($parents, 500) as $chunk) {
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- integers only.
+        $cases = array_merge($cases, array_map('absint', $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'medbeafgallery_case' AND ID IN (" . implode(',', $chunk) . ')')));
+    }
+    foreach ($owned as $attachment) {
+        if (in_array((int) $attachment->post_parent, $cases, true)) {
+            $keep[] = (int) $attachment->ID;
+        }
+    }
+
+    // Marked as a patient photo (cropped in the case editor, left by a deleted case, taken with an add-on's app).
+    $markers = array_values(array_filter(array_map('strval', (array) apply_filters('medbeafgallery_case_photo_markers', array('_medbeafgallery_cropped_image', '_medbeafgallery_case_photo')))));
+    if ($markers) {
+        $holders = implode(',', array_fill(0, count($markers), '%s'));
+        foreach (array_chunk($owned_ids, 500) as $chunk) {
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- $holders is a list of %s, the IDs are integers.
+            $keep = array_merge($keep, $wpdb->get_col($wpdb->prepare("SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key IN ($holders) AND post_id IN (" . implode(',', $chunk) . ')', $markers)));
+        }
+    }
+
+    // Used by a case, in any state (a draft or a case in the trash comes back with its photos).
+    $all_cases = array_map('absint', $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'medbeafgallery_case' AND post_status <> 'auto-draft'"));
+    $used      = array();
+    foreach (array_chunk($all_cases, 200) as $chunk) {
+        update_meta_cache('post', $chunk);
+        foreach ($chunk as $case_id) {
+            $used = array_merge($used, medbeafgallery_case_photo_ids($case_id));
+        }
+    }
+
+    // Category pictures and doctor portraits, and the "All" tile.
+    $term_keys = array_values(array_filter(array_map('strval', (array) apply_filters('medbeafgallery_gallery_image_term_meta_keys', array('medbeafgallery_category_image', 'medbeafgallery_doctor_photo')))));
+    if ($term_keys) {
+        $holders = implode(',', array_fill(0, count($term_keys), '%s'));
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- $holders is a list of %s.
+        $used = array_merge($used, $wpdb->get_col($wpdb->prepare("SELECT meta_value FROM {$wpdb->termmeta} WHERE meta_key IN ($holders)", $term_keys)));
+    }
+    $used[] = get_option('medbeafgallery_all_category_image', '');
+    // phpcs:enable
+
+    $keep = array_merge($keep, array_intersect($owned_ids, array_map('absint', $used)));
+
+    /**
+     * Images of this person's that the gallery needs and that must outlive the account.
+     *
+     * @since 1.6.0
+     * @param int[] $keep    Attachment IDs.
+     * @param int   $user_id User ID.
+     */
+    $keep = (array) apply_filters('medbeafgallery_user_gallery_photo_ids', array_values(array_unique(array_map('absint', $keep))), $user_id);
+
+    return array_values(array_intersect($owned_ids, array_unique(array_filter(array_map('absint', $keep)))));
+}
+
+/**
+ * Who receives the gallery photos of a deleted account: the person deleting it,
+ * else (WP-CLI, a scheduled clean-up) the first administrator. 0 = nobody, which
+ * still keeps them: WordPress deletes only what the deleted account owns.
+ *
+ * @since 1.6.0
+ * @param int $user_id The account being deleted.
+ * @return int
+ */
+function medbeafgallery_gallery_photos_new_owner($user_id) {
+    $user_id = (int) $user_id;
+    $owner   = (int) get_current_user_id();
+    if ($owner && $owner !== $user_id) {
+        return $owner;
+    }
+    $admins = get_users(array('role' => 'administrator', 'exclude' => array($user_id), 'orderby' => 'ID', 'order' => 'ASC', 'number' => 1, 'fields' => 'ID'));
+    if ($admins) {
+        return (int) $admins[0];
+    }
+    if (is_multisite()) {
+        foreach (get_super_admins() as $login) {
+            $super = get_user_by('login', $login);
+            if ($super && (int) $super->ID !== $user_id) {
+                return (int) $super->ID;
+            }
+        }
+    }
+    return 0;
+}
+
+/**
+ * Give one account's gallery photos (and, when asked, its cases) to someone else.
+ *
+ * @since 1.6.0
+ * @param int  $user_id    The account being deleted.
+ * @param bool $with_cases Also its cases (a network deletion removes every post of the account).
+ * @return int[] The IDs that changed owner.
+ */
+function medbeafgallery_give_away_gallery_photos($user_id, $with_cases = false) {
+    global $wpdb;
+    $user_id = absint($user_id);
+    $ids     = medbeafgallery_user_gallery_photo_ids($user_id);
+    if ($with_cases) {
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $ids = array_merge($ids, array_map('absint', $wpdb->get_col($wpdb->prepare("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'medbeafgallery_case' AND post_author = %d", $user_id))));
+    }
+    $ids = array_values(array_unique(array_filter($ids)));
+    if (!$ids) {
+        return array();
+    }
+    $owner = medbeafgallery_gallery_photos_new_owner($user_id);
+    foreach (array_chunk($ids, 500) as $chunk) {
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- integers only.
+        $wpdb->query($wpdb->prepare("UPDATE {$wpdb->posts} SET post_author = %d WHERE post_author = %d AND ID IN (" . implode(',', $chunk) . ')', $owner, $user_id));
+    }
+    foreach ($ids as $id) {
+        clean_post_cache($id);
+    }
+
+    /**
+     * Gallery photos of a deleted account were given to another account.
+     *
+     * @since 1.6.0
+     * @param int[] $ids     Attachment (and case) IDs.
+     * @param int   $user_id The deleted account.
+     * @param int   $owner   The new owner (0 = none).
+     */
+    do_action('medbeafgallery_gallery_photos_kept', $ids, $user_id, $owner);
+    return $ids;
+}
+
+/**
+ * "Delete all content" must not take the gallery's photos with it. Runs before
+ * WordPress deletes anything (wp_delete_user() fires delete_user first). With
+ * "Attribute all content to…" WordPress gives everything to that person itself.
+ *
+ * @since 1.6.0
+ */
+function medbeafgallery_keep_photos_of_deleted_user($user_id, $reassign = null, $user = null) {
+    if (null !== $reassign) {
+        return;
+    }
+    medbeafgallery_give_away_gallery_photos($user_id);
+}
+add_action('delete_user', 'medbeafgallery_keep_photos_of_deleted_user', 5, 3);
+
+/**
+ * Deleting an account from a whole network removes everything it owns on every
+ * site (wpmu_delete_user() takes no "attribute to" choice for posts it still
+ * owns), cases included. Keep the gallery's photos and cases on each site.
+ *
+ * @since 1.6.0
+ */
+function medbeafgallery_keep_photos_of_network_user($user_id, $user = null) {
+    foreach (get_blogs_of_user($user_id, true) as $blog) {
+        switch_to_blog($blog->userblog_id);
+        medbeafgallery_give_away_gallery_photos($user_id, true);
+        restore_current_blog();
+    }
+}
+add_action('wpmu_delete_user', 'medbeafgallery_keep_photos_of_network_user', 5, 2);
+
+/**
+ * Say so on the "Delete Users" confirmation screen, one line per person with photos.
+ *
+ * @since 1.6.0
+ * @param WP_User $current_user The person deleting.
+ * @param int[]   $user_ids     The accounts being deleted.
+ */
+function medbeafgallery_delete_user_form_note($current_user, $user_ids) {
+    $lines = array();
+    foreach (array_map('absint', (array) $user_ids) as $user_id) {
+        $user = get_userdata($user_id);
+        if (!$user) {
+            continue;
+        }
+        $count = 0;
+        if (is_network_admin()) {
+            foreach (get_blogs_of_user($user_id, true) as $blog) {
+                switch_to_blog($blog->userblog_id);
+                $count += count(medbeafgallery_user_gallery_photo_ids($user_id));
+                restore_current_blog();
+            }
+        } else {
+            $count = count(medbeafgallery_user_gallery_photo_ids($user_id));
+        }
+        if ($count) {
+            $lines[] = sprintf(
+                /* translators: 1: user name, 2: number of photos. */
+                _n('%1$s uploaded %2$s photo that the before and after gallery uses. It is kept, also with “Delete all content”, and given to you.', '%1$s uploaded %2$s photos that the before and after gallery uses. They are kept, also with “Delete all content”, and given to you.', $count, 'medical-before-after-gallery'),
+                $user->display_name,
+                number_format_i18n($count)
+            );
+        }
+    }
+    if ($lines) {
+        echo '<div class="notice notice-info inline medbeafgallery-keep-photos-note"><p>' . implode('</p><p>', array_map('esc_html', $lines)) . '</p></div>';
+    }
+}
+add_action('delete_user_form', 'medbeafgallery_delete_user_form_note', 10, 2);

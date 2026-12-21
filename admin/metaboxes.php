@@ -88,6 +88,7 @@ function medbeafgallery_image_pairs_metabox($post) {
                                 endif; ?>
                             </div>
                             <input type="hidden" name="medbeafgallery_main_before_id" value="<?php echo esc_attr($main_before_id); ?>" id="medbeafgallery-main-before-id">
+                            <input type="hidden" name="medbeafgallery_main_before_loaded" value="<?php echo esc_attr($main_before_id); ?>">
                             <button type="button" class="button" id="medbeafgallery-upload-main-before"><?php esc_html_e('Upload Before Image', 'medical-before-after-gallery'); ?></button>
                             <button type="button" class="button" id="medbeafgallery-remove-main-before" <?php echo empty($main_before_id) ? 'style="display:none;"' : ''; ?>><?php esc_html_e('Remove', 'medical-before-after-gallery'); ?></button>
                         </div>
@@ -102,6 +103,7 @@ function medbeafgallery_image_pairs_metabox($post) {
                                 endif; ?>
                             </div>
                             <input type="hidden" name="medbeafgallery_main_after_id" value="<?php echo esc_attr($main_after_id); ?>" id="medbeafgallery-main-after-id">
+                            <input type="hidden" name="medbeafgallery_main_after_loaded" value="<?php echo esc_attr($main_after_id); ?>">
                             <button type="button" class="button" id="medbeafgallery-upload-main-after"><?php esc_html_e('Upload After Image', 'medical-before-after-gallery'); ?></button>
                             <button type="button" class="button" id="medbeafgallery-remove-main-after" <?php echo empty($main_after_id) ? 'style="display:none;"' : ''; ?>><?php esc_html_e('Remove', 'medical-before-after-gallery'); ?></button>
                         </div>
@@ -122,6 +124,19 @@ function medbeafgallery_image_pairs_metabox($post) {
             </div>
             <p class="description"><?php esc_html_e('Add multiple before/after image pairs for different views or angles.', 'medical-before-after-gallery'); ?></p>
 
+            <?php
+            // What this editor loaded. The add-on that saves the pairs keeps a photo
+            // that arrived meanwhile (from the Capture app) unless the person changed it.
+            $loaded_pairs = array();
+            foreach ($additional_pairs as $loaded_index => $loaded_pair) {
+                $loaded_pairs[$loaded_index] = array(
+                    'before_image' => is_array($loaded_pair) && isset($loaded_pair['before_image']) ? absint($loaded_pair['before_image']) : 0,
+                    'after_image'  => is_array($loaded_pair) && isset($loaded_pair['after_image']) ? absint($loaded_pair['after_image']) : 0,
+                    'description'  => is_array($loaded_pair) && isset($loaded_pair['description']) ? (string) $loaded_pair['description'] : '',
+                );
+            }
+            ?>
+            <input type="hidden" name="medbeafgallery_pairs_loaded" value="<?php echo esc_attr(wp_json_encode((object) $loaded_pairs)); ?>">
             <div id="medbeafgallery-additional-pairs-container">
                 <?php if (!empty($additional_pairs) && is_array($additional_pairs)) : ?>
                     <?php foreach ($additional_pairs as $index => $pair) :
@@ -130,6 +145,7 @@ function medbeafgallery_image_pairs_metabox($post) {
                         $description  = isset($pair['description']) ? $pair['description'] : '';
                     ?>
                     <div class="medbeafgallery-image-pair medbeafgallery-additional-pair" data-index="<?php echo esc_attr($index); ?>">
+                        <input type="hidden" class="medbeafgallery-pair-origin" name="medbeafgallery_pairs[<?php echo esc_attr($index); ?>][origin]" value="<?php echo esc_attr($index); ?>">
                         <div class="medbeafgallery-pair-header">
                             <?php printf(esc_html__('Image Pair %d', 'medical-before-after-gallery'), $index + 1); ?>
                             <span class="medbeafgallery-remove-pair dashicons dashicons-trash"></span>
@@ -266,6 +282,25 @@ function medbeafgallery_shortcode_metabox($post) {
 }
 
 /**
+ * Whether the person changed a photo field in the case editor. The form posts
+ * the value it was loaded with next to each photo; without it (a form from an
+ * older version) every posted value counts as a change, as before.
+ *
+ * @since 1.6.0
+ * @param int    $posted       The posted attachment ID.
+ * @param string $loaded_field Name of the field holding the loaded value.
+ * @return bool
+ */
+function medbeafgallery_editor_photo_changed($posted, $loaded_field) {
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- called from medbeafgallery_save_meta_data() after its nonce check.
+    if (!isset($_POST[$loaded_field]) || !is_scalar($_POST[$loaded_field])) {
+        return true;
+    }
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing
+    return absint(wp_unslash($_POST[$loaded_field])) !== absint($posted);
+}
+
+/**
  * Save meta box data when the post is saved
  */
 function medbeafgallery_save_meta_data($post_id) {
@@ -296,6 +331,11 @@ function medbeafgallery_save_meta_data($post_id) {
             continue;
         }
         $image_id = absint(wp_unslash($_POST[$field]));
+        // A photo the person did not change stays as it is now: the Capture app may
+        // have added one while the editor was open.
+        if (!medbeafgallery_editor_photo_changed($image_id, 'medbeafgallery_main_' . $role . '_loaded')) {
+            continue;
+        }
         // Empty clears the photo; anything else has to be an image. An ID that is
         // not leaves the saved photo alone.
         if (!$image_id || wp_attachment_is_image($image_id)) {

@@ -10,6 +10,20 @@ let originalModalContainer = null;
 // would pull the newly opened window out of its portal and leave it invisible).
 let medbeafgalleryModalRestoreTimer = null;
 
+// One gallery per page: the shortcode keeps a later gallery in a template.
+// When the first one never reached the page (a plugin rendered it and threw
+// the output away), use the kept-back one instead.
+function medbeafgalleryUseSpareGallery() {
+    if (document.querySelector('.medbeafgallery-container')) {
+        return;
+    }
+    const spare = document.querySelector('template.medbeafgallery-spare-gallery');
+    if (spare && spare.parentNode) {
+        spare.parentNode.replaceChild(spare.content, spare);
+    }
+}
+medbeafgalleryUseSpareGallery();
+
 // Global modal state variables
 let currentItemId = null;
 let currentViewMode = 'split'; // 'split', 'before', or 'after'
@@ -107,6 +121,7 @@ function medbeafgalleryEscapeAttr(str) {
 
 // Modify the document ready function to fetch data first
 document.addEventListener("DOMContentLoaded", function() {
+    medbeafgalleryUseSpareGallery();
     // Show loading indicators
     const loadingIndicator = document.querySelector('.medbeafgallery-loading-indicator');
     if (loadingIndicator) loadingIndicator.style.display = 'flex';
