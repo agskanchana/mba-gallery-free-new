@@ -265,7 +265,7 @@ function medbeafgallery_ce_enqueue($hook_suffix) {
     if (('post.php' !== $hook_suffix && 'post-new.php' !== $hook_suffix) || !medbeafgallery_ce_is_screen()) {
         return;
     }
-    $version = defined('MEDBEAFGALLERY_VERSION') ? MEDBEAFGALLERY_VERSION : '1.5.0';
+    $version = defined('MEDBEAFGALLERY_VERSION') ? MEDBEAFGALLERY_VERSION : '1.5.1';
     $base    = plugin_dir_url(__FILE__);
 
     wp_enqueue_style('medbeafgallery-case-editor', $base . 'css/case-editor.css', array(), $version);

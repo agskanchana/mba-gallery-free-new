@@ -22,6 +22,8 @@ class MedBeAfGalleryCaseQueryBuilder {
         $this->args = array(
             'post_type' => 'medbeafgallery_case',
             'post_status' => 'publish',
+            // A password-protected case is published too, but only for those with the password.
+            'has_password' => false,
             'orderby' => 'date',
             'order' => 'DESC',
         );
@@ -163,7 +165,11 @@ function medbeafgallery_rest_get_gallery_data($request) {
         // Get query parameters
         $category = $request->get_param('category');
         $per_page = $request->get_param('per_page') ? intval($request->get_param('per_page')) : -1;
-        $page = $request->get_param('page') ? intval($request->get_param('page')) : 1;
+        // WP_Query reads "-12" as 12, which would walk past the limit below.
+        if ($per_page < 1) {
+            $per_page = -1;
+        }
+        $page = $request->get_param('page') ? max(1, intval($request->get_param('page'))) : 1;
         $featured = $request->get_param('featured');
         $gender = $request->get_param('gender');
         $age_group = $request->get_param('age_group');
@@ -218,6 +224,15 @@ function medbeafgallery_rest_get_gallery_data($request) {
         // Get cases
         $query = new WP_Query($args);
         $cases = array();
+
+        // Load every photo of these cases at once instead of one query per photo.
+        $photo_ids = array();
+        foreach ($query->posts as $case_post) {
+            $photo_ids = array_merge($photo_ids, medbeafgallery_case_photo_ids($case_post->ID, true));
+        }
+        if ($photo_ids && function_exists('_prime_post_caches')) {
+            _prime_post_caches(array_unique($photo_ids), false, true);
+        }
 
         if ($query->have_posts()) {
             while ($query->have_posts()) {
@@ -389,7 +404,10 @@ function medbeafgallery_format_case_data($post_id) {
 
     // Determine age group
     $age_group = '';
-    if (!empty($age)) {
+    if (is_string($age) && in_array(trim($age), array('18-30', '31-45', '46-60', '60+'), true)) {
+        // Saved as a range already (Pro add-on): "60+" is not the number 60.
+        $age_group = trim($age);
+    } elseif (!empty($age)) {
         $age_num = intval($age);
         if ($age_num >= 18 && $age_num <= 30) {
             $age_group = '18-30';

@@ -4,7 +4,7 @@ Tags: before-after, medical, gallery, comparison, healthcare
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://buymeacoffee.com/wpplugindev
@@ -134,6 +134,19 @@ They are kept, unless you tick "Also delete all cases, categories and their imag
 
 == Changelog ==
 
+= 1.5.1 =
+* Security: a user who can write posts (Contributor or higher) could make the gallery run a script through the `default_category` shortcode option
+* Privacy: photos of draft, deleted and password-protected cases, and photos you replaced, no longer appear in WordPress's public media list (`/wp-json/wp/v2/media`) or on attachment pages. Photos your gallery shows, and what your team sees in the Media Library, are unchanged
+* Privacy: password-protected cases are no longer listed in the public gallery
+* Fixed: "Also delete all cases…" stopped half-way when the plugin was deleted, because the "All" category could not be removed
+* Fixed: a contact form on the same page with a field named "gender" or "age" could filter the gallery
+* Fixed: the age filter put "60+" cases under 46-60 when the age was chosen as a range (Pro add-on)
+* Fixed: a view picked while the photos were still loading was undone
+* Fixed: when the gallery could not be loaded, visitors saw "no results" instead of the error message
+* Fixed: `items_per_page="0"` showed an empty gallery with a Load More button that did nothing
+* Improved: fewer requests and database queries per gallery page, and one reaction per click on a category
+* Improved: only users who manage categories can change the "All" tile image; a cropped photo is attached to its case
+
 = 1.5.0 =
 * Changed: the Categories screen edits a category in one panel — name, description and (with the Pro add-on) its icon; WordPress's own category and doctor screens are only offered when JavaScript is off
 * Fixed: clicking a category tile left a box around it (keyboard focus styles now show for the keyboard only)
@@ -192,6 +205,9 @@ They are kept, unless you tick "Also delete all cases, categories and their imag
 * Optimized image loading performance
 
 == Upgrade Notice ==
+
+= 1.5.1 =
+Security and privacy update: closes a script-injection hole open to users who can write posts, and keeps photos of unpublished cases out of WordPress's public media list. Please update.
 
 = 1.5.0 =
 Adds four category styles, simpler Categories, Doctors and Cases screens, a guided case editor, hover-reveal cards, doctors and a blurred case-window background, and fixes the ignored items_per_page and default_category shortcode options. Works with every Pro add-on version.

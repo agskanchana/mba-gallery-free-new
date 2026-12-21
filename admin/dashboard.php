@@ -379,11 +379,11 @@ function medbeafgallery_display_settings_form_main($settings) {
                     <td>
                         <label for="delete_data_on_uninstall">
                             <input type="checkbox" name="delete_data_on_uninstall" id="delete_data_on_uninstall" value="1" <?php checked(!empty($settings['delete_data_on_uninstall'])); ?>>
-                            <?php esc_html_e('Also delete all cases, categories and their images when this plugin is deleted', 'medical-before-after-gallery'); ?>
+                            <?php esc_html_e('Also delete all cases, categories and doctors when this plugin is deleted', 'medical-before-after-gallery'); ?>
                         </label>
                         <p class="description">
                             <strong><?php esc_html_e('Leave this off unless you are sure.', 'medical-before-after-gallery'); ?></strong>
-                            <?php esc_html_e('When off, deleting the plugin removes only its settings — every case and category is left untouched, so reinstalling restores your gallery. When on, deleting the plugin permanently erases your entire case library. This cannot be undone.', 'medical-before-after-gallery'); ?>
+                            <?php esc_html_e('When off, deleting the plugin removes only its settings — every case and category is left untouched, so reinstalling restores your gallery. When on, deleting the plugin permanently erases your entire case library. This cannot be undone. The photos themselves stay in your Media Library; delete them there if they should go too.', 'medical-before-after-gallery'); ?>
                         </p>
                     </td>
                 </tr>

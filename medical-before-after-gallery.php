@@ -3,7 +3,7 @@
  * Plugin Name: Medical Before After Gallery
  * Plugin URI: https://medicalbeforeaftergallery.com/
  * Description: Professional before-after image gallery plugin with filtering and categories for healthcare professionals. Free version with core features.
- * Version: 1.5.0
+ * Version: 1.5.1
  * Author: Medical Before After Gallery
  * Text Domain: medical-before-after-gallery
  * Domain Path: /languages
@@ -134,6 +134,8 @@ function medbeafgallery_uninstall_site_cleanup() {
     delete_option('medbeafgallery_settings');
     delete_option('medbeafgallery_version');
     delete_option('medbeafgallery_db_version');
+    delete_option('medbeafgallery_color_hash');
+    delete_option('medbeafgallery_dynamic_css_url');
 
     // Remove transients
     delete_transient('medbeafgallery_library_warning');
@@ -143,6 +145,10 @@ function medbeafgallery_uninstall_site_cleanup() {
     // preserved unless the owner explicitly opted in on the settings screen.
     // Reinstalling the plugin then brings the whole gallery back.
     if ($delete_content) {
+        // The "All" category refuses to be deleted (with wp_die()), which used to
+        // stop the clean-up half-way.
+        remove_action('pre_delete_term', 'medbeafgallery_prevent_default_category_deletion', 10);
+
         // Get and remove all custom post type data. Every status: 'any' leaves
         // out trashed cases (including those the free case limit trashes), so
         // they used to survive "delete all data".
@@ -153,13 +159,7 @@ function medbeafgallery_uninstall_site_cleanup() {
         ));
 
         foreach ($posts as $post) {
-            // Delete all meta data first
-            $meta_keys = get_post_meta($post->ID);
-            foreach ($meta_keys as $key => $value) {
-                delete_post_meta($post->ID, $key);
-            }
-
-            // Delete the post
+            // Deletes its meta data too.
             wp_delete_post($post->ID, true);
         }
 
@@ -181,6 +181,7 @@ function medbeafgallery_uninstall_site_cleanup() {
 
         // The "All" category pointer only means anything alongside the terms.
         delete_option('medbeafgallery_all_category_id');
+        delete_option('medbeafgallery_all_category_image');
     }
 
     // Clear our own cached data. Deliberately not wp_cache_flush() — that would
@@ -230,7 +231,7 @@ function medbeafgallery_advanced_filters_enabled() {
 
 
 // Define plugin constants
-define('MEDBEAFGALLERY_VERSION', '1.5.0');
+define('MEDBEAFGALLERY_VERSION', '1.5.1');
 define('MEDBEAFGALLERY_DB_VERSION', '1.0.0');
 // The Pro add-on release this version was built and tested with. An older Pro
 // keeps working; the owner is asked to update it (includes/pro-compat.php).
@@ -466,7 +467,8 @@ function medbeafgallery_health_check() {
         'php_version' => version_compare(PHP_VERSION, '7.4', '>='),
         'wp_version' => version_compare(get_bloginfo('version'), '5.0', '>='),
         'image_library' => function_exists('gd_info') || extension_loaded('imagick'),
-        'memory_limit' => wp_convert_hr_to_bytes(ini_get('memory_limit')) >= 134217728, // 128MB
+        // 128MB, or -1 for no limit
+        'memory_limit' => (int) ini_get('memory_limit') < 0 || wp_convert_hr_to_bytes(ini_get('memory_limit')) >= 134217728,
         'upload_dir_writable' => wp_is_writable(wp_upload_dir()['basedir']),
     );
 
@@ -482,7 +484,7 @@ function medbeafgallery_admin_health_notice() {
     }
 
     $screen = get_current_screen();
-    if ($screen->id !== 'toplevel_page_medbeafgallery') {
+    if (!$screen || $screen->id !== 'toplevel_page_medbeafgallery-gallery') {
         return;
     }
 
@@ -525,6 +527,7 @@ require_once MEDBEAFGALLERY_PATH . 'includes/admin-functions.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/rest.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/ajax-handlers.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/pro-compat.php';
+require_once MEDBEAFGALLERY_PATH . 'includes/photo-privacy.php';
 
 // Include admin files
 if (is_admin()) {

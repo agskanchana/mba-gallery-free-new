@@ -36,6 +36,10 @@ function medbeafgallery_shortcode($atts) {
     // The third argument runs the core `shortcode_atts_medbeafgallery` filter, so an
     // add-on can declare attributes of its own.
     $atts = shortcode_atts($default_atts, $atts, 'medbeafgallery');
+    // A slug, nothing else: it is compared with category slugs and shown as the
+    // active filter when no category has it.
+    $atts['default_category'] = sanitize_title((string) $atts['default_category']) ?: 'all';
+    $atts['items_per_page']   = (int) $atts['items_per_page'] > 0 ? (int) $atts['items_per_page'] : 6;
     $show_filters = !in_array(strtolower((string) $atts['show_filters']), array('false', '0', 'no', 'off'), true);
 
     $settings       = medbeafgallery_get_settings();
@@ -187,7 +191,7 @@ function medbeafgallery_shortcode($atts) {
                             <?php /* Gallery items will be loaded via JavaScript */ ?>
                         </div>
                         <div id="medbeafgallery-no-results" class="medbeafgallery-no-results" style="display: none;">
-                            <p>No results found. Please try different filter criteria.</p>
+                            <p><?php esc_html_e('No results found. Please try different filter criteria.', 'medical-before-after-gallery'); ?></p>
                         </div>
                     </div>
 
@@ -204,7 +208,7 @@ function medbeafgallery_shortcode($atts) {
     <div id="medbeafgallery-modal" class="medbeafgallery-modal<?php echo $photo_backdrop === 'blur' ? ' medbeafgallery-backdrop-blur' : ''; ?>" role="dialog" aria-modal="true" aria-labelledby="medbeafgallery-case-title" aria-hidden="true" tabindex="-1">
         <div class="medbeafgallery-modal-content">
             <div class="medbeafgallery-modal-header">
-                <h2 id="medbeafgallery-case-title">Case Study Title</h2>
+                <h2 id="medbeafgallery-case-title"><?php esc_html_e('Case Study Title', 'medical-before-after-gallery'); ?></h2>
 
                 <?php /* Image Controls moved to header */ ?>
                 <div class="medbeafgallery-image-controls" role="group" aria-label="<?php esc_attr_e('Image comparison view', 'medical-before-after-gallery'); ?>">
@@ -219,7 +223,7 @@ function medbeafgallery_shortcode($atts) {
                     </button>
                 </div>
 
-                <span class="medbeafgallery-pair-info medbeafgallery-pair-description" aria-live="polite">Main View</span>
+                <span class="medbeafgallery-pair-info medbeafgallery-pair-description" aria-live="polite"><?php esc_html_e('Main View', 'medical-before-after-gallery'); ?></span>
 
                 <button type="button" class="medbeafgallery-modal-close" aria-label="<?php esc_attr_e('Close', 'medical-before-after-gallery'); ?>"><span aria-hidden="true">&times;</span></button>
             </div>
@@ -252,8 +256,8 @@ function medbeafgallery_shortcode($atts) {
 
                     <?php /* Image View Labels */ ?>
                     <div class="medbeafgallery-labels">
-                        <div class="medbeafgallery-before-label">Before</div>
-                        <div class="medbeafgallery-after-label">After</div>
+                        <div class="medbeafgallery-before-label"><?php esc_html_e('Before', 'medical-before-after-gallery'); ?></div>
+                        <div class="medbeafgallery-after-label"><?php esc_html_e('After', 'medical-before-after-gallery'); ?></div>
                     </div>
                 </div>
 

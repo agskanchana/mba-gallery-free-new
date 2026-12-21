@@ -10,9 +10,6 @@ let originalModalContainer = null;
 // would pull the newly opened window out of its portal and leave it invisible).
 let medbeafgalleryModalRestoreTimer = null;
 
-// Add this variable to store category relationships
-let categoryRelationships = {};
-
 // Global modal state variables
 let currentItemId = null;
 let currentViewMode = 'split'; // 'split', 'before', or 'after'
@@ -106,34 +103,6 @@ function medbeafgalleryEscapeAttr(str) {
         .replace(/>/g, '&gt;');
 }
 
-// Add this function to load category data
-function loadCategoryRelationships() {
-// Get the correct REST API base URL
-const medbeafgalleryRestBase = (window.medbeafgalleryGalleryConfig && window.medbeafgalleryGalleryConfig.restBase) ? window.medbeafgalleryGalleryConfig.restBase : `${window.location.origin}/wp-json/medical-before-after-gallery/v1`;
-
-return fetch(`${medbeafgalleryRestBase}/categories`)
-        .then(response => response.json())
-        .then(categories => {
-            // Create a map of parent categories to their children
-            categories.forEach(cat => {
-                if (cat.parent !== 0) {
-                    // Find parent category
-                    const parentCat = categories.find(p => p.id === cat.parent);
-                    if (parentCat) {
-                        // Initialize array if needed
-                        if (!categoryRelationships[parentCat.slug]) {
-                            categoryRelationships[parentCat.slug] = [];
-                        }
-                        // Add this child category to the parent's array
-                        categoryRelationships[parentCat.slug].push(cat.slug);
-                    }
-                }
-            });
-
-            return categoryRelationships;
-        });
-}
-
 // Replace the document ready function with this updated version
 
 // Modify the document ready function to fetch data first
@@ -161,18 +130,19 @@ document.addEventListener("DOMContentLoaded", function() {
         }
 
         if (galleryContainer.dataset.perPage) {
-            galleryConfig.itemsPerPage = parseInt(galleryContainer.dataset.perPage);
+            // 0 or a word would show nothing, with a Load More button that never ends.
+            galleryConfig.itemsPerPage = Math.max(1, parseInt(galleryContainer.dataset.perPage, 10) || 6);
         }
     }
 
     // Fetch data from the API before initializing the gallery
-    fetchGalleryData().then(() => {
+    fetchGalleryData().then((cases) => {
+        // The request failed: its message is already in place of the gallery.
+        // Going on would replace it with "no results".
+        if (!cases) return;
 
         // Initialize the carousel functionality
         initCarouselNavigation();
-
-        // Initialize carousel item events including child category handling
-        addCarouselItemEvents();
 
         // Initialize the gallery display
         initGallery();
@@ -200,7 +170,7 @@ document.addEventListener("DOMContentLoaded", function() {
             galleryGrid.innerHTML = `
                 <div class="medbeafgallery-error-message">
                     <p>Error loading gallery data. Please try again later.</p>
-                    <p class="medbeafgallery-error-details">${error.message}</p>
+                    <p class="medbeafgallery-error-details">${medbeafgalleryEscapeAttr(error.message)}</p>
                 </div>
             `;
         }
@@ -226,12 +196,6 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 
-    // Debug category structure
-    debugCategoryStructure();
-
-    // Load category relationships
-    loadCategoryRelationships().then(() => {
-    });
 });
 
 // Map each category slug to the slugs of every category beneath it (all levels),
@@ -398,18 +362,21 @@ async function fetchGalleryData() {
     }
 }
 
+// Category tiles that already have their click handler
+const medbeafgalleryBoundTiles = new WeakSet();
+
 // New function to initialize carousel interactions
 function initCarouselInteractions() {
     // Get carousel elements
     const carouselWrapper = document.getElementById('medbeafgallery-carousel-wrapper');
     const carouselItems = document.querySelectorAll('.medbeafgallery-carousel-item');
-    const prevBtn = document.querySelector('.medbeafgallery-prev-btn');
-    const nextBtn = document.querySelector('.medbeafgallery-next-btn');
 
     if (!carouselWrapper || !carouselItems.length) return;
 
-    // Add click events to carousel items
+    // This runs again once the cases are loaded; each tile still answers a click once.
     carouselItems.forEach(item => {
+        if (medbeafgalleryBoundTiles.has(item)) return;
+        medbeafgalleryBoundTiles.add(item);
         item.addEventListener('click', function() {
             // Remove active class from all carousel items
             document.querySelectorAll('.medbeafgallery-carousel-item').forEach(el => {
@@ -425,6 +392,9 @@ function initCarouselInteractions() {
             // Update current category
             galleryConfig.currentCategory = categorySlug;
             galleryConfig.currentChildCategory = '';
+            document.querySelectorAll('input[name="child_category"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
 
             // Category changed, render new items
             renderGalleryItems();
@@ -433,21 +403,6 @@ function initCarouselInteractions() {
             scrollToGallery();
         });
     });
-
-    // Add click events to navigation buttons
-    if (prevBtn) {
-        prevBtn.addEventListener('click', function() {
-            const scrollAmount = carouselWrapper.clientWidth * 0.8;
-            carouselWrapper.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-        });
-    }
-
-    if (nextBtn) {
-        nextBtn.addEventListener('click', function() {
-            const scrollAmount = carouselWrapper.clientWidth * 0.8;
-            carouselWrapper.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-        });
-    }
 
     // Initialize the scroll position based on active item
     const activeItem = document.querySelector('.medbeafgallery-carousel-item.active');
@@ -460,43 +415,6 @@ function initCarouselInteractions() {
     }
 }
 
-// Update the addCarouselItemEvents function to clear child category selection
-function addCarouselItemEvents() {
-    const carouselItems = document.querySelectorAll('.medbeafgallery-carousel-item');
-
-    carouselItems.forEach(item => {
-        item.addEventListener('click', function() {
-            // Remove active class from all items
-            document.querySelectorAll('.medbeafgallery-carousel-item').forEach(el => {
-                el.classList.remove('active');
-            });
-
-            // Add active class to clicked item
-            this.classList.add('active');
-
-            // Get category ID (slug)
-            const categoryId = this.getAttribute('data-id');
-
-
-
-            // IMPORTANT FIX: Clear the child category filter when selecting a new category
-            galleryConfig.currentChildCategory = '';
-
-            // Also uncheck any child category checkboxes that might be selected
-            document.querySelectorAll('input[name="child_category"]').forEach(checkbox => {
-                checkbox.checked = false;
-            });
-
-            // Update current category
-            galleryConfig.currentCategory = categoryId;
-
-            // Load child categories if this is a parent category
-            // Render gallery items for the selected category
-            renderGalleryItems();
-        });
-    });
-}
-
 // Get pagination info
 // Category navigation function - handles both grid and carousel modes
 // Carousel navigation function
@@ -504,7 +422,6 @@ function initCarouselNavigation() {
     const wrapper = document.querySelector('.medbeafgallery-carousel-wrapper');
     const prevBtn = document.querySelector('.medbeafgallery-prev-btn');
     const nextBtn = document.querySelector('.medbeafgallery-next-btn');
-    const carouselItems = document.querySelectorAll('.medbeafgallery-carousel-item');
 
     if (!wrapper || !prevBtn || !nextBtn) return;
 
@@ -528,32 +445,6 @@ function initCarouselNavigation() {
     // Event Listeners for navigation buttons
     prevBtn.addEventListener('click', () => scrollCarousel(-1));
     nextBtn.addEventListener('click', () => scrollCarousel(1));
-
-    // Category selection
-    carouselItems.forEach(item => {
-        item.addEventListener('click', function() {
-            // Remove active class from all items
-            carouselItems.forEach(el => el.classList.remove('active'));
-
-            // Add active class to clicked item
-            this.classList.add('active');
-
-            // Get category slug
-            const categorySlug = this.getAttribute('data-id');
-
-            // Update gallery config
-            galleryConfig.currentCategory = categorySlug;
-            galleryConfig.currentChildCategory = '';
-
-            // Render gallery items
-            renderGalleryItems();
-
-            // Scroll to gallery on mobile
-            if (window.innerWidth <= 768) {
-                scrollToGallery();
-            }
-        });
-    });
 
     // Update navigation on scroll
     wrapper.addEventListener('scroll', updateNavigation);
@@ -660,7 +551,10 @@ function applyAllFilters() {
     if (selectedAges.length > 0) {
         filteredItems = filteredItems.filter(item => {
             if (!item.age) return false;
-            const age = parseInt(item.age);
+            // The Pro add-on stores the chosen range ("60+", "46-60", or one the clinic made up), not a number.
+            const stored = String(item.age).trim();
+            if (!/^\d+$/.test(stored)) return selectedAges.includes(stored);
+            const age = parseInt(stored, 10);
             return selectedAges.some(ageRange => {
                 switch (ageRange) {
                     case '18-30': return age >= 18 && age <= 30;
@@ -711,13 +605,17 @@ function applyAllFilters() {
 
 }
 
+// The gallery's own checked filter inputs. Names like "gender" or "age" are also
+// used by contact forms on the same page: those must not filter the gallery.
+function medbeafgalleryCheckedFilters(name) {
+    return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).filter(input =>
+        input.closest('.medbeafgallery-container, .medbeafgallery-filter-options, [class*="mba-pro-"]')
+    );
+}
+
 // Helper function to get selected filter values
 function getSelectedValues(name) {
-    const values = [];
-    document.querySelectorAll(`input[name="${name}"]:checked`).forEach(input => {
-        values.push(input.value);
-    });
-    return values;
+    return medbeafgalleryCheckedFilters(name).map(input => input.value);
 }
 
 // Hide child categories section
@@ -893,6 +791,7 @@ function createGalleryItem(item) {
     const viewBtn = galleryItem.querySelector('.medbeafgallery-gallery-view-btn');
     viewBtn.addEventListener('click', function(e) {
         e.preventDefault();
+        e.medbeafgalleryOpened = true;
         openModal(item.id);
     });
 
@@ -900,6 +799,7 @@ function createGalleryItem(item) {
     galleryItem.addEventListener('click', function(e) {
         // Only trigger if the click wasn't on the button or its children
         if (!e.target.closest('.medbeafgallery-gallery-view-btn')) {
+            e.medbeafgalleryOpened = true;
             openModal(item.id);
         }
     });
@@ -1238,12 +1138,12 @@ function initModal() {
     const pairInfoText = document.querySelector('.medbeafgallery-pair-description');
     const imagePairsNav = document.querySelector('.medbeafgallery-image-pairs-nav');
 
-    // Handle gallery item clicks
+    // Cards an add-on built itself have no handler of their own; the others were opened by theirs.
     document.addEventListener('click', function(e) {
         const galleryItem = e.target.closest('.medbeafgallery-gallery-item');
-        if (galleryItem || e.target.closest('.medbeafgallery-gallery-view-btn')) {
+        if (galleryItem) {
             const itemId = galleryItem.getAttribute('data-id');
-            openModal(parseInt(itemId));
+            if (!e.medbeafgalleryOpened) openModal(parseInt(itemId));
             e.preventDefault();
         }
     });
@@ -1420,9 +1320,6 @@ function showImagePair(item, index) {
     // Check if the item exists
     if (!item) return;
 
-    // Store the current view mode before switching images
-    const previousViewMode = currentViewMode;
-
     // Create consolidated array of all image pairs
     let allPairs = [];
 
@@ -1549,12 +1446,14 @@ function showImagePair(item, index) {
                 // until the user switches to split, because Cocoen must be
                 // created while visible — initializing it hidden corrupts the
                 // slider's geometry (handle/clip computed at zero width).
-                if (previousViewMode === 'split') {
+                // The visitor may have picked another view while the photos loaded.
+                const viewMode = currentViewMode;
+                if (viewMode === 'split') {
                     initBeforeAfterSlider(wrapper);
                 }
 
-                // Apply the saved view mode
-                setViewMode(previousViewMode);
+                // Apply the view mode
+                setViewMode(viewMode);
             });
         });
     });
@@ -2101,8 +2000,10 @@ function updateFilterTags() {
 
     // Add category tag if not "all"
     if (galleryConfig.currentCategory !== 'all' && galleryConfig.currentCategory !== 'ba_category_all') {
-        const categoryItem = document.querySelector(`.medbeafgallery-carousel-item[data-id="${galleryConfig.currentCategory}"]`);
-        const categoryName = categoryItem ? categoryItem.querySelector('.medbeafgallery-category-name').textContent : galleryConfig.currentCategory;
+        const categoryItem = Array.from(document.querySelectorAll('.medbeafgallery-carousel-item'))
+            .find(item => item.dataset.id === galleryConfig.currentCategory);
+        const categoryLabel = categoryItem ? categoryItem.querySelector('.medbeafgallery-category-name') : null;
+        const categoryName = categoryLabel ? categoryLabel.textContent : galleryConfig.currentCategory;
 
         addFilterTag(tagsContainer, 'category', categoryName, function() {
             // Reset to All category
@@ -2182,15 +2083,16 @@ function addFilterTag(container, id, text, onRemove) {
     tag.className = 'medbeafgallery-filter-tag';
     tag.dataset.filterId = id;
 
-    tag.innerHTML = `
-        ${text}
-        <span class="medbeafgallery-filter-tag-remove">×</span>
-    `;
+    // The text is plain text (a category name, a filter label, the shortcode's
+    // default_category): never let it become markup.
+    const removeButton = document.createElement('span');
+    removeButton.className = 'medbeafgallery-filter-tag-remove';
+    removeButton.textContent = '×';
+    tag.append(`${text} `, removeButton);
 
     container.appendChild(tag);
 
     // Add event handler to the remove button
-    const removeButton = tag.querySelector('.medbeafgallery-filter-tag-remove');
     if (removeButton && typeof onRemove === 'function') {
         removeButton.addEventListener('click', function(event) {
             // Prevent event bubbling
@@ -2204,7 +2106,7 @@ function addFilterTag(container, id, text, onRemove) {
 }
 
 function addFilterTagsFromInputs(container, name, label) {
-    document.querySelectorAll(`input[name="${name}"]:checked`).forEach(input => {
+    medbeafgalleryCheckedFilters(name).forEach(input => {
         const value = input.value;
         const text = input.parentElement.textContent.trim();
         addFilterTag(container, `${name}-${value}`, text, () => {
@@ -2271,29 +2173,6 @@ function initClearAllButton() {
         // Apply reset filters
         renderGalleryItems();
     });
-}
-
-// Debug helper function
-function debugCategoryStructure() {
-    fetch(`${medbeafgalleryRestBase}/categories`)
-        .then(response => response.json())
-        .then(categories => {
-
-
-            // Find all parent categories
-            const parentCategories = categories.filter(cat => cat.parent === 0 && cat.slug !== 'all');
-
-
-            parentCategories.forEach(parent => {
-
-                // Find children
-                const children = categories.filter(cat => cat.parent === parent.id);
-
-
-            });
-
-
-        });
 }
 
 // Initialize category carousel click handlers after DOM is ready

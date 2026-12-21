@@ -290,12 +290,17 @@ function medbeafgallery_save_meta_data($post_id) {
     }
 
     // Save main before/after images
-    if (isset($_POST['medbeafgallery_main_before_id'])) {
-        update_post_meta($post_id, '_medbeafgallery_main_before_image', sanitize_text_field(wp_unslash($_POST['medbeafgallery_main_before_id'])));
-    }
-
-    if (isset($_POST['medbeafgallery_main_after_id'])) {
-        update_post_meta($post_id, '_medbeafgallery_main_after_image', sanitize_text_field(wp_unslash($_POST['medbeafgallery_main_after_id'])));
+    foreach (array('before', 'after') as $role) {
+        $field = 'medbeafgallery_main_' . $role . '_id';
+        if (!isset($_POST[$field])) {
+            continue;
+        }
+        $image_id = absint(wp_unslash($_POST[$field]));
+        // Empty clears the photo; anything else has to be an image. An ID that is
+        // not leaves the saved photo alone.
+        if (!$image_id || wp_attachment_is_image($image_id)) {
+            update_post_meta($post_id, '_medbeafgallery_main_' . $role . '_image', $image_id ? (string) $image_id : '');
+        }
     }
 
 }

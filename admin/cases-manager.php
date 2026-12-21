@@ -776,7 +776,7 @@ function medbeafgallery_cs_enqueue($hook_suffix) {
         return;
     }
 
-    $version = defined('MEDBEAFGALLERY_VERSION') ? MEDBEAFGALLERY_VERSION : '1.5.0';
+    $version = defined('MEDBEAFGALLERY_VERSION') ? MEDBEAFGALLERY_VERSION : '1.5.1';
     $base    = plugin_dir_url(__FILE__);
 
     wp_enqueue_style('medbeafgallery-cases-manager', $base . 'css/cases-manager.css', array('dashicons'), $version);
