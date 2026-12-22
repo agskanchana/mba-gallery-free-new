@@ -499,6 +499,15 @@ function medbeafgallery_cs_render_card($post, $context) {
         <div class="medbeafgallery-cs-body">
             <div class="medbeafgallery-cs-badges">
                 <span class="medbeafgallery-cs-status is-<?php echo esc_attr($post->post_status); ?>"><?php echo esc_html(medbeafgallery_cs_status_label($post->post_status)); ?></span>
+                <?php
+                /**
+                 * Add-ons add their own badge next to the case's status.
+                 *
+                 * @since 1.6.0
+                 * @param WP_Post $post
+                 */
+                do_action('medbeafgallery_cs_card_badges', $post);
+                ?>
                 <?php if ($issues) : ?>
                     <button type="button" class="medbeafgallery-cs-issues-toggle" aria-expanded="false" aria-controls="<?php echo esc_attr($issues_id); ?>">
                         <span class="dashicons dashicons-warning" aria-hidden="true"></span>
@@ -941,6 +950,20 @@ function medbeafgallery_cs_limit_message() {
 }
 
 /**
+ * Whether a case may be published from this screen. Add-ons answer through the
+ * `medbeafgallery_cs_publish_check` filter: true, or a WP_Error that says why not
+ * (its message is shown on the screen).
+ *
+ * @since 1.6.0
+ * @param int $id
+ * @return true|WP_Error
+ */
+function medbeafgallery_cs_publish_check($id) {
+    $check = apply_filters('medbeafgallery_cs_publish_check', true, (int) $id);
+    return is_wp_error($check) ? $check : true;
+}
+
+/**
  * Apply one change to one case. Every check happens here.
  *
  * @param string $op     trash|restore|undo|delete|publish|draft
@@ -1012,8 +1035,21 @@ function medbeafgallery_cs_apply($op, $id) {
             if (!in_array($post->post_status, $counted, true) && !medbeafgallery_cs_has_room()) {
                 return new WP_Error('limit', medbeafgallery_cs_limit_message());
             }
+            if ('publish' === $op) {
+                $check = medbeafgallery_cs_publish_check($id);
+                if (is_wp_error($check)) {
+                    return $check;
+                }
+            }
             $result = wp_update_post(array('ID' => $id, 'post_status' => $op), true);
-            return is_wp_error($result) ? $result : true;
+            if (is_wp_error($result)) {
+                return $result;
+            }
+            // Something on the site (an add-on, the case limit) may keep it off the website.
+            if ('publish' === $op && !in_array(get_post_status($id), array('publish', 'future'), true)) {
+                return new WP_Error('not_published', __('The case was not published. Open it to see why.', 'medical-before-after-gallery'));
+            }
+            return true;
     }
 
     return new WP_Error('unknown', __('Unknown action.', 'medical-before-after-gallery'));
@@ -1163,6 +1199,7 @@ function medbeafgallery_cs_ajax() {
                 'id'      => $id,
                 'title'   => $post ? medbeafgallery_cs_title($post) : '',
                 'message' => $result->get_error_message(),
+                'code'    => $result->get_error_code(),
             );
         }
     }

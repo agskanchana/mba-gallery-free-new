@@ -136,6 +136,7 @@ They are kept, unless you tick "Also delete all cases, categories and their imag
 == Changelog ==
 
 = 1.6.0 =
+* Added: the Cases screen says when a case could not be published and why, instead of reporting it as published. Add-ons can check a case before it is published there (`medbeafgallery_cs_publish_check`), add a badge to its card (`medbeafgallery_cs_card_badges`) and refresh the list (the `medbeafgallery:cs-refresh` event)
 * Added: deleting a case permanently also deletes its photos, when nothing else uses them (no other case, category, doctor, featured image, page or post; when the plugin cannot tell, the photo stays). The Cases screen asks each time, ticked by default and saying how many photos; where WordPress asks nothing (the classic case list, Empty Trash, the automatic emptying of the trash) the new setting under Data & Uninstall decides. It is on unless you switch it off. Deleting the plugin never deletes photos
 * Changed: a photo without alt text of its own is read aloud from the case: before or after, the pair's view label and the category, for example "After, Front view, Rhinoplasty". It used to read the case title, which can be a patient reference. The case editor shows the text under each photo, and alt text you wrote in the Media Library is never changed
 * Added: a "Photo App (Pro)" page that shows how the Pro add-on's phone app matches after photos to before photos

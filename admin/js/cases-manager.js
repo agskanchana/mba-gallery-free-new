@@ -317,6 +317,7 @@
             if (!json || !json.success) {
                 showNotice(data.message || t('networkError'), 'error', { failed: (data.failed || []).length > 1 ? data.failed : [] });
                 focusAfterChange(null);
+                changed(op, ids, false, data);
                 return;
             }
             var undo = showNotice(data.message, 'success', {
@@ -326,12 +327,26 @@
             if (options.focusAfter) {
                 focusAfterChange(undo);
             }
+            changed(op, ids, true, data);
         }).catch(function () {
             if (mine === seq) {
                 els.results.removeAttribute('aria-busy');
                 showNotice(t('networkError'), 'error');
             }
         });
+    }
+
+    /**
+     * Tell add-ons what a change did (the cards are already redrawn), e.g. to
+     * offer the missing details next to a case that could not be published.
+     */
+    function changed(op, ids, success, data) {
+        if (typeof window.CustomEvent !== 'function') {
+            return;
+        }
+        root.dispatchEvent(new window.CustomEvent('medbeafgallery:cs-changed', {
+            detail: { op: op, ids: ids, success: success, data: data }
+        }));
     }
 
     /** Focus was on a card that is gone (or on a button that is): put it somewhere sensible. */
@@ -752,6 +767,11 @@
             }
         });
     }
+
+    // Add-ons ask for a fresh list after changing a case themselves.
+    root.addEventListener('medbeafgallery:cs-refresh', function () {
+        load();
+    });
 
     afterRender();
 }());
