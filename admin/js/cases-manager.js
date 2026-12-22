@@ -109,6 +109,9 @@
         (extra && extra.ids ? extra.ids : []).forEach(function (id) {
             data.append('ids[]', String(id));
         });
+        if (extra && (extra.photos === '1' || extra.photos === '0')) {
+            data.append('photos', extra.photos);
+        }
 
         return fetch(cfg.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: data })
             .then(function (response) {
@@ -302,7 +305,7 @@
         els.results.setAttribute('aria-busy', 'true');
         announce(t('working', 'Working…'));
 
-        return post(op, { ids: ids }).then(function (json) {
+        return post(op, { ids: ids, photos: options.photos }).then(function (json) {
             if (mine !== seq) {
                 return;
             }
@@ -363,6 +366,46 @@
         }
     }
 
+    /**
+     * The tick "Also delete the photos" (free 1.6.0). Ticked when the setting
+     * under Data & Uninstall is on; how many photos, and that only unused ones go.
+     *
+     * @param {Element} slot  Where it goes.
+     * @param {number}  count Photos that would go.
+     * @param {boolean} several More than one case.
+     */
+    function fillPhotos(slot, count, several) {
+        slot.innerHTML = '';
+        slot.removeAttribute('aria-busy');
+        if (!(count > 0)) {
+            if (count === 0) {
+                slot.appendChild(el('p', 'medbeafgallery-cs-confirm-text', several ? t('deleteAllPhotosNone') : t('deletePhotosNone')));
+            }
+            return;
+        }
+        var id = 'medbeafgallery-cs-photos-' + (++confirmCount);
+        var label = el('label', 'medbeafgallery-cs-confirm-photos');
+        var tick = el('input');
+        tick.type = 'checkbox';
+        tick.checked = cfg.deletePhotos !== 'off';
+        tick.setAttribute('aria-describedby', id);
+        label.appendChild(tick);
+        var key = several
+            ? (count === 1 ? 'deleteAllPhotosOne' : 'deleteAllPhotosMany')
+            : (count === 1 ? 'deletePhotosOne' : 'deletePhotosMany');
+        label.appendChild(el('span', '', format(t(key), count)));
+        slot.appendChild(label);
+        var hint = el('p', 'medbeafgallery-cs-confirm-hint', t('deletePhotosHint'));
+        hint.id = id;
+        slot.appendChild(hint);
+    }
+
+    /** '1' or '0' for the request: the tick, or keep when there is none. */
+    function photosChoice(box) {
+        var tick = box.querySelector('.medbeafgallery-cs-confirm-photos input');
+        return tick && tick.checked ? '1' : '0';
+    }
+
     function buildConfirm(question, note, onConfirm, onCancel) {
         var box = el('div', 'medbeafgallery-cs-confirm');
         box.setAttribute('role', 'group');
@@ -372,6 +415,8 @@
         box.setAttribute('aria-labelledby', title.id);
         box.appendChild(title);
         box.appendChild(el('p', 'medbeafgallery-cs-confirm-text', note));
+        var slot = el('div', 'medbeafgallery-cs-confirm-photo-slot');
+        box.appendChild(slot);
 
         var buttons = el('div', 'medbeafgallery-cs-confirm-buttons');
         var yes = el('button', 'button medbeafgallery-cs-delete-button', t('deleteForever', 'Delete permanently'));
@@ -389,7 +434,7 @@
         buttons.appendChild(yes);
         buttons.appendChild(no);
         box.appendChild(buttons);
-        return { box: box, title: title };
+        return { box: box, title: title, slot: slot, yes: yes };
     }
 
     function confirmDelete(card) {
@@ -397,16 +442,25 @@
             closeConfirm(other, false);
         });
         var id = card.getAttribute('data-id');
+        var link = card.querySelector('[data-op="delete"]');
+        var asks = !!cfg.deletePhotos && link && link.hasAttribute('data-photos');
         var built = buildConfirm(
             format(t('deleteQuestion', 'Delete “%s” permanently?'), card.getAttribute('data-title') || ''),
-            t('deleteNote'),
+            asks ? t('deleteNoteOnly') : t('deleteNote'),
             function () {
-                change('delete', [id], { focusAfter: true });
+                change('delete', [id], { focusAfter: true, photos: asks ? photosChoice(built.box) : '0' });
             },
             function () {
                 closeConfirm(card, true);
             }
         );
+        if (asks) {
+            var count = parseInt(link.getAttribute('data-photos'), 10) || 0;
+            // Nothing to say when the case has no photos that could go.
+            if (count > 0) {
+                fillPhotos(built.slot, count, false);
+            }
+        }
         card.classList.add('is-confirming');
         card.querySelector('.medbeafgallery-cs-body').appendChild(built.box);
         built.title.focus();
@@ -482,11 +536,12 @@
             });
             return;
         }
+        var asks = !!cfg.deletePhotos;
         var built = buildConfirm(
             format(ids.length === 1 ? t('bulkDeleteQuestionOne') : t('bulkDeleteQuestionMany'), ids.length),
-            t('deleteNote'),
+            asks ? t('deleteNoteOnly') : t('deleteNote'),
             function () {
-                change('delete', ids, { focusAfter: true });
+                change('delete', ids, { focusAfter: true, photos: asks ? photosChoice(built.box) : '0' });
             },
             function () {
                 els.bulkConfirm.hidden = true;
@@ -501,6 +556,21 @@
         els.bulkConfirm.appendChild(built.box);
         els.bulkConfirm.hidden = false;
         built.title.focus();
+
+        if (asks) {
+            // Cases deleted together can free a photo they share, so ask the server.
+            built.yes.disabled = true;
+            built.slot.setAttribute('aria-busy', 'true');
+            built.slot.appendChild(el('p', 'medbeafgallery-cs-confirm-text', t('countingPhotos')));
+            post('photos', { ids: ids }).then(function (json) {
+                var count = json && json.success && json.data ? parseInt(json.data.count, 10) : NaN;
+                fillPhotos(built.slot, isNaN(count) ? -1 : count, ids.length > 1);
+            }).catch(function () {
+                fillPhotos(built.slot, -1, ids.length > 1);
+            }).then(function () {
+                built.yes.disabled = false;
+            });
+        }
     }
 
     /* ── Grid / list ─────────────────────────────────────────────────────── */

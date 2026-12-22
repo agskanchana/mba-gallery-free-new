@@ -142,6 +142,12 @@ function medbeafgallery_process_settings() {
         // Destructive-uninstall opt-in. Stays false unless the owner ticks it.
         $settings['delete_data_on_uninstall'] = isset($_POST['delete_data_on_uninstall']);
 
+        // Photos of deleted cases (1.6.0). Saved only when the form has the field,
+        // so a form without it never switches it off.
+        if (isset($_POST['medbeafgallery_photo_delete_field'])) {
+            $settings['delete_photos_with_case'] = isset($_POST['delete_photos_with_case']);
+        }
+
         // The consultation-button settings were removed (free never rendered the
         // button and had no field for its link); drop values older versions saved.
         unset($settings['consultation_enabled'], $settings['consultation_url'], $settings['consultation_text']);
@@ -353,6 +359,20 @@ function medbeafgallery_display_settings_form_main($settings) {
 
             <h3><?php esc_html_e('Data &amp; Uninstall', 'medical-before-after-gallery'); ?></h3>
             <table class="form-table">
+                <tr id="medbeafgallery-delete-photos-setting">
+                    <th scope="row"><?php esc_html_e('Deleted Cases', 'medical-before-after-gallery'); ?></th>
+                    <td>
+                        <input type="hidden" name="medbeafgallery_photo_delete_field" value="1">
+                        <label for="delete_photos_with_case">
+                            <input type="checkbox" name="delete_photos_with_case" id="delete_photos_with_case" value="1" <?php checked(!array_key_exists('delete_photos_with_case', (array) $settings) || !empty($settings['delete_photos_with_case'])); ?>>
+                            <?php esc_html_e('When a case is deleted permanently, also delete its photos', 'medical-before-after-gallery'); ?>
+                        </label>
+                        <p class="description">
+                            <?php esc_html_e('Only photos nothing else uses: never a photo another case, a category, a doctor, a page or a post still shows. When the plugin cannot tell, it keeps the photo.', 'medical-before-after-gallery'); ?>
+                            <?php esc_html_e('The Cases screen asks each time you delete a case permanently, ticked as set here. Everywhere WordPress does not ask (the classic case list, Empty Trash, and the automatic emptying of the trash) this setting decides.', 'medical-before-after-gallery'); ?>
+                        </p>
+                    </td>
+                </tr>
                 <tr>
                     <th scope="row"><?php esc_html_e('On Uninstall', 'medical-before-after-gallery'); ?></th>
                     <td>
@@ -362,7 +382,8 @@ function medbeafgallery_display_settings_form_main($settings) {
                         </label>
                         <p class="description">
                             <strong><?php esc_html_e('Leave this off unless you are sure.', 'medical-before-after-gallery'); ?></strong>
-                            <?php esc_html_e('When off, deleting the plugin removes only its settings — every case and category is left untouched, so reinstalling restores your gallery. When on, deleting the plugin permanently erases your entire case library. This cannot be undone. The photos themselves stay in your Media Library; delete them there if they should go too.', 'medical-before-after-gallery'); ?>
+                            <?php esc_html_e('When off, deleting the plugin removes only its settings — every case and category is left untouched, so reinstalling restores your gallery. When on, deleting the plugin permanently erases your entire case library. This cannot be undone.', 'medical-before-after-gallery'); ?>
+                            <?php esc_html_e('Deleting the plugin never deletes photos: they stay in your Media Library; delete them there if they should go too.', 'medical-before-after-gallery'); ?>
                         </p>
                     </td>
                 </tr>

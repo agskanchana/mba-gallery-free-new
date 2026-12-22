@@ -149,6 +149,11 @@ function medbeafgallery_uninstall_site_cleanup() {
         // stop the clean-up half-way.
         remove_action('pre_delete_term', 'medbeafgallery_prevent_default_category_deletion', 10);
 
+        // Deleting the plugin never deletes photos, even where deleting a case
+        // permanently would (includes/case-photo-deletion.php).
+        remove_action('before_delete_post', 'medbeafgallery_plan_case_photo_deletion', 20);
+        remove_action('deleted_post', 'medbeafgallery_delete_planned_case_photos', 10);
+
         // Get and remove all custom post type data. Every status: 'any' leaves
         // out trashed cases (including those the free case limit trashes), so
         // they used to survive "delete all data".
@@ -528,6 +533,8 @@ require_once MEDBEAFGALLERY_PATH . 'includes/rest.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/ajax-handlers.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/pro-compat.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/photo-privacy.php';
+require_once MEDBEAFGALLERY_PATH . 'includes/case-photo-deletion.php';
+require_once MEDBEAFGALLERY_PATH . 'includes/photo-captions.php';
 
 // Include admin files
 if (is_admin()) {

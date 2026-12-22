@@ -811,6 +811,32 @@
     gap: 8px;
 }
 
+/* "Also delete this case's photos" (free 1.6.0) */
+.medbeafgallery-cs-confirm-photos {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 2px;
+    color: var(--medbeafgallery-cs-text);
+    font-weight: 600;
+}
+
+.medbeafgallery-cs-confirm-photos input[type="checkbox"] {
+    flex: none;
+    margin: 2px 0 0;
+}
+
+.medbeafgallery-cs-confirm-hint {
+    margin: 0 0 10px 24px;
+    color: var(--medbeafgallery-cs-text);
+    font-size: 12px;
+}
+
+.medbeafgallery-cs-trash-note {
+    margin: -4px 2px 12px;
+    color: var(--medbeafgallery-cs-muted);
+}
+
 .medbeafgallery-cs .button.medbeafgallery-cs-delete-button {
     background: #d63638;
     border-color: #d63638;

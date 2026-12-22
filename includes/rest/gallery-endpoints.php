@@ -326,19 +326,11 @@ function medbeafgallery_format_case_data($post_id) {
     $main_before_thumb = medbeafgallery_get_card_image_url($main_before_id);
     $main_after_thumb = medbeafgallery_get_card_image_url($main_after_id);
 
-    // Get alt text for the images
-    $main_before_alt = get_post_meta($main_before_id, '_wp_attachment_image_alt', true);
-    $main_after_alt = get_post_meta($main_after_id, '_wp_attachment_image_alt', true);
-
-    if (empty($main_before_alt)) {
-        /* translators: %s: case title */
-        $main_before_alt = sprintf(__('Before photo - %s', 'medical-before-after-gallery'), get_the_title($post_id));
-    }
-
-    if (empty($main_after_alt)) {
-        /* translators: %s: case title */
-        $main_after_alt = sprintf(__('After photo - %s', 'medical-before-after-gallery'), get_the_title($post_id));
-    }
+    // Alt text: the person's own from the Media Library, otherwise built from the
+    // case (before/after, view, treatment) and never from the title, which can be
+    // a patient reference or a name (includes/photo-captions.php).
+    $main_before_alt = medbeafgallery_photo_alt_text($main_before_id, $post_id, array('role' => 'before', 'pair' => 0));
+    $main_after_alt = medbeafgallery_photo_alt_text($main_after_id, $post_id, array('role' => 'after', 'pair' => 0));
 
     // Get additional image pairs
     $additional_pairs = get_post_meta($post_id, '_medbeafgallery_additional_image_pairs', true);
@@ -366,18 +358,9 @@ function medbeafgallery_format_case_data($post_id) {
                     continue;
                 }
 
-                $pair_before_alt = get_post_meta($before_id, '_wp_attachment_image_alt', true);
-                $pair_after_alt = get_post_meta($after_id, '_wp_attachment_image_alt', true);
-
-                if (empty($pair_before_alt)) {
-                    /* translators: %s: case title */
-                    $pair_before_alt = sprintf(__('Before photo - %s', 'medical-before-after-gallery'), get_the_title($post_id));
-                }
-
-                if (empty($pair_after_alt)) {
-                    /* translators: %s: case title */
-                    $pair_after_alt = sprintf(__('After photo - %s', 'medical-before-after-gallery'), get_the_title($post_id));
-                }
+                $pair_view = isset($pair['description']) ? $pair['description'] : '';
+                $pair_before_alt = medbeafgallery_photo_alt_text($before_id, $post_id, array('role' => 'before', 'pair' => (int) $index + 1, 'view' => $pair_view));
+                $pair_after_alt = medbeafgallery_photo_alt_text($after_id, $post_id, array('role' => 'after', 'pair' => (int) $index + 1, 'view' => $pair_view));
 
                 $image_pairs[] = array(
                     'beforeImg' => $pair_before_url,

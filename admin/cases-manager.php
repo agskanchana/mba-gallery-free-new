@@ -598,7 +598,12 @@ function medbeafgallery_cs_render_card($post, $context) {
                     <?php endif; ?>
                 <?php elseif ($can_del) : ?>
                     <a class="button medbeafgallery-cs-restore" href="<?php echo esc_url(medbeafgallery_cs_untrash_url($id)); ?>" data-op="restore" aria-describedby="<?php echo esc_attr($label_id); ?>"><?php esc_html_e('Restore', 'medical-before-after-gallery'); ?></a>
-                    <a class="medbeafgallery-cs-link is-danger" href="<?php echo esc_url(get_delete_post_link($id, '', true)); ?>" data-op="delete" aria-describedby="<?php echo esc_attr($label_id); ?>"><?php esc_html_e('Delete permanently', 'medical-before-after-gallery'); ?></a>
+                    <a class="medbeafgallery-cs-link is-danger" href="<?php echo esc_url(get_delete_post_link($id, '', true)); ?>" data-op="delete"<?php
+                        // How many photos would go with it (free 1.6.0): the confirmation offers to delete them too.
+                        if (function_exists('medbeafgallery_case_photos_to_delete')) {
+                            echo ' data-photos="' . esc_attr(count(medbeafgallery_case_photos_to_delete(array($id)))) . '"';
+                        }
+                    ?> aria-describedby="<?php echo esc_attr($label_id); ?>"><?php esc_html_e('Delete permanently', 'medical-before-after-gallery'); ?></a>
                 <?php endif; ?>
             </div>
         </div>
@@ -637,6 +642,28 @@ function medbeafgallery_cs_tabs_html($state, $counts) {
 }
 
 /**
+ * What happens to cases in the trash and their photos, as HTML (free 1.6.0).
+ *
+ * @return string
+ */
+function medbeafgallery_cs_trash_note() {
+    $days  = defined('EMPTY_TRASH_DAYS') ? (int) EMPTY_TRASH_DAYS : 30;
+    $parts = array();
+    if ($days > 0) {
+        /* translators: %d: number of days */
+        $parts[] = sprintf(_n('Cases in the trash are deleted permanently after %d day.', 'Cases in the trash are deleted permanently after %d days.', $days, 'medical-before-after-gallery'), $days);
+    }
+    $parts[] = function_exists('medbeafgallery_delete_photos_with_case') && medbeafgallery_delete_photos_with_case()
+        ? __('Their photos go with them, unless another case, a category, a doctor or a page uses them.', 'medical-before-after-gallery')
+        : __('Their photos stay in the Media Library.', 'medical-before-after-gallery');
+    $html = esc_html(implode(' ', $parts));
+    if (current_user_can('manage_options') && function_exists('medbeafgallery_photo_deletion_settings_url')) {
+        $html .= ' <a href="' . esc_url(medbeafgallery_photo_deletion_settings_url()) . '">' . esc_html__('Change this in the settings', 'medical-before-after-gallery') . '</a>';
+    }
+    return $html;
+}
+
+/**
  * Results (summary, grid or empty state, pagination) as HTML.
  *
  * @param array $state  Filter state; 'paged' may be corrected to the last page.
@@ -662,6 +689,15 @@ function medbeafgallery_cs_results($state, $counts) {
 
     ob_start();
 
+    if ($total > 0 && 'trash' === $state['status'] && function_exists('medbeafgallery_photos_named_elsewhere')) {
+        // One look through pages and posts for every photo on this page, not one per card.
+        $photo_ids = array();
+        foreach ($query->posts as $post) {
+            $photo_ids = array_merge($photo_ids, medbeafgallery_case_photo_ids($post->ID));
+        }
+        medbeafgallery_photos_named_elsewhere(array_unique($photo_ids));
+    }
+
     if ($total > 0) {
         $from = ($paged - 1) * MEDBEAFGALLERY_CASES_PER_PAGE + 1;
         $to   = min($total, $paged * MEDBEAFGALLERY_CASES_PER_PAGE);
@@ -680,6 +716,9 @@ function medbeafgallery_cs_results($state, $counts) {
                 echo esc_html(sprintf(_n('%d case', '%d cases', $total, 'medical-before-after-gallery'), $total));
             }
         ?></p>
+        <?php if ('trash' === $state['status'] && function_exists('medbeafgallery_cs_trash_note')) : ?>
+            <p class="medbeafgallery-cs-trash-note"><?php echo medbeafgallery_cs_trash_note(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when built ?></p>
+        <?php endif; ?>
         <ul class="medbeafgallery-cs-grid" id="medbeafgallery-cs-grid" aria-labelledby="medbeafgallery-cs-summary">
             <?php
             foreach ($query->posts as $post) {
@@ -793,6 +832,8 @@ function medbeafgallery_cs_enqueue($hook_suffix) {
         'can'     => array(
             'publish' => $type && current_user_can($type->cap->publish_posts),
         ),
+        // The tick "Also delete the photos" starts as the setting says (free 1.6.0).
+        'deletePhotos' => function_exists('medbeafgallery_delete_photos_with_case') ? (medbeafgallery_delete_photos_with_case() ? 'on' : 'off') : '',
         'i18n'    => array(
             'working'        => __('Working…', 'medical-before-after-gallery'),
             'loading'        => __('Loading cases…', 'medical-before-after-gallery'),
@@ -804,6 +845,19 @@ function medbeafgallery_cs_enqueue($hook_suffix) {
             /* translators: %s: case title */
             'deleteQuestion' => __('Delete “%s” permanently?', 'medical-before-after-gallery'),
             'deleteNote'     => __('This cannot be undone. Its photos stay in the Media Library.', 'medical-before-after-gallery'),
+            'deleteNoteOnly' => __('This cannot be undone.', 'medical-before-after-gallery'),
+            /* translators: %d: number of photos */
+            'deletePhotosOne'  => __('Also delete this case’s %d photo', 'medical-before-after-gallery'),
+            /* translators: %d: number of photos */
+            'deletePhotosMany' => __('Also delete this case’s %d photos', 'medical-before-after-gallery'),
+            /* translators: %d: number of photos */
+            'deleteAllPhotosOne'  => __('Also delete their %d photo', 'medical-before-after-gallery'),
+            /* translators: %d: number of photos */
+            'deleteAllPhotosMany' => __('Also delete their %d photos', 'medical-before-after-gallery'),
+            'deletePhotosHint' => __('Only photos that no other case, category, doctor or page uses. Unticked, they stay in the Media Library.', 'medical-before-after-gallery'),
+            'deletePhotosNone' => __('Its photos stay: something else uses them.', 'medical-before-after-gallery'),
+            'deleteAllPhotosNone' => __('Their photos stay: something else uses them.', 'medical-before-after-gallery'),
+            'countingPhotos' => __('Counting photos…', 'medical-before-after-gallery'),
             /* translators: %d: number of cases */
             'bulkDeleteQuestionOne'  => __('Delete %d case permanently?', 'medical-before-after-gallery'),
             /* translators: %d: number of cases */
@@ -973,7 +1027,24 @@ function medbeafgallery_cs_apply($op, $id) {
  * @param string $title  Title when one case changed.
  * @return string
  */
-function medbeafgallery_cs_done_message($op, $done, $title) {
+function medbeafgallery_cs_done_message($op, $done, $title, $photos = 0) {
+    $message = medbeafgallery_cs_done_message_text($op, $done, $title);
+    if ('delete' === $op && $photos > 0) {
+        /* translators: %d: number of photos */
+        $message .= ' ' . sprintf(_n('%d photo was deleted too.', '%d photos were deleted too.', $photos, 'medical-before-after-gallery'), $photos);
+    }
+    return $message;
+}
+
+/**
+ * Message after a change, without the photos.
+ *
+ * @param string $op
+ * @param int    $done
+ * @param string $title
+ * @return string
+ */
+function medbeafgallery_cs_done_message_text($op, $done, $title) {
     if (1 === $done && '' !== $title) {
         switch ($op) {
             case 'trash':
@@ -1022,8 +1093,10 @@ function medbeafgallery_cs_done_message($op, $done, $title) {
 /**
  * AJAX: list and change cases.
  *
- * POST: nonce, op = list|trash|restore|undo|delete|publish|draft, ids[] (for changes),
- *       plus the filter state (status, q, cat, doctor, sort, paged).
+ * POST: nonce, op = list|trash|restore|undo|delete|publish|draft|photos, ids[] (for changes),
+ *       plus the filter state (status, q, cat, doctor, sort, paged). For delete,
+ *       photos = 1|0 (the confirmation's tick; absent = the setting decides).
+ *       op = photos answers only { count, ids }: the photos that would go.
  * Success: medbeafgallery_cs_state_payload() + message, done, failed[], ids[]
  */
 function medbeafgallery_cs_ajax() {
@@ -1042,7 +1115,7 @@ function medbeafgallery_cs_ajax() {
         wp_send_json_success(medbeafgallery_cs_state_payload($state));
     }
 
-    if (!in_array($op, array('trash', 'restore', 'undo', 'delete', 'publish', 'draft'), true)) {
+    if (!in_array($op, array('trash', 'restore', 'undo', 'delete', 'publish', 'draft', 'photos'), true)) {
         wp_send_json_error(array('message' => __('Unknown action.', 'medical-before-after-gallery')), 400);
     }
 
@@ -1053,6 +1126,25 @@ function medbeafgallery_cs_ajax() {
     $ids = array_slice(array_values(array_unique(array_filter(array_map('absint', (array) $raw)))), 0, 200);
     if (empty($ids)) {
         wp_send_json_error(array('message' => __('No cases were selected.', 'medical-before-after-gallery')), 400);
+    }
+
+    // How many photos would go if these cases were deleted together (only cases in
+    // the trash this user may delete).
+    if ('photos' === $op) {
+        $mine = array_values(array_filter($ids, function ($id) {
+            $post = get_post($id);
+            return $post && 'medbeafgallery_case' === $post->post_type && 'trash' === $post->post_status && current_user_can('delete_post', $id);
+        }));
+        $count = $mine && function_exists('medbeafgallery_case_photos_to_delete') ? count(medbeafgallery_case_photos_to_delete($mine)) : 0;
+        wp_send_json_success(array('count' => $count, 'ids' => $mine));
+    }
+
+    // The confirmation's tick decides for this request; without one the setting does.
+    if ('delete' === $op && function_exists('medbeafgallery_case_photo_choice')) {
+        medbeafgallery_case_photo_queue('reset');
+        if (isset($_POST['photos'])) {
+            medbeafgallery_case_photo_choice('1' === sanitize_text_field(wp_unslash($_POST['photos'])));
+        }
     }
 
     $done   = array();
@@ -1075,6 +1167,12 @@ function medbeafgallery_cs_ajax() {
         }
     }
 
+    $photos = 0;
+    if ('delete' === $op && function_exists('medbeafgallery_case_photo_choice')) {
+        $photos = (int) medbeafgallery_case_photo_queue('count');
+        medbeafgallery_case_photo_choice(null);
+    }
+
     if (function_exists('medbeafgallery_clear_cache') && $done) {
         medbeafgallery_clear_cache($done[0]);
     }
@@ -1084,7 +1182,8 @@ function medbeafgallery_cs_ajax() {
     $payload['ids']     = $done;
     $payload['done']    = count($done);
     $payload['failed']  = $failed;
-    $payload['message'] = $done ? medbeafgallery_cs_done_message($op, count($done), 1 === count($done) ? $title : '') : '';
+    $payload['message'] = $done ? medbeafgallery_cs_done_message($op, count($done), 1 === count($done) ? $title : '', $photos) : '';
+    $payload['photos']  = $photos;
 
     if (empty($done)) {
         $payload['message'] = $failed ? $failed[0]['message'] : __('Nothing changed.', 'medical-before-after-gallery');

@@ -507,6 +507,9 @@ class MedBeAfGallerySettings {
         // Off by default: uninstalling must not destroy a practice's case library
         // unless the owner has explicitly asked for it.
         'delete_data_on_uninstall' => false,
+        // On by default (owner decision, 1.6.0): a case deleted permanently takes
+        // its photos with it, when nothing else uses them. Uninstalling never does.
+        'delete_photos_with_case' => true,
         // Off by default: turning this on changes the case numbers visitors see
         // on parent category tiles.
         'rollup_subcategory_counts' => false,

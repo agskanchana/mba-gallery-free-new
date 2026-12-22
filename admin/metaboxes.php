@@ -71,6 +71,7 @@ function medbeafgallery_image_pairs_metabox($post) {
     <div class="medbeafgallery-admin-metabox">
         <p class="description">
             <?php esc_html_e('Add before and after images for this case.', 'medical-before-after-gallery'); ?>
+            <?php esc_html_e('Under each saved photo: what screen readers say for it. It is made from the case (before or after, view, category), never from the title. Alt text you write for a photo in the Media Library is used instead.', 'medical-before-after-gallery'); ?>
         </p>
 
         <!-- Main Before and After Images -->
@@ -87,6 +88,7 @@ function medbeafgallery_image_pairs_metabox($post) {
                                     echo wp_get_attachment_image($main_before_id, 'medium');
                                 endif; ?>
                             </div>
+                            <?php echo medbeafgallery_photo_read_aloud_html($main_before_id, $post->ID, array('role' => 'before', 'pair' => 0)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when built ?>
                             <input type="hidden" name="medbeafgallery_main_before_id" value="<?php echo esc_attr($main_before_id); ?>" id="medbeafgallery-main-before-id">
                             <input type="hidden" name="medbeafgallery_main_before_loaded" value="<?php echo esc_attr($main_before_id); ?>">
                             <button type="button" class="button" id="medbeafgallery-upload-main-before"><?php esc_html_e('Upload Before Image', 'medical-before-after-gallery'); ?></button>
@@ -102,6 +104,7 @@ function medbeafgallery_image_pairs_metabox($post) {
                                     echo wp_get_attachment_image($main_after_id, 'medium');
                                 endif; ?>
                             </div>
+                            <?php echo medbeafgallery_photo_read_aloud_html($main_after_id, $post->ID, array('role' => 'after', 'pair' => 0)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when built ?>
                             <input type="hidden" name="medbeafgallery_main_after_id" value="<?php echo esc_attr($main_after_id); ?>" id="medbeafgallery-main-after-id">
                             <input type="hidden" name="medbeafgallery_main_after_loaded" value="<?php echo esc_attr($main_after_id); ?>">
                             <button type="button" class="button" id="medbeafgallery-upload-main-after"><?php esc_html_e('Upload After Image', 'medical-before-after-gallery'); ?></button>
@@ -158,6 +161,7 @@ function medbeafgallery_image_pairs_metabox($post) {
                                     <div class="medbeafgallery-image-preview" id="medbeafgallery-pair-before-preview-<?php echo esc_attr($index); ?>">
                                         <?php if (!empty($before_id)) : echo wp_get_attachment_image($before_id, 'medium'); endif; ?>
                                     </div>
+                                    <?php echo medbeafgallery_photo_read_aloud_html($before_id, $post->ID, array('role' => 'before', 'pair' => (int) $index + 1, 'view' => $description)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when built ?>
                                     <input type="hidden" class="medbeafgallery-before-id" name="medbeafgallery_pairs[<?php echo esc_attr($index); ?>][before_image]" value="<?php echo esc_attr($before_id); ?>">
                                     <button type="button" class="button medbeafgallery-upload-before-btn"><?php esc_html_e('Upload Before Image', 'medical-before-after-gallery'); ?></button>
                                     <button type="button" class="button medbeafgallery-remove-before-btn" <?php echo empty($before_id) ? 'style="display:none;"' : ''; ?>><?php esc_html_e('Remove', 'medical-before-after-gallery'); ?></button>
@@ -169,6 +173,7 @@ function medbeafgallery_image_pairs_metabox($post) {
                                     <div class="medbeafgallery-image-preview" id="medbeafgallery-pair-after-preview-<?php echo esc_attr($index); ?>">
                                         <?php if (!empty($after_id)) : echo wp_get_attachment_image($after_id, 'medium'); endif; ?>
                                     </div>
+                                    <?php echo medbeafgallery_photo_read_aloud_html($after_id, $post->ID, array('role' => 'after', 'pair' => (int) $index + 1, 'view' => $description)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when built ?>
                                     <input type="hidden" class="medbeafgallery-after-id" name="medbeafgallery_pairs[<?php echo esc_attr($index); ?>][after_image]" value="<?php echo esc_attr($after_id); ?>">
                                     <button type="button" class="button medbeafgallery-upload-after-btn"><?php esc_html_e('Upload After Image', 'medical-before-after-gallery'); ?></button>
                                     <button type="button" class="button medbeafgallery-remove-after-btn" <?php echo empty($after_id) ? 'style="display:none;"' : ''; ?>><?php esc_html_e('Remove', 'medical-before-after-gallery'); ?></button>

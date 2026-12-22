@@ -429,6 +429,22 @@
     display: block;
 }
 
+/* What screen readers say for the photo (1.6.0), read only */
+.medbeafgallery-read-aloud {
+    margin: -4px 0 10px;
+    color: #50575e;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.medbeafgallery-read-aloud-label {
+    font-weight: 600;
+}
+
+.medbeafgallery-image-preview:empty + .medbeafgallery-read-aloud {
+    display: none;
+}
+
 .medbeafgallery-image-description {
     margin-top: 15px;
 }
