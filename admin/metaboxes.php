@@ -182,7 +182,7 @@ function medbeafgallery_image_pairs_metabox($post) {
                         </div>
                         <div class="medbeafgallery-image-description">
                             <label><?php esc_html_e('View Label:', 'medical-before-after-gallery'); ?></label>
-                            <input type="text" class="regular-text" name="medbeafgallery_pairs[<?php echo esc_attr($index); ?>][description]" value="<?php echo esc_attr($description); ?>" placeholder="<?php esc_attr_e('e.g. Front View', 'medical-before-after-gallery'); ?>">
+                            <input type="text" class="regular-text" name="medbeafgallery_pairs[<?php echo esc_attr($index); ?>][description]" value="<?php echo esc_attr($description); ?>" aria-label="<?php esc_attr_e('View Label:', 'medical-before-after-gallery'); ?>" placeholder="<?php esc_attr_e('e.g. Front View', 'medical-before-after-gallery'); ?>">
                         </div>
                     </div>
                     <?php endforeach; ?>
@@ -227,7 +227,7 @@ function medbeafgallery_image_pairs_metabox($post) {
                 </div>
                 <div class="medbeafgallery-image-description">
                     <label><?php esc_html_e('View Label:', 'medical-before-after-gallery'); ?></label>
-                    <input type="text" class="regular-text" name="medbeafgallery_pairs[{{index}}][description]" value="" placeholder="<?php esc_attr_e('e.g. Front View', 'medical-before-after-gallery'); ?>">
+                    <input type="text" class="regular-text" name="medbeafgallery_pairs[{{index}}][description]" value="" aria-label="<?php esc_attr_e('View Label:', 'medical-before-after-gallery'); ?>" placeholder="<?php esc_attr_e('e.g. Front View', 'medical-before-after-gallery'); ?>">
                 </div>
             </div>
         </script>

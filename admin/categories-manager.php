@@ -622,7 +622,7 @@ function medbeafgallery_cm_js_strings() {
         /* translators: %d: number of cases */
         'casesMany'         => __('%d cases', 'medical-before-after-gallery'),
         /* translators: %d: number of cases including subcategories */
-        'casesTree'         => __('%d with subcategories', 'medical-before-after-gallery'),
+        'casesTree'         => __('%d in subcategories', 'medical-before-after-gallery'),
         /* translators: %s: category name */
         'casesLinkLabel'    => __('See the cases filed under “%s”', 'medical-before-after-gallery'),
         'subcategoryOf'     => __('Subcategory', 'medical-before-after-gallery'),

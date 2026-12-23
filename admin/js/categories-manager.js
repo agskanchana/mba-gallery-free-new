@@ -550,7 +550,7 @@
             countNode = el('span', { className: 'medbeafgallery-cm-count is-zero', text: t.noCases });
         }
         var tree = subtreeCount(row);
-        var treeNode = tree > count ? el('span', { className: 'medbeafgallery-cm-count-tree', text: fmt(t.casesTree, tree) }) : null;
+        var treeNode = tree > count ? el('span', { className: 'medbeafgallery-cm-count-tree', text: fmt(t.casesTree, tree - count) }) : null;
 
         var main = el('div', { className: 'medbeafgallery-cm-main' }, [
             el('div', { className: 'medbeafgallery-cm-line' }, [nameNode, countNode, treeNode]),

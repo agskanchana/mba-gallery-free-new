@@ -152,8 +152,11 @@ They are kept, unless you tick "Also delete all cases, categories and their imag
 * Changed: a shorter Pro Features page with pictures and one comparison table
 * Changed: plans and prices are only on the website, so an installed plugin never shows an old one
 * Changed: a page shows one gallery. A second `[medbeafgallery]` on the same page shows people who can edit the page a short note and visitors nothing (two galleries on one page never worked: the second stayed empty)
+* Changed: the gallery asks the server for its categories and its cases at the same time, so it shows up sooner, most of all on phones
+* Added: `medbeafgallery_case_editor_to_fix` lets an add-on tell the case editor's header that something still has to be put right before it says "Ready"
 * Fixed: deleting a staff account with "Delete all content" deleted the photos they had uploaded for the gallery. Those photos are now kept and given to the administrator who deletes the account, and the confirmation screen says so
 * Fixed: saving a case kept every photo as the editor had loaded it, so a photo added meanwhile (for example from the Pro add-on's phone app) was replaced. The main before and after photos are now saved only when you changed them
+* Fixed: on phones, the case editor shows all five steps and the whole example title, and the plugin's screens keep a margin on both sides
 * Privacy: a photo that the Pro add-on covers for privacy (a bar over the eyes, a blurred face) is never shown uncovered. The covers are only on the Pro add-on's copy, so while the add-on is deactivated or deleted the gallery shows its placeholder instead of that photo, and the photo stays out of WordPress's public media list and attachment pages. Your team still sees it in the Media Library and the case editor
 
 = 1.5.1 =

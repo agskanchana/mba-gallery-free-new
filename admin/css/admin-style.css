@@ -5,7 +5,13 @@
 /* General Admin Styling */
 .medbeafgallery-admin-wrap {
     max-width: 1200px;
-    margin: 20px 0;
+    margin: 20px 20px 20px 0;
+}
+
+@media screen and (max-width: 782px) {
+    .medbeafgallery-admin-wrap {
+        margin-right: 10px;
+    }
 }
 .medbeafgallery-coffee-button .dashicons-heart {
     display: block;

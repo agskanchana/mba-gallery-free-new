@@ -267,12 +267,25 @@ function medbeafgallery_ce_enqueue($hook_suffix) {
     }
     $version = defined('MEDBEAFGALLERY_VERSION') ? MEDBEAFGALLERY_VERSION : '1.6.0';
     $base    = plugin_dir_url(__FILE__);
+    $post    = get_post();
+    /**
+     * How many things still have to be put right in this case, beyond the header's own
+     * steps. The Pro add-on counts what its checks find, such as missing patient consent;
+     * until then the header does not say "Ready".
+     *
+     * @since 1.6.0
+     * @param int          $to_fix
+     * @param WP_Post|null $post
+     */
+    $to_fix  = (int) apply_filters('medbeafgallery_case_editor_to_fix', 0, $post);
 
     wp_enqueue_style('medbeafgallery-case-editor', $base . 'css/case-editor.css', array(), $version);
     wp_enqueue_script('medbeafgallery-case-editor', $base . 'js/case-editor.js', array('postbox'), $version, true);
 
     wp_localize_script('medbeafgallery-case-editor', 'medbeafgalleryCaseEditor', array(
         'allCategoryId' => (int) get_option('medbeafgallery_all_category_id', 0),
+        /* translators: %s: number of things to fix */
+        'toFix'         => $to_fix > 0 ? sprintf(_n('%s thing to fix', '%s things to fix', $to_fix, 'medical-before-after-gallery'), number_format_i18n($to_fix)) : '',
         'i18n'          => array(
             'done'        => __('done', 'medical-before-after-gallery'),
             'todo'        => __('to do', 'medical-before-after-gallery'),

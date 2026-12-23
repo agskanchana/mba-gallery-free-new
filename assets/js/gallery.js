@@ -317,8 +317,11 @@ function medbeafgalleryInitCategorySelects() {
 
 async function fetchGalleryData() {
     try {
-        // Fetch categories (we still need this data)
-        const categoriesResponse = await fetch(`${medbeafgalleryRestBase}/categories`);
+        // Both at once: on a phone each trip to the server takes its time.
+        const [categoriesResponse, galleryResponse] = await Promise.all([
+            fetch(`${medbeafgalleryRestBase}/categories`),
+            fetch(`${medbeafgalleryRestBase}/gallery-data`)
+        ]);
         const categories = await categoriesResponse.json();
 
         // Known before the first render, so a parent category matches its
@@ -330,8 +333,6 @@ async function fetchGalleryData() {
             ? pageTree
             : medbeafgalleryCategoryDescendants(categories);
 
-        // Fetch gallery items
-        const galleryResponse = await fetch(`${medbeafgalleryRestBase}/gallery-data`);
         const galleryResult = await galleryResponse.json();
 
         // Before the carousel is wired up, so it works with the final set of tiles.

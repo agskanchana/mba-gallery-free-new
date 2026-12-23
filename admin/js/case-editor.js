@@ -139,12 +139,14 @@
             step.classList.toggle('is-optional', key === 'details');
         });
 
-        var summary = done === total && total > 0 ? i18n.allDone : format(i18n.progress, done, total);
+        var all = done === total && total > 0;
+        var summary = all ? (cfg.toFix || i18n.allDone) : format(i18n.progress, done, total);
         if (summary !== lastSummary && progress) {
             progress.textContent = summary;
             lastSummary = summary;
         }
-        band.classList.toggle('is-complete', done === total && total > 0);
+        band.classList.toggle('is-complete', all && !cfg.toFix);
+        band.classList.toggle('is-to-fix', all && !!cfg.toFix);
         syncActions();
     }
 

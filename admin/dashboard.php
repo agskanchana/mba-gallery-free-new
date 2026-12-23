@@ -70,10 +70,12 @@ function medbeafgallery_admin_page() {
                 <a href="<?php echo esc_url(medbeafgallery_categories_admin_url()); ?>" class="button">
                     <?php esc_html_e('Manage Categories', 'medical-before-after-gallery'); ?>
                 </a>
+                <?php if (!apply_filters('medbeafgallery_has_valid_pro_license', false)) : ?>
                 <a href="https://buymeacoffee.com/wpplugindev" target="_blank" class="button medbeafgallery-coffee-button">
                     <span class="dashicons dashicons-heart"></span>
                     <?php esc_html_e('Love this plugin? Support us!', 'medical-before-after-gallery'); ?>
                 </a>
+                <?php endif; ?>
             </div>
         </div>
 
@@ -229,14 +231,14 @@ function medbeafgallery_display_settings_form_main($settings) {
                     </td>
                 </tr>
                 <tr class="medbeafgallery-crop-size-row">
-                    <th scope="row"><?php esc_html_e('Crop Width', 'medical-before-after-gallery'); ?></th>
+                    <th scope="row"><label for="cropping_width"><?php esc_html_e('Crop Width', 'medical-before-after-gallery'); ?></label></th>
                     <td>
                         <input type="number" name="cropping_width" id="cropping_width" min="1" max="4000" step="1" value="<?php echo esc_attr($settings['cropping_width']); ?>" class="small-text"> px
                         <p class="description"><?php esc_html_e('Output width for cropped images in pixels.', 'medical-before-after-gallery'); ?></p>
                     </td>
                 </tr>
                 <tr class="medbeafgallery-crop-size-row">
-                    <th scope="row"><?php esc_html_e('Crop Height', 'medical-before-after-gallery'); ?></th>
+                    <th scope="row"><label for="cropping_height"><?php esc_html_e('Crop Height', 'medical-before-after-gallery'); ?></label></th>
                     <td>
                         <input type="number" name="cropping_height" id="cropping_height" min="1" max="4000" step="1" value="<?php echo esc_attr($settings['cropping_height']); ?>" class="small-text"> px
                         <p class="description"><?php esc_html_e('Output height for cropped images in pixels.', 'medical-before-after-gallery'); ?></p>
