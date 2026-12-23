@@ -6,8 +6,9 @@
  * WordPress treats an image that is attached to nothing as published: anyone can
  * list it at /wp-json/wp/v2/media and open it at ?attachment_id=…. That is fine
  * for a site's pictures, not for a photo of an unpublished case, a rejected shot
- * or a case that was deleted. Photos a published case shows are left alone, and
- * people who may use the Media Library see everything as before.
+ * or a case that was deleted. Photos a published case shows are left alone (except
+ * photos with privacy covers, whose original file is uncovered), and people who
+ * may use the Media Library see everything as before.
  *
  * This hides the photos; it does not move them. A file's direct address still
  * works for someone who already has it.
@@ -99,6 +100,10 @@ function medbeafgallery_private_photo_ids() {
     // phpcs:enable
 
     $private = array_diff(array_unique(array_map('absint', $known)), array_map('absint', $public));
+
+    // Photos with privacy covers (Pro add-on): here the original, uncovered file
+    // would be linked, even when a published case shows the covered copy.
+    $private = array_unique(array_merge($private, medbeafgallery_covered_photo_ids()));
 
     /**
      * Gallery photos hidden from visitors in WordPress's media list and attachment pages.

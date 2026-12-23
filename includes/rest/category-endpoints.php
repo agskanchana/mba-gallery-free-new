@@ -62,7 +62,7 @@ function medbeafgallery_rest_get_categories() {
             $image_url = '';
 
             if ($image_id) {
-                $image_url = wp_get_attachment_image_url($image_id, 'thumbnail');
+                $image_url = medbeafgallery_category_photo_url($image_id, 'thumbnail');
             }
 
             $formatted_categories[] = array(
@@ -114,7 +114,7 @@ function medbeafgallery_rest_get_categories() {
 function medbeafgallery_get_all_category_image_url() {
     $image_id = get_option('medbeafgallery_all_category_image', '');
     if (!empty($image_id)) {
-        $image_url = wp_get_attachment_image_url($image_id, 'thumbnail');
+        $image_url = medbeafgallery_category_photo_url($image_id, 'thumbnail');
         if ($image_url) {
             return $image_url;
         }
