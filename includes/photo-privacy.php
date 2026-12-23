@@ -60,11 +60,15 @@ function medbeafgallery_case_photo_ids($case_id, $shown = false) {
 }
 
 /**
- * Every gallery photo that visitors are not shown, as attachment IDs.
+ * Patients' photos that no published case shows, as attachment IDs: photos of drafts, replaced
+ * shots, photos left behind by a deleted case.
  *
  * Worked out once per request, and only for requests that could reveal one.
+ *
+ * @since 1.6.0
+ * @return int[]
  */
-function medbeafgallery_private_photo_ids() {
+function medbeafgallery_unpublished_photo_ids() {
     static $cache = array();
     $blog = get_current_blog_id();
     if (isset($cache[$blog])) {
@@ -99,11 +103,24 @@ function medbeafgallery_private_photo_ids() {
     $public = array_merge($public, $wpdb->get_col("SELECT DISTINCT m.meta_value FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_thumbnail_id' AND p.post_status = 'publish'"));
     // phpcs:enable
 
-    $private = array_diff(array_unique(array_map('absint', $known)), array_map('absint', $public));
+    $cache[$blog] = array_values(array_filter(array_diff(array_unique(array_map('absint', $known)), array_map('absint', $public))));
 
-    // Photos with privacy covers (Pro add-on): here the original, uncovered file
+    return $cache[$blog];
+}
+
+/**
+ * Every gallery photo that visitors are not shown, as attachment IDs.
+ */
+function medbeafgallery_private_photo_ids() {
+    static $cache = array();
+    $blog = get_current_blog_id();
+    if (isset($cache[$blog])) {
+        return $cache[$blog];
+    }
+
+    // Also photos with privacy covers (Pro add-on): here the original, uncovered file
     // would be linked, even when a published case shows the covered copy.
-    $private = array_unique(array_merge($private, medbeafgallery_covered_photo_ids()));
+    $private = array_unique(array_merge(medbeafgallery_unpublished_photo_ids(), medbeafgallery_covered_photo_ids()));
 
     /**
      * Gallery photos hidden from visitors in WordPress's media list and attachment pages.
@@ -113,6 +130,48 @@ function medbeafgallery_private_photo_ids() {
     $cache[$blog] = array_values(array_filter(array_map('absint', (array) apply_filters('medbeafgallery_private_photo_ids', array_values($private)))));
 
     return $cache[$blog];
+}
+
+/**
+ * The photos a case had when this request began. Moving one of them inside the case (from an
+ * extra view to the main photos, say) is not adding a photo.
+ *
+ * @since 1.6.0
+ * @param int $case_id Case ID.
+ * @return int[]
+ */
+function medbeafgallery_case_photos_so_far($case_id) {
+    static $photos = array();
+    if (!isset($photos[$case_id])) {
+        $photos[$case_id] = medbeafgallery_case_photo_ids($case_id);
+    }
+
+    return $photos[$case_id];
+}
+
+/**
+ * Whether the current person may put a photo into a case.
+ *
+ * The case editor sends a photo's number, and any number can be typed in. The photos of a case
+ * the person cannot edit (a colleague's draft, a case that was deleted) are not theirs to open,
+ * and in a case of their own they could.
+ *
+ * @since 1.6.0
+ * @param int $photo_id Attachment ID.
+ * @param int $case_id  Case ID.
+ * @return bool
+ */
+function medbeafgallery_user_may_use_photo($photo_id, $case_id) {
+    $photo_id = absint($photo_id);
+    if (!$photo_id
+        || in_array($photo_id, medbeafgallery_case_photos_so_far((int) $case_id), true)
+        || ($case_id && (int) wp_get_post_parent_id($photo_id) === (int) $case_id)
+        || current_user_can('edit_post', $photo_id)) {
+        return true;
+    }
+
+    // Anything else comes from the Media Library, where a patient's unpublished photo is off limits.
+    return current_user_can('upload_files') && !in_array($photo_id, medbeafgallery_unpublished_photo_ids(), true);
 }
 
 /**

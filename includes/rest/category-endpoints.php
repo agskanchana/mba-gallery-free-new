@@ -81,18 +81,7 @@ function medbeafgallery_rest_get_categories() {
         }
     }
 
-    // Always add the "All" category at the beginning
-    $all_image_id = 0;
-    $all_image_url = '';
-
-    if ($all_category_id) {
-        $all_image_id = get_term_meta($all_category_id, 'medbeafgallery_category_image', true);
-        if ($all_image_id) {
-            $all_image_url = wp_get_attachment_image_url($all_image_id, 'thumbnail');
-        }
-    }
-
-    // Always use SVG placeholder with "VIEW ALL" text for the All category
+    // Always add the "All" category at the beginning, with the drawn "VIEW ALL" picture
     $all_image_url = medbeafgallery_generate_all_category_svg();
 
     array_unshift($formatted_categories, array(

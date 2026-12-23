@@ -7,8 +7,8 @@
  * the photos the gallery holds for it go too, with Pro's watermarked and card
  * copies (Pro removes those when an attachment is deleted). Only photos nothing
  * else uses: another case (any status), a category or doctor picture, the "All"
- * picture, a featured image, a page or post, the site logo, the watermark logo.
- * When unsure, the photo is kept.
+ * picture, a featured image, a page or post that shows or names the photo, a
+ * widget, the site logo, the watermark logo. When unsure, the photo is kept.
  *
  * Where there is a screen, it asks: the Cases screen's "Delete permanently" and
  * its bulk delete show a tick, ticked by default. Where WordPress asks nothing
@@ -136,132 +136,148 @@ add_action('updated_post_meta', 'medbeafgallery_case_photo_users_changed', 10, 3
 add_action('deleted_post_meta', 'medbeafgallery_case_photo_users_changed', 10, 3);
 
 /**
- * Whether any of these words appears in a page or post (not a revision, a photo
- * or a case), in a page builder's or another plugin's post data, in a widget or
- * in the theme's settings.
+ * How a photo can be named in a text: words for the database's first look, and
+ * the pattern that decides.
  *
- * @param array $needles id => array('content' => string[], 'data' => string[])
- * @return bool
+ * A text names the photo with its number ("wp-image-12"), with its address or
+ * path from the month's folder on (any size of it; "/" also as a page builder's
+ * data or a link's address writes it), or with its file name alone in quotes.
+ * The words "before" and "after" in a sentence do not name before.jpg, and
+ * neither does before.jpg from another month's folder.
+ *
+ * @param int $photo_id
+ * @return array|null array(words, pattern); null when the photo has no file name.
  */
-function medbeafgallery_photo_text_found($needles) {
-    global $wpdb;
-    $content = array();
-    $data    = array();
-    foreach ($needles as $words) {
-        $content = array_merge($content, $words['content']);
-        $data    = array_merge($data, $words['data']);
+function medbeafgallery_photo_text_signs($photo_id) {
+    $file = (string) get_post_meta($photo_id, '_wp_attached_file', true);
+    $name = wp_basename($file);
+    $stem = (string) preg_replace('/(?:-scaled|-rotated|-e\d{10,13})+$/', '', (string) preg_replace('/\.[^.]+$/', '', $name));
+    if ('' === $stem) {
+        return null;
     }
-    $like = function ($column, $words) use ($wpdb) {
-        $parts = array();
-        foreach (array_unique($words) as $word) {
-            $parts[] = $wpdb->prepare("{$column} LIKE %s", '%' . $wpdb->esc_like($word) . '%'); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed column name
+
+    // As it stands, in an address, and in JSON (letters with accents).
+    $spellings = array_unique(array($stem, rawurlencode($stem), trim((string) wp_json_encode($stem), '"')));
+    $words     = array('wp-image-' . $photo_id);
+    foreach ($spellings as $spelling) {
+        if (strlen($stem) > 5 && preg_match('/\d/', $stem)) {
+            $words[] = $spelling; // IMG_1234: rare enough on its own.
+        } else {
+            array_push($words, '/' . $spelling, '%2F' . $spelling, '"' . $spelling, "'" . $spelling);
         }
-        return '(' . implode(' OR ', $parts) . ')';
+    }
+
+    $quote = function ($text) {
+        return preg_quote($text, '~');
     };
-    $types = "'revision', 'attachment', 'medbeafgallery_case'";
+    $slash = '(?:\\\\*/|%2F)';
+    $types = array_unique(array_merge(array(strtolower((string) pathinfo($name, PATHINFO_EXTENSION))), array('jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'heic')));
+    $names = '(?:' . implode('|', array_map($quote, $spellings)) . ')(?:-pdf|-\d+x\d+|-scaled|-rotated|-e\d{10,13}|@\d+x)*\.(?:' . implode('|', array_map($quote, array_filter($types))) . ')(?![\w-])';
+    // The month's folder. An uploads folder without months, or a file kept somewhere else: any folder.
+    $dir    = preg_match('~^(?:[a-z]:|/)|://~i', $file) || !strpos($file, '/') ? '' : dirname($file);
+    $folder = '' === $dir ? '' : '(?:(?<![\w-])|(?<=%2F))' . implode($slash, array_map($quote, explode('/', $dir)));
 
-    // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- prepared above; runs only while cases are deleted.
-    if ($content && $wpdb->get_var("SELECT ID FROM {$wpdb->posts} WHERE post_type NOT IN ($types) AND " . $like('post_content', $content) . ' LIMIT 1')) {
-        return true;
-    }
-    if (!$data) {
-        return false;
-    }
-    if ($wpdb->get_var("SELECT m.meta_id FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE p.post_type NOT IN ($types) AND m.meta_key NOT IN ('_wp_attached_file', '_wp_attachment_metadata', '_edit_lock') AND " . $like('m.meta_value', $data) . ' LIMIT 1')) {
-        return true;
-    }
-    return (bool) $wpdb->get_var("SELECT option_id FROM {$wpdb->options} WHERE (option_name LIKE 'widget\\_%' OR option_name LIKE 'theme\\_mods\\_%') AND " . $like('option_value', $data) . ' LIMIT 1');
-    // phpcs:enable
+    return array($words, '~wp-image-' . (int) $photo_id . '(?!\d)|' . $folder . $slash . $names . '|["\']' . $names . '\\\\*["\']~i');
 }
 
 /**
- * Which photos the words find: halves the group until each hit is one photo.
+ * Where pages, posts, page builders' and other plugins' post data, widgets and
+ * the theme's settings name these photos. Remembered for the request.
  *
- * @param array $needles id => words
- * @return int[]
- */
-function medbeafgallery_photo_text_hits($needles) {
-    if (!$needles || !medbeafgallery_photo_text_found($needles)) {
-        return array();
-    }
-    if (1 === count($needles)) {
-        return array_keys($needles);
-    }
-    $half = (int) ceil(count($needles) / 2);
-    return array_merge(
-        medbeafgallery_photo_text_hits(array_slice($needles, 0, $half, true)),
-        medbeafgallery_photo_text_hits(array_slice($needles, $half, null, true))
-    );
-}
-
-/**
- * Photos a page, post, widget or theme setting shows or names: by "wp-image-ID",
- * a [gallery] list, or the file name (which finds every size and an escaped URL
- * in a page builder's data). A photo without a file name is counted as used.
- * Remembered for the request.
+ * Not looked at: revisions, media entries and cases (their photos have fields of
+ * their own). A photo without a file name counts as used.
  *
  * @since 1.6.0
- * @param int[] $photo_ids
- * @return int[]
+ * @param int[] $photo_ids Attachment IDs.
+ * @param bool  $reset     Forget what is remembered.
+ * @return array<int, array[]> Attachment ID => places (type, id), five at most; only photos that are named somewhere.
  */
 function medbeafgallery_photos_named_elsewhere($photo_ids, $reset = false) {
     static $known = array();
-    static $galleries = array();
+    static $lists = array();
     global $wpdb;
     $blog = get_current_blog_id();
     if ($reset) {
-        unset($known[$blog], $galleries[$blog]);
+        unset($known[$blog], $lists[$blog]);
         return array();
     }
     if (!isset($known[$blog])) {
         $known[$blog] = array();
+        $lists[$blog] = medbeafgallery_photos_in_shortcode_lists();
     }
 
-    if (!isset($galleries[$blog])) {
-        $galleries[$blog] = array();
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- runs only while cases are deleted.
-        $rows = $wpdb->get_col("SELECT post_content FROM {$wpdb->posts} WHERE post_type NOT IN ('revision', 'attachment', 'medbeafgallery_case') AND post_content LIKE '%[gallery%'");
-        foreach ($rows as $text) {
-            if (preg_match_all('/\[gallery\b([^\]]*)\]/i', $text, $found)) {
-                foreach ($found[1] as $atts) {
-                    if (preg_match_all('/\b(?:ids|include)\s*=\s*["\']?([0-9,\s]+)/i', $atts, $lists)) {
-                        foreach ($lists[1] as $list) {
-                            foreach (wp_parse_id_list($list) as $id) {
-                                $galleries[$blog][$id] = true;
-                            }
+    $photo_ids = array_values(array_unique(array_filter(array_map('absint', (array) $photo_ids))));
+    $signs     = array();
+    foreach (array_diff($photo_ids, array_keys($known[$blog])) as $id) {
+        $known[$blog][$id] = array();
+        foreach (isset($lists[$blog][$id]) ? array_slice($lists[$blog][$id], 0, 5) : array() as $post_id) {
+            $known[$blog][$id]['post:' . $post_id] = array('type' => 'post', 'id' => $post_id);
+        }
+        $signs[$id] = medbeafgallery_photo_text_signs($id);
+        if (null === $signs[$id]) {
+            unset($signs[$id]);
+            $known[$blog][$id]['unknown:0'] = array('type' => 'unknown', 'id' => 0);
+        }
+    }
+
+    // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL -- fixed table and column names, prepared words, whole numbers; runs only while cases are deleted or a delete is prepared.
+    $types   = "'revision', 'attachment', 'medbeafgallery_case'";
+    $sources = array(
+        array("SELECT ID FROM {$wpdb->posts} WHERE post_type NOT IN ($types) AND ", 'post_content', "SELECT 'post' AS type, ID AS id, post_content AS text FROM {$wpdb->posts} WHERE ID"),
+        array("SELECT m.meta_id FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE p.post_type NOT IN ($types) AND m.meta_key NOT IN ('_wp_attached_file', '_wp_attachment_metadata', '_edit_lock') AND ", 'm.meta_value', "SELECT 'post' AS type, post_id AS id, meta_value AS text FROM {$wpdb->postmeta} WHERE meta_id"),
+        array("SELECT option_id FROM {$wpdb->options} WHERE (option_name LIKE 'widget\\_%' OR option_name LIKE 'theme\\_mods\\_%') AND ", 'option_value', "SELECT IF(option_name LIKE 'widget\\_%', 'widget', 'theme') AS type, 0 AS id, option_value AS text FROM {$wpdb->options} WHERE option_id"),
+    );
+    foreach (array_chunk($signs, 25, true) as $chunk) {
+        $words = array();
+        foreach ($chunk as $sign) {
+            $words = array_merge($words, $sign[0]);
+        }
+        foreach ($sources as $source) {
+            $likes = array();
+            foreach (array_unique($words) as $word) {
+                $likes[] = $wpdb->prepare($source[1] . ' LIKE %s', '%' . $wpdb->esc_like($word) . '%');
+            }
+            $rows = array_map('absint', $wpdb->get_col($source[0] . '(' . implode(' OR ', $likes) . ')'));
+            foreach (array_chunk($rows, 20) as $some) {
+                foreach ($wpdb->get_results($source[2] . ' IN (' . implode(',', $some) . ')') as $row) {
+                    foreach ($chunk as $id => $sign) {
+                        if (count($known[$blog][$id]) < 5 && 0 !== preg_match($sign[1], $row->text)) { // An error counts as found.
+                            $known[$blog][$id][$row->type . ':' . $row->id] = array('type' => $row->type, 'id' => (int) $row->id);
                         }
                     }
                 }
             }
         }
     }
+    // phpcs:enable
 
-    $todo    = array_diff(array_map('absint', (array) $photo_ids), array_keys($known[$blog]));
-    $needles = array();
-    foreach ($todo as $id) {
-        $file = (string) get_post_meta($id, '_wp_attached_file', true);
-        $stem = preg_replace('/\.[^.]+$/', '', wp_basename($file));
-        $stem = (string) preg_replace('/(?:-scaled|-rotated|-e\d{13})+$/', '', $stem);
-        if ('' === $stem || isset($galleries[$blog][$id])) {
-            $known[$blog][$id] = true;
-            continue;
-        }
-        $known[$blog][$id] = false;
-        $needles[$id]      = array('content' => array('wp-image-' . $id, $stem), 'data' => array($stem));
-    }
-    foreach (array_chunk($needles, 25, true) as $chunk) {
-        foreach (medbeafgallery_photo_text_hits($chunk) as $id) {
-            $known[$blog][$id] = true;
-        }
-    }
+    return array_map('array_values', array_filter(array_intersect_key($known[$blog], array_flip($photo_ids))));
+}
 
-    $out = array();
-    foreach ((array) $photo_ids as $id) {
-        if (!empty($known[$blog][absint($id)])) {
-            $out[] = absint($id);
+/**
+ * Photos named only by their number in a shortcode: [gallery ids="1,2"] and the
+ * galleries and pictures of page builders that write shortcodes (WPBakery, Divi).
+ *
+ * @return array<int, int[]> Attachment ID => IDs of the posts.
+ */
+function medbeafgallery_photos_in_shortcode_lists() {
+    global $wpdb;
+    $lists = array();
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- fixed text; runs only while cases are deleted or a delete is prepared.
+    $rows = array_map('absint', $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type NOT IN ('revision', 'attachment', 'medbeafgallery_case') AND (post_content LIKE '%[gallery%' OR post_content LIKE '%[vc\\_%' OR post_content LIKE '%[et\\_pb\\_gallery%')"));
+    foreach (array_chunk($rows, 20) as $some) {
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- whole numbers only.
+        foreach ($wpdb->get_results("SELECT ID, post_content FROM {$wpdb->posts} WHERE ID IN (" . implode(',', $some) . ')') as $row) {
+            preg_match_all('/\[(?:gallery|vc_\w+|et_pb_gallery)\b([^\]]*)\]/i', $row->post_content, $found);
+            foreach ($found[1] as $attributes) {
+                preg_match_all('/\b(?:\w*ids|include|\w*images?)\s*=\s*["\']?([0-9,\s]+)/i', $attributes, $numbers);
+                foreach (wp_parse_id_list(implode(',', $numbers[1])) as $id) {
+                    $lists[$id][(int) $row->ID] = (int) $row->ID;
+                }
+            }
         }
     }
-    return $out;
+    return $lists;
 }
 
 /**
@@ -273,57 +289,84 @@ function medbeafgallery_photos_named_elsewhere_reset() {
 add_action('save_post', 'medbeafgallery_photos_named_elsewhere_reset');
 
 /**
- * Of these photos, the ones something other than these cases uses.
+ * What uses these photos besides these cases.
+ *
+ * A place has a type and an ID: 'case' (another case, in any state), 'term' (a
+ * category or doctor), 'site' (the "All" tile, watermark logo, site logo, site
+ * icon), 'post' (shown in or the featured image of a page or post), 'widget',
+ * 'theme', 'attached' (uploaded from another page or case), 'other' (another
+ * plugin says so) or 'unknown' (the photo has no file name to look for).
  *
  * @since 1.6.0
  * @param int[] $photo_ids Attachment IDs.
- * @param int[] $case_ids  The cases being deleted.
- * @return int[] Attachment IDs in use elsewhere.
+ * @param int[] $case_ids  The cases that do not count.
+ * @return array<int, array[]> Attachment ID => places; only photos in use elsewhere.
  */
-function medbeafgallery_photos_used_elsewhere($photo_ids, $case_ids) {
+function medbeafgallery_photo_places($photo_ids, $case_ids = array()) {
     global $wpdb;
     $photo_ids = array_values(array_unique(array_filter(array_map('absint', (array) $photo_ids))));
     $case_ids  = array_values(array_unique(array_filter(array_map('absint', (array) $case_ids))));
     if (!$photo_ids) {
         return array();
     }
-    $used = array();
+    $places = array_fill_keys($photo_ids, array());
+    $add    = function ($photo_id, $type, $id = 0) use (&$places) {
+        if (isset($places[(int) $photo_id])) {
+            $places[(int) $photo_id][$type . ':' . (int) $id] = array('type' => $type, 'id' => (int) $id);
+        }
+    };
 
     // Another case, in any state.
     $users = medbeafgallery_case_photo_users();
     foreach ($photo_ids as $photo_id) {
-        if (isset($users[$photo_id]) && array_diff($users[$photo_id], $case_ids)) {
-            $used[] = $photo_id;
+        foreach (array_diff(isset($users[$photo_id]) ? $users[$photo_id] : array(), $case_ids) as $case_id) {
+            $add($photo_id, 'case', $case_id);
         }
     }
 
-    // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- integer lists and placeholders only; runs only while cases are deleted.
-    $in       = implode(',', $photo_ids);
-    $not_mine = $case_ids ? ' AND post_id NOT IN (' . implode(',', $case_ids) . ')' : '';
+    // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- integer lists only; runs only while cases are deleted or a delete is prepared.
+    $in = implode(',', $photo_ids);
 
     // Category pictures, doctor portraits, add-ons' term pictures (Pro: category icons):
     // any term field holding the photo's ID, so an add-on that does not say which
     // fields hold photos (Pro before 1.7.0) never loses one.
-    $used = array_merge($used, $wpdb->get_col("SELECT meta_value FROM {$wpdb->termmeta} WHERE meta_value IN ($in)"));
+    foreach ($wpdb->get_results("SELECT term_id, meta_value FROM {$wpdb->termmeta} WHERE meta_value IN ($in)") as $row) {
+        $add($row->meta_value, 'term', $row->term_id);
+    }
 
     // Site-wide pictures: the "All" tile, the watermark logo, the site logo and icon.
     $settings = get_option('medbeafgallery_settings', array());
-    $used[]   = get_option('medbeafgallery_all_category_image', 0);
-    $used[]   = is_array($settings) && isset($settings['watermark_image']) ? $settings['watermark_image'] : 0;
-    $used[]   = get_theme_mod('custom_logo', 0);
-    $used[]   = get_option('site_icon', 0);
+    $site     = array(
+        get_option('medbeafgallery_all_category_image', 0),
+        is_array($settings) && isset($settings['watermark_image']) ? $settings['watermark_image'] : 0,
+        get_theme_mod('custom_logo', 0),
+        get_option('site_icon', 0),
+    );
+    foreach (array_filter($site, 'is_scalar') as $photo_id) {
+        $add($photo_id, 'site');
+    }
 
     // The featured image of any post, in any state.
-    $used = array_merge($used, $wpdb->get_col("SELECT meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_thumbnail_id' AND meta_value IN ($in){$not_mine}"));
+    foreach ($wpdb->get_results("SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_thumbnail_id' AND meta_value IN ($in)") as $row) {
+        if (!in_array((int) $row->post_id, $case_ids, true)) {
+            $add($row->meta_value, 'post', $row->post_id);
+        }
+    }
 
     // Attached to (uploaded from) another post or case.
-    $not_cases = $case_ids ? ' AND post_parent NOT IN (' . implode(',', $case_ids) . ')' : '';
-    $used      = array_merge($used, $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE ID IN ($in) AND post_parent > 0{$not_cases}"));
+    foreach ($wpdb->get_results("SELECT ID, post_parent FROM {$wpdb->posts} WHERE ID IN ($in) AND post_parent > 0") as $row) {
+        if (!in_array((int) $row->post_parent, $case_ids, true)) {
+            $add($row->ID, 'attached', $row->post_parent);
+        }
+    }
     // phpcs:enable
 
     // Shown in a page or post, named in a page builder's data, a widget or the theme's settings.
-    $used = array_map('absint', $used);
-    $used = array_merge($used, medbeafgallery_photos_named_elsewhere(array_diff($photo_ids, $used)));
+    foreach (medbeafgallery_photos_named_elsewhere($photo_ids) as $photo_id => $named) {
+        foreach ($named as $place) {
+            $add($photo_id, $place['type'], $place['id']);
+        }
+    }
 
     /**
      * Photos that must outlive the deleted cases because something else uses them.
@@ -334,9 +377,100 @@ function medbeafgallery_photos_used_elsewhere($photo_ids, $case_ids) {
      * @param int[] $photo_ids The photos the cases hold.
      * @param int[] $case_ids  The cases being deleted.
      */
-    $used = (array) apply_filters('medbeafgallery_photos_used_elsewhere', $used, $photo_ids, $case_ids);
+    $used = array_map('absint', (array) apply_filters('medbeafgallery_photos_used_elsewhere', array_keys(array_filter($places)), $photo_ids, $case_ids));
+    foreach ($photo_ids as $photo_id) {
+        if (!in_array($photo_id, $used, true)) {
+            unset($places[$photo_id]);
+        } elseif (!$places[$photo_id]) {
+            $add($photo_id, 'other');
+        }
+    }
 
-    return array_values(array_intersect($photo_ids, array_unique(array_filter(array_map('absint', $used)))));
+    return array_map('array_values', $places);
+}
+
+/**
+ * Of these photos, the ones something other than these cases uses.
+ *
+ * @since 1.6.0
+ * @param int[] $photo_ids Attachment IDs.
+ * @param int[] $case_ids  The cases being deleted.
+ * @return int[] Attachment IDs in use elsewhere.
+ */
+function medbeafgallery_photos_used_elsewhere($photo_ids, $case_ids) {
+    return array_keys(medbeafgallery_photo_places($photo_ids, $case_ids));
+}
+
+/**
+ * A place in words, with a link to it for people who may edit it.
+ *
+ * @since 1.6.0
+ * @param array $place One of medbeafgallery_photo_places().
+ * @return array label, url ('' = no link)
+ */
+function medbeafgallery_photo_place_label($place) {
+    $id = (int) $place['id'];
+    switch ($place['type']) {
+        case 'case':
+        case 'post':
+        case 'attached':
+            $type = get_post_type_object((string) get_post_type($id));
+            $kind = $type ? $type->labels->singular_name : __('Content', 'medical-before-after-gallery');
+            $mine = current_user_can('edit_post', $id);
+            if (!$mine && 'publish' !== get_post_status($id)) {
+                /* translators: %s: kind of content (Page, Post, Case) */
+                return array('label' => sprintf(__('%s (someone else’s, not published)', 'medical-before-after-gallery'), $kind), 'url' => '');
+            }
+            $title = wp_strip_all_tags(get_the_title($id));
+            /* translators: 1: kind of content (Page, Post, Case), 2: its title */
+            $label = sprintf(__('%1$s “%2$s”', 'medical-before-after-gallery'), $kind, '' !== $title ? $title : __('(no title)', 'medical-before-after-gallery'));
+            return array('label' => $label, 'url' => $mine ? (string) get_edit_post_link($id, 'raw') : '');
+        case 'term':
+            $term = get_term($id);
+            if (!$term instanceof WP_Term) {
+                break;
+            }
+            $taxonomy = get_taxonomy($term->taxonomy);
+            /* translators: 1: kind of group (Category, Doctor), 2: its name */
+            $label = sprintf(__('%1$s “%2$s”', 'medical-before-after-gallery'), $taxonomy ? $taxonomy->labels->singular_name : $term->taxonomy, $term->name);
+            return array('label' => $label, 'url' => current_user_can('edit_term', $id) ? (string) get_edit_term_link($term) : '');
+        case 'widget':
+            return array('label' => __('A widget', 'medical-before-after-gallery'), 'url' => current_user_can('edit_theme_options') ? admin_url('widgets.php') : '');
+        case 'theme':
+            return array('label' => __('The theme’s settings', 'medical-before-after-gallery'), 'url' => current_user_can('edit_theme_options') ? admin_url('customize.php') : '');
+        case 'site':
+            return array('label' => __('The site’s logo, icon, watermark or “All” picture', 'medical-before-after-gallery'), 'url' => '');
+    }
+    return array('label' => __('Another plugin or theme', 'medical-before-after-gallery'), 'url' => '');
+}
+
+/**
+ * The photos that stay when these cases go, because something else uses them.
+ *
+ * @since 1.6.0
+ * @param int[] $case_ids Case IDs.
+ * @return array[] id, name, where (label and url of each place), can_delete (false while another
+ *                 case or the site itself uses it, and for people who may not delete the photo)
+ */
+function medbeafgallery_case_photos_in_use($case_ids) {
+    $photos = array();
+    foreach (array_filter(array_map('absint', (array) $case_ids)) as $case_id) {
+        $photos = array_merge($photos, medbeafgallery_case_photo_ids($case_id));
+    }
+    $out = array();
+    foreach (medbeafgallery_photo_places($photos, $case_ids) as $photo_id => $places) {
+        if ('attachment' !== get_post_type($photo_id)) {
+            continue;
+        }
+        $title = wp_strip_all_tags(get_the_title($photo_id));
+        $out[] = array(
+            'id'         => $photo_id,
+            'name'       => '' !== $title ? $title : '#' . $photo_id,
+            'where'      => array_map('medbeafgallery_photo_place_label', $places),
+            'can_delete' => current_user_can('delete_post', $photo_id) && !array_intersect(wp_list_pluck($places, 'type'), array('case', 'site', 'other')),
+        );
+    }
+    return $out;
 }
 
 /**

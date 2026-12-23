@@ -342,22 +342,6 @@ add_action('wp_enqueue_scripts', 'medbeafgallery_enqueue_scripts');
 }
 
 /**
- * Enhanced security: Add nonce verification for AJAX calls
- */
-function medbeafgallery_verify_ajax_nonce() {
-    $action = isset($_REQUEST['action']) ? sanitize_text_field(wp_unslash($_REQUEST['action'])) : '';
-
-    if (strpos($action, 'medical-before-after-gallery') !== false) {
-        $nonce = isset($_REQUEST['nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['nonce'])) : '';
-        if (!wp_verify_nonce($nonce, 'medical-before-after-gallery_nonce')) {
-            wp_die(esc_html__('Security check failed', 'medical-before-after-gallery'), esc_html__('Security Error', 'medical-before-after-gallery'), array('response' => 403));
-        }
-    }
-}
-add_action('wp_ajax_nopriv_medbeafgallery_get_cases', 'medbeafgallery_verify_ajax_nonce', 1);
-add_action('wp_ajax_medbeafgallery_get_cases', 'medbeafgallery_verify_ajax_nonce', 1);
-
-/**
  * Log errors for debugging (only in debug mode)
  */
 function medbeafgallery_log_error($message, $data = null) {

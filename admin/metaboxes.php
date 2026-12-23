@@ -306,6 +306,51 @@ function medbeafgallery_editor_photo_changed($posted, $loaded_field) {
 }
 
 /**
+ * Whether the person saving a case may use this photo in it. If not, the photo is not saved and
+ * the editor says why.
+ *
+ * @since 1.6.0
+ * @param int $image_id Attachment ID as posted.
+ * @param int $post_id  Case ID.
+ * @return bool
+ */
+function medbeafgallery_editor_accepts_photo($image_id, $post_id) {
+    if (medbeafgallery_user_may_use_photo($image_id, $post_id)) {
+        return true;
+    }
+    add_filter('redirect_post_location', 'medbeafgallery_photo_refused_location');
+
+    return false;
+}
+
+/** Tell the next page that a photo was refused. */
+function medbeafgallery_photo_refused_location($location) {
+    return add_query_arg('medbeafgallery_photo_refused', '1', $location);
+}
+
+/** Say why a photo is missing after saving. */
+function medbeafgallery_photo_refused_notice() {
+    $screen = get_current_screen();
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows a message.
+    if (empty($_GET['medbeafgallery_photo_refused']) || !$screen || 'medbeafgallery_case' !== $screen->post_type) {
+        return;
+    }
+    ?>
+    <div class="notice notice-error is-dismissible">
+        <p><?php esc_html_e('A photo was not saved in this case. It belongs to a case you cannot edit, or your account may not use the Media Library. Ask an administrator to add it for you.', 'medical-before-after-gallery'); ?></p>
+    </div>
+    <?php
+}
+add_action('admin_notices', 'medbeafgallery_photo_refused_notice');
+
+/** The message belongs to one save: WordPress takes this out of the address bar. */
+function medbeafgallery_photo_refused_removable($args) {
+    $args[] = 'medbeafgallery_photo_refused';
+    return $args;
+}
+add_filter('removable_query_args', 'medbeafgallery_photo_refused_removable');
+
+/**
  * Save meta box data when the post is saved
  */
 function medbeafgallery_save_meta_data($post_id) {
@@ -329,6 +374,9 @@ function medbeafgallery_save_meta_data($post_id) {
         return;
     }
 
+    // Remember the photos the case has now: add-ons save theirs after this.
+    medbeafgallery_case_photos_so_far($post_id);
+
     // Save main before/after images
     foreach (array('before', 'after') as $role) {
         $field = 'medbeafgallery_main_' . $role . '_id';
@@ -339,6 +387,9 @@ function medbeafgallery_save_meta_data($post_id) {
         // A photo the person did not change stays as it is now: the Capture app may
         // have added one while the editor was open.
         if (!medbeafgallery_editor_photo_changed($image_id, 'medbeafgallery_main_' . $role . '_loaded')) {
+            continue;
+        }
+        if (!medbeafgallery_editor_accepts_photo($image_id, $post_id)) {
             continue;
         }
         // Empty clears the photo; anything else has to be an image. An ID that is

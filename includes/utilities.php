@@ -663,9 +663,11 @@ function medbeafgallery_get_display_image_url($attachment_id, $size = 'full') {
 
     // A photo with privacy covers is shown only through the add-on's copy with
     // the covers drawn on it. When the address still points at the original file
-    // (the add-on is deactivated or deleted, so nothing replaced it), visitors get
-    // the placeholder instead.
-    if (is_string($url) && '' !== $url && medbeafgallery_photo_is_covered($attachment_id) && medbeafgallery_url_is_original_photo($url, $attachment_id)) {
+    // (the add-on is deactivated or deleted, so nothing replaced it), or comes from
+    // an add-on that does not draw covers (Pro before 1.7.0), visitors get the
+    // placeholder instead.
+    if (is_string($url) && '' !== $url && medbeafgallery_photo_is_covered($attachment_id)
+        && (!medbeafgallery_covers_supported() || medbeafgallery_url_is_original_photo($url, $attachment_id))) {
         return '';
     }
 
@@ -736,6 +738,19 @@ function medbeafgallery_photo_is_covered($attachment_id) {
      * @param int  $attachment_id Attachment ID.
      */
     return (bool) apply_filters('medbeafgallery_photo_is_covered', $covered, $attachment_id);
+}
+
+/**
+ * Whether the active add-on draws privacy covers on the photos it shows.
+ *
+ * Without this answer (no add-on, or Pro before 1.7.0, which would show its own
+ * uncovered copy) a covered photo is not shown at all.
+ *
+ * @since 1.6.0
+ * @return bool
+ */
+function medbeafgallery_covers_supported() {
+    return (bool) apply_filters('medbeafgallery_covers_supported', false);
 }
 
 /**
