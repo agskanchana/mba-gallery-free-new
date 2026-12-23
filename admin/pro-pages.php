@@ -125,7 +125,7 @@ function medbeafgallery_photo_app_page() {
     );
     ?>
     <div class="wrap medbeafgallery-pp">
-        <h1 class="medbeafgallery-pp-title"><?php esc_html_e('Photo app', 'medical-before-after-gallery'); ?> <span class="medbeafgallery-pp-tag"><?php esc_html_e('Pro add-on', 'medical-before-after-gallery'); ?></span></h1>
+        <h1 class="medbeafgallery-pp-title"><?php echo medbeafgallery_logo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped there. ?><?php esc_html_e('Photo app', 'medical-before-after-gallery'); ?> <span class="medbeafgallery-pp-tag"><?php esc_html_e('Pro add-on', 'medical-before-after-gallery'); ?></span></h1>
 
         <section class="medbeafgallery-pp-hero">
             <div>
@@ -251,7 +251,7 @@ function medbeafgallery_pro_features_page() {
     };
     ?>
     <div class="wrap medbeafgallery-pp">
-        <h1 class="medbeafgallery-pp-title"><?php esc_html_e('Pro Features', 'medical-before-after-gallery'); ?></h1>
+        <h1 class="medbeafgallery-pp-title"><?php echo medbeafgallery_logo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped there. ?><?php esc_html_e('Pro Features', 'medical-before-after-gallery'); ?></h1>
         <p class="medbeafgallery-pp-lead"><?php esc_html_e('Pro is a separate add-on for this plugin. Your cases, photos and settings stay where they are, and the free plugin keeps working without it.', 'medical-before-after-gallery'); ?></p>
         <?php medbeafgallery_pro_buttons(array('https://medicalbeforeaftergallery.com/demo/', __('Try the live demos', 'medical-before-after-gallery'), true)); ?>
 

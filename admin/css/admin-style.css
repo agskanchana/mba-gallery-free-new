@@ -19,6 +19,17 @@
     font-weight: 600;
 }
 
+/* The plugin's icon next to a screen's name */
+.medbeafgallery-screen-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.medbeafgallery-logo {
+    flex: 0 0 auto;
+}
+
 /* Small Header CTA Banner */
 .medbeafgallery-header-cta {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);

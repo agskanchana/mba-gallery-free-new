@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
 function medbeafgallery_settings_page() {
     ?>
     <div class="wrap medbeafgallery-admin-wrap">
-        <h1><?php esc_html_e('Medical Before After Gallery', 'medical-before-after-gallery'); ?></h1>
+        <h1><?php esc_html_e('MBA Gallery', 'medical-before-after-gallery'); ?></h1>
 
         <div class="notice notice-info">
             <p><?php esc_html_e('Use the shortcode [medbeafgallery] to display your gallery on any page.', 'medical-before-after-gallery'); ?></p>
