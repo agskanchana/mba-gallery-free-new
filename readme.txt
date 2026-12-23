@@ -49,7 +49,7 @@ The optional [Pro add-on](https://medicalbeforeaftergallery.com/) adds:
 * Masonry layout plus Refined grid, Flip wall, Expanding strips, Open row, Spotlight, Procedure rows, Editorial, Angles and Uncropped layouts, style presets, slider, hover and switch cards
 * Case-window styles: Cinema, Drawer, Comparison desk with a linked magnifier, Case story, and a swipeable story mode on phones
 * Eight more category styles — tabs, photo pills, treatment cards, area then treatment, side menu, search first, icon chips and a filter bar — with 92 icons to choose from (among them a dental set: implants, crowns, veneers, braces, aligners, whitening…) or your own
-* Treatment hub, "concern first" and doctor-portfolio page structures, collections, and compare two cases side by side
+* Treatment hub, "concern first" and doctor-portfolio page structures, and compare two cases side by side
 * Single-case embed for procedure pages and blog posts, in side-by-side, stacked or compact card layouts, and a category carousel embed
 * Progress timeline with real, dated photos (6 weeks, 3 months, 1 year…), in every case window and in the single-case embed
 * "Find by area" body and face map, and "Help me choose" guided search
