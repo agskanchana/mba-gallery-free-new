@@ -74,14 +74,14 @@ The optional [Pro add-on](https://medicalbeforeaftergallery.com/) adds:
 
 1. Upload the plugin files to `/wp-content/plugins/medical-before-after-gallery/`, or install it from the Plugins screen
 2. Activate the plugin through the 'Plugins' screen in WordPress
-3. Go to Medical Before After Gallery in your admin dashboard to choose your settings
+3. Open MBA Gallery in the WordPress admin menu to choose your settings
 4. Add your categories and your first case (and, optionally, your doctors)
 5. Add the shortcode `[medbeafgallery]` to any page or post
 
 == Frequently Asked Questions ==
 
 = How do I add a before and after gallery to a page? =
-Add your cases under Medical Before After Gallery, give each one a category, then put the shortcode `[medbeafgallery]` on any page or post. Options go in the shortcode, for example `[medbeafgallery category_style="buttons" card_style="reveal" items_per_page="9"]`.
+Add your cases under MBA Gallery, give each one a category, then put the shortcode `[medbeafgallery]` on any page or post. Options go in the shortcode, for example `[medbeafgallery category_style="buttons" card_style="reveal" items_per_page="9"]`.
 
 = Does it work with the block editor, Elementor or Divi? =
 It works wherever WordPress runs shortcodes: the block editor's Shortcode block, the classic editor, and page builders through their shortcode or text modules.
@@ -140,6 +140,7 @@ They are kept, unless you tick "Also delete all cases, categories and their imag
 * Added: deleting a case permanently also deletes its photos, when nothing else uses them (no other case, category, doctor, featured image, page or post; when the plugin cannot tell, the photo stays). The Cases screen asks each time, ticked by default and saying how many photos; where WordPress asks nothing (the classic case list, Empty Trash, the automatic emptying of the trash) the new setting under Data & Uninstall decides. It is on unless you switch it off. Deleting the plugin never deletes photos
 * Changed: a photo without alt text of its own is read aloud from the case: before or after, the pair's view label and the category, for example "After, Front view, Rhinoplasty". It used to read the case title, which can be a patient reference. The case editor shows the text under each photo, and alt text you wrote in the Media Library is never changed
 * Added: a "Photo App (Pro)" page that shows how the Pro add-on's phone app matches after photos to before photos
+* Changed: the admin menu is now called "MBA Gallery" and has its own coloured icon. Screens, addresses and settings stay where they were
 * Changed: a shorter Pro Features page with pictures and one comparison table
 * Changed: plans and prices are only on the website, so an installed plugin never shows an old one
 * Changed: a page shows one gallery. A second `[medbeafgallery]` on the same page shows people who can edit the page a short note and visitors nothing (two galleries on one page never worked: the second stayed empty)

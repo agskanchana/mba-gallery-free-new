@@ -56,7 +56,7 @@ function medbeafgallery_admin_page() {
     ));
     ?>
     <div class="wrap medbeafgallery-admin-wrap">
-        <h1><?php esc_html_e('Medical Before After Gallery Dashboard', 'medical-before-after-gallery'); ?></h1>
+        <h1 class="medbeafgallery-screen-title"><?php echo medbeafgallery_logo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped there. ?><?php esc_html_e('MBA Gallery', 'medical-before-after-gallery'); ?></h1>
 
         <div class="medbeafgallery-admin-header">
             <div class="medbeafgallery-admin-header-info">

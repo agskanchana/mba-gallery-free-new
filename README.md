@@ -74,7 +74,7 @@ shortcode or text modules of page builders.
 
 1. In WordPress, go to **Plugins → Add New**, search for "Medical Before After Gallery", then install and
    activate it.
-2. Open **Medical Before After Gallery** in the admin menu and choose your settings.
+2. Open **MBA Gallery** in the admin menu and choose your settings.
 3. Add your categories and your first case (and, optionally, your doctors).
 4. Put `[medbeafgallery]` on any page or post.
 

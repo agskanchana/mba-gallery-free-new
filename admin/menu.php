@@ -11,24 +11,72 @@ if (!defined('ABSPATH')) {
 }
 
 /**
+ * The plugin's icon: a before/after slider in two colours, for the admin menu and
+ * the headers of the plugin's screens. The Pro add-on uses it too.
+ *
+ * It is a file address on purpose. WordPress paints menu icons given as SVG data in
+ * one colour (wp-admin/js/svg-painter.js), but leaves an image file as it is.
+ *
+ * @return string URL.
+ */
+function medbeafgallery_menu_icon_url() {
+    return MEDBEAFGALLERY_URL . 'assets/images/mba-gallery-icon.svg?ver=' . MEDBEAFGALLERY_VERSION;
+}
+
+/**
+ * The icon as an image for a screen's heading. Decorative: the name stands next to it.
+ *
+ * @param int $size Width and height in pixels.
+ * @return string HTML.
+ */
+function medbeafgallery_logo($size = 28) {
+    return sprintf('<img class="medbeafgallery-logo" src="%s" width="%2$d" height="%2$d" alt="">', esc_url(medbeafgallery_menu_icon_url()), absint($size));
+}
+
+/**
+ * Show the menu icon at its own size and in full colour: WordPress makes image
+ * icons paler until the item is pointed at.
+ */
+function medbeafgallery_menu_icon_style() {
+    wp_add_inline_style(
+        'admin-menu',
+        '#adminmenu .wp-menu-image img[src*="mba-gallery-icon.svg"]{box-sizing:content-box;width:20px;height:20px;padding:7px 0 0;opacity:1}'
+    );
+}
+add_action('admin_enqueue_scripts', 'medbeafgallery_menu_icon_style');
+
+/**
  * Add MEDBEAFGALLERY Gallery admin menu
  */
 function medbeafgallery_admin_menu() {
+    global $menu;
+
     // Always add main menu item (dashboard handles license check internally)
     add_menu_page(
-        esc_html__('Medical Before After Gallery', 'medical-before-after-gallery'),
+        esc_html__('MBA Gallery', 'medical-before-after-gallery'),
         esc_html__('Medical Before After Gallery', 'medical-before-after-gallery'),
         'manage_options',
         'medbeafgallery-gallery',
         'medbeafgallery_admin_page',
-        'dashicons-format-gallery',
+        medbeafgallery_menu_icon_url(),
         30
     );
+
+    // The menu reads "MBA Gallery". WordPress names the screens below it after the
+    // title given above ("medical-before-after-gallery_page_…") and add-ons look for
+    // those names, so only the label people read is changed.
+    if (is_array($menu)) {
+        foreach ($menu as $position => $item) {
+            if (isset($item[2]) && 'medbeafgallery-gallery' === $item[2]) {
+                $menu[$position][0] = esc_html__('MBA Gallery', 'medical-before-after-gallery'); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+            }
+        }
+    }
 
     // Add submenu items
     add_submenu_page(
         'medbeafgallery-gallery',
-        esc_html__('Dashboard', 'medical-before-after-gallery'),
+        esc_html__('MBA Gallery', 'medical-before-after-gallery'),
         esc_html__('Dashboard', 'medical-before-after-gallery'),
         'manage_options',
         'medbeafgallery-gallery',
