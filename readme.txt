@@ -34,6 +34,7 @@ https://www.youtube.com/watch?v=LHW8qlbSHco
 * **Custom colours** — solid colours or gradients to match your brand
 * **Mobile first** — cards, slider and case window work with touch, at any screen width
 * **Accessible** — keyboard navigation, screen-reader labels, focus management, "reduce motion" respected
+* **A block and an Elementor widget** — add "Before & After Gallery" in the block editor or in Elementor, choose its options and see the gallery while you edit
 * **Shortcode options** — `[medbeafgallery items_per_page="9" default_category="face" category_style="buttons" card_style="reveal" show_filters="false"]`
 * Up to 12 cases and 4 categories
 
@@ -76,15 +77,18 @@ The optional [Pro add-on](https://medicalbeforeaftergallery.com/) adds:
 2. Activate the plugin through the 'Plugins' screen in WordPress
 3. Go to Medical Before After Gallery in your admin dashboard to choose your settings
 4. Add your categories and your first case (and, optionally, your doctors)
-5. Add the shortcode `[medbeafgallery]` to any page or post
+5. On the page for your results, add the "Before & After Gallery" block or Elementor widget, or paste the shortcode `[medbeafgallery]`
 
 == Frequently Asked Questions ==
 
 = How do I add a before and after gallery to a page? =
-Add your cases under Medical Before After Gallery, give each one a category, then put the shortcode `[medbeafgallery]` on any page or post. Options go in the shortcode, for example `[medbeafgallery category_style="buttons" card_style="reveal" items_per_page="9"]`.
+Add your cases under Medical Before After Gallery, give each one a category, then edit the page and add "Before & After Gallery" (a block in the block editor, a widget in Elementor). Anywhere else, put the shortcode `[medbeafgallery]` on the page. Options go in the shortcode, for example `[medbeafgallery category_style="buttons" card_style="reveal" items_per_page="9"]`.
 
 = Does it work with the block editor, Elementor or Divi? =
-It works wherever WordPress runs shortcodes: the block editor's Shortcode block, the classic editor, and page builders through their shortcode or text modules.
+Yes. The block editor (WordPress 6.3 or newer) has a "Before & After Gallery" block and Elementor (3.5 or newer) a widget with the same name; both show the gallery while you edit. Divi, other page builders and the classic editor show it with the shortcode, through their shortcode or text module.
+
+= What happens to my pages when I switch from the shortcode to the block? =
+Nothing changes for visitors: the block and the widget draw the gallery with the same shortcode. Pages with the shortcode keep working, so there is no need to switch.
 
 = Which practices is it for? =
 Any practice that shows treatment results: plastic and cosmetic surgery, dermatology, dentistry and orthodontics, hair restoration, med spas and weight-loss clinics. Categories, doctors and case details are yours to name.
@@ -136,6 +140,10 @@ They are kept, unless you tick "Also delete all cases, categories and their imag
 == Changelog ==
 
 = 1.6.0 =
+* Added: a "Before & After Gallery" block for the block editor (WordPress 6.3 or newer) and a widget with the same name for Elementor (3.5 or newer), with the gallery's options and a preview while you edit. A choice you do not make follows the gallery settings. The shortcode works as before
+* Added: with the Pro add-on, its gallery options are in the same block and widget. They stay in the page while the add-on is switched off
+* Added: `medbeafgallery_gallery_embed_options` lets an add-on add options to the block and the widget
+* Changed: a page with the block or the widget loads the gallery's styles in its head, as a page with the shortcode does
 * Added: the Cases screen says when a case could not be published and why, instead of reporting it as published. Add-ons can check a case before it is published there (`medbeafgallery_cs_publish_check`), add a badge to its card (`medbeafgallery_cs_card_badges`) and refresh the list (the `medbeafgallery:cs-refresh` event)
 * Added: deleting a case permanently also deletes its photos, when nothing else uses them (no other case, category, doctor, featured image, page or post; when the plugin cannot tell, the photo stays). The Cases screen asks each time, ticked by default and saying how many photos; where WordPress asks nothing (the classic case list, Empty Trash, the automatic emptying of the trash) the new setting under Data & Uninstall decides. It is on unless you switch it off. Deleting the plugin never deletes photos
 * Changed: a photo without alt text of its own is read aloud from the case: before or after, the pair's view label and the category, for example "After, Front view, Rhinoplasty". It used to read the case title, which can be a patient reference. The case editor shows the text under each photo, and alt text you wrote in the Media Library is never changed

@@ -275,7 +275,7 @@ function medbeafgallery_case_details_metabox($post) {
 function medbeafgallery_shortcode_metabox($post) {
     ?>
     <div class="medbeafgallery-admin-metabox">
-        <p><?php esc_html_e('Use this shortcode to display your gallery:', 'medical-before-after-gallery'); ?></p>
+        <p><?php esc_html_e('In the block editor or Elementor, add “Before & After Gallery” to a page. Anywhere else, use this shortcode:', 'medical-before-after-gallery'); ?></p>
         <div class="medbeafgallery-shortcode-display">
             <code>[medbeafgallery]</code>
             <button class="medbeafgallery-copy-shortcode button" data-shortcode="[medbeafgallery]">

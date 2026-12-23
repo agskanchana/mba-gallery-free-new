@@ -82,7 +82,7 @@ jobs:
         run: |
           # Everything changed since the released commit, leaving out what never ships (.distignore).
           git rev-parse -q --verify "refs/tags/$VERSION" > /dev/null || { echo "No tag $VERSION."; exit 0; }
-          changed=$(git diff --name-only "refs/tags/$VERSION" HEAD -- . ':(exclude).github' ':(exclude)bin' ':(exclude).distignore' ':(exclude).gitignore' ':(exclude).gitattributes' ':(exclude)CHANGELOG.md' ':(exclude)README.md')
+          changed=$(git diff --name-only "refs/tags/$VERSION" HEAD -- . ':(exclude).github' ':(exclude)bin' ':(exclude)tests' ':(exclude).distignore' ':(exclude).gitignore' ':(exclude).gitattributes' ':(exclude)CHANGELOG.md' ':(exclude)README.md')
           echo "Changed since $VERSION: ${changed:-nothing}"
           if [ -n "$changed" ] && ! grep -qvE '^(readme\.txt|\.wordpress-org/)' <<< "$changed"; then
             echo "changed=true" >> "$GITHUB_OUTPUT"

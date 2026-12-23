@@ -1,7 +1,8 @@
 # Medical Before After Gallery (MBA Gallery)
 
 A WordPress plugin for before-and-after case galleries. A practice adds its cases (a before photo, an after
-photo, a title, a category and, optionally, the doctor) and puts the shortcode `[medbeafgallery]` on a page.
+photo, a title, a category and, optionally, the doctor) and adds the gallery to a page: with a block, an Elementor
+widget or the shortcode `[medbeafgallery]`.
 Visitors browse by category and open each case in a case window with a draggable before/after slider.
 
 It is made for practices that show treatment results: plastic and cosmetic surgery, dermatology, dentistry and
@@ -52,7 +53,11 @@ Editing a case:
 - **Privacy:** photos stay in the site's Media Library, and the gallery sends nothing to third parties.
 - **Your data:** deleting the plugin keeps your cases unless you choose otherwise in the settings.
 
-## Shortcode
+## Block, Elementor widget and shortcode
+
+The block editor (WordPress 6.3 or newer) has a "Before & After Gallery" block, Elementor (3.5 or newer) a widget
+with the same name. Both store only the options chosen and draw the gallery with the shortcode each time the page is
+shown.
 
 ```text
 [medbeafgallery]
@@ -64,11 +69,11 @@ Editing a case:
 | `items_per_page` | Number of cards shown before "Load More" | `6` |
 | `default_category` | Slug of the category the gallery opens on, or `all` | `all` |
 | `category_style` | `carousel`, `grid`, `buttons`, `dropdown` | The Category Navigation setting |
-| `card_style` | `split` (side by side) or `reveal` (hover reveal) | The Card Style setting |
+| `card_style` | `split` (side by side), `reveal` (hover reveal) or `refined` (hover reveal, portrait photos without boxes) | The Card Style setting |
 | `show_filters` | `true`; `false`, `0`, `no` or `off` hides the category bar | `true` |
 
-It works wherever WordPress runs shortcodes: the block editor's Shortcode block, the classic editor, and the
-shortcode or text modules of page builders.
+The shortcode works wherever WordPress runs shortcodes: the classic editor, the Shortcode block, and the shortcode or
+text modules of page builders.
 
 ## Install
 
@@ -76,7 +81,7 @@ shortcode or text modules of page builders.
    activate it.
 2. Open **Medical Before After Gallery** in the admin menu and choose your settings.
 3. Add your categories and your first case (and, optionally, your doctors).
-4. Put `[medbeafgallery]` on any page or post.
+4. On the page for your results, add the "Before & After Gallery" block or widget, or `[medbeafgallery]`.
 
 For production sites, use the WordPress.org version or the ZIP attached to a GitHub release. GitHub's
 "Download ZIP" button gives the development files, and unpacks to a different folder name.

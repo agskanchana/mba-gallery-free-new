@@ -1224,7 +1224,7 @@ function medbeafgallery_fallback_custom_css() {
     global $post;
     $has_gallery = false;
 
-    if ($post && has_shortcode($post->post_content, 'medbeafgallery')) {
+    if ($post && medbeafgallery_post_has_gallery($post)) {
         $has_gallery = true;
     }
 
