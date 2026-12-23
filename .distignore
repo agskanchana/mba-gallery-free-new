@@ -4,6 +4,7 @@
 /.wordpress-org
 /bin
 /node_modules
+/tests
 
 # Dev files
 /.distignore

@@ -1,0 +1,34 @@
+/* The preview frame of the MBA Gallery blocks in the block editor. */
+.medbeafgallery-embed {
+    position: relative;
+    min-height: 48px;
+}
+
+.medbeafgallery-embed-frame {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 0;
+    /* A click selects the block; the preview is only a picture of the gallery. */
+    pointer-events: none;
+}
+
+.medbeafgallery-embed-loading {
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    inset-inline-start: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px 6px 6px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    color: #1e1e1e;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.medbeafgallery-embed-loading .components-spinner {
+    margin: 0 4px;
+}

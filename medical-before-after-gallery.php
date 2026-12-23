@@ -303,8 +303,9 @@ function medbeafgallery_enqueue_scripts() {
     // The registered shortcode tag is 'medbeafgallery' — matching on the plugin
     // slug here meant this whole function never fired. The shortcode callback
     // enqueues the same handles, so this path is belt-and-braces for the common
-    // case where the shortcode sits in the main post content.
-    if (!is_admin() && has_shortcode(get_post()->post_content ?? '', 'medbeafgallery')) {
+    // case where the gallery (shortcode, block or Elementor widget) sits in the
+    // main post content.
+    if (!is_admin() && medbeafgallery_post_has_gallery()) {
         // Register and enqueue CSS
         wp_register_style('medbeafgallery-css', MEDBEAFGALLERY_URL . 'assets/css/gallery.css', array(), MEDBEAFGALLERY_VERSION);
         wp_enqueue_style('medbeafgallery-css');
@@ -519,6 +520,10 @@ require_once MEDBEAFGALLERY_PATH . 'includes/pro-compat.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/photo-privacy.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/case-photo-deletion.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/photo-captions.php';
+// The gallery as a block and as an Elementor widget (both draw the shortcode).
+require_once MEDBEAFGALLERY_PATH . 'includes/embeds.php';
+require_once MEDBEAFGALLERY_PATH . 'includes/blocks.php';
+require_once MEDBEAFGALLERY_PATH . 'includes/elementor.php';
 
 // Include admin files
 if (is_admin()) {

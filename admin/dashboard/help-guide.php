@@ -37,7 +37,7 @@ function medbeafgallery_display_help_guide() {
 
             <div class="medbeafgallery-help-column">
                 <h3><?php esc_html_e('3. Display Gallery', 'medical-before-after-gallery'); ?></h3>
-                <p><?php esc_html_e('Use the shortcode [medbeafgallery] to display your gallery on any page or post.', 'medical-before-after-gallery'); ?></p>
+                <p><?php esc_html_e('In the block editor or Elementor, add “Before & After Gallery”. Anywhere else, paste this shortcode.', 'medical-before-after-gallery'); ?></p>
                 <div class="medbeafgallery-shortcode-display">
                     <code>[medbeafgallery]</code>
                     <button class="medbeafgallery-copy-shortcode" data-shortcode="[medbeafgallery]">

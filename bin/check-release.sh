@@ -12,7 +12,9 @@
 #   - the expected version (the tag) differs from them;
 #   - readme.txt has no "= x.y.z =" changelog entry for the version;
 #   - the release build (.distignore applied, exactly as the deploy action does
-#     it) ships dev-only files or is missing the plugin's own files.
+#     it) ships dev-only files or is missing the plugin's own files;
+#   - a name or value that the block, the Elementor widget or the shortcode stores
+#     in people's pages is gone (bin/check-embed-names.php; needs PHP).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -32,6 +34,17 @@ echo "header=$header  MEDBEAFGALLERY_VERSION=$constant  readme Stable tag=$stabl
 [ "$header" = "$stable" ]   || fail "Header Version ($header) != readme.txt Stable tag ($stable)."
 [ "$header" = "$expected" ] || fail "Plugin version ($header) != expected version ($expected)."
 grep -qF "= $header =" readme.txt || fail "readme.txt has no changelog entry '= $header ='."
+
+# The names and values stored in people's pages (blocks, Elementor widgets, shortcodes).
+php=""
+for try in "${PHP:-}" php /e/programs/laragon/bin/php/php-8.3.26-Win32-vs16-x64/php.exe; do
+    if [ -n "$try" ] && command -v "$try" >/dev/null 2>&1; then php="$try"; break; fi
+done
+if [ -z "$php" ]; then
+    fail "PHP is needed to compare the names stored in pages: set PHP=/path/to/php."
+else
+    "$php" bin/check-embed-names.php || fail "Names stored in people's pages changed (see above)."
+fi
 
 if command -v rsync >/dev/null 2>&1; then
     build=$(mktemp -d)
