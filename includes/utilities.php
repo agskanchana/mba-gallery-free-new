@@ -1168,6 +1168,15 @@ function medbeafgallery_output_custom_colors() {
             border-color: var(--medbeafgallery-primary-30) !important;
         }
 
+        /* The colour on a tint of itself: dark enough to read, whichever colour it is. */
+        @supports (color: oklch(from red l c h)) {
+            .medbeafgallery-filter-tag,
+            .medbeafgallery-clear-filters,
+            .medbeafgallery-clear-filters:hover {
+                color: oklch(from var(--medbeafgallery-primary-solid) min(l, 0.48) c h) !important;
+            }
+        }
+
         /* Image Pair Navigation */
         .medbeafgallery-pair-nav:hover {
             background: var(--medbeafgallery-primary-50) !important;
@@ -1197,8 +1206,7 @@ function medbeafgallery_output_custom_colors() {
         .medbeafgallery-modal-nav .medbeafgallery-cta-button,
         .medbeafgallery-accept-warning-btn,
         .medbeafgallery-apply-filters-btn,
-        .medbeafgallery-reset-filters-btn,
-        .medbeafgallery-clear-filters {
+        .medbeafgallery-reset-filters-btn {
             background: var(--medbeafgallery-primary) !important;
             background-image: var(--medbeafgallery-primary) !important;
         }

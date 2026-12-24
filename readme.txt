@@ -158,6 +158,8 @@ They are kept, unless you tick "Also delete all cases, categories and their imag
 * Fixed: deleting a staff account with "Delete all content" deleted the photos they had uploaded for the gallery. Those photos are now kept and given to the administrator who deletes the account, and the confirmation screen says so
 * Fixed: saving a case kept every photo as the editor had loaded it, so a photo added meanwhile (for example from the Pro add-on's phone app) was replaced. The main before and after photos are now saved only when you changed them
 * Fixed: on phones, the case editor shows all five steps and the whole example title, and the plugin's screens keep a margin on both sides
+* Fixed: on websites written from right to left, the slider in the case window works, "Before" and "After" stand on their own photos and the close button no longer covers the view buttons
+* Fixed: the filters in use and "Clear All" are easier to read; with a gradient as the gallery's colour, the words "Clear All" could not be seen
 * Privacy: a photo that the Pro add-on covers for privacy (a bar over the eyes, a blurred face) is never shown uncovered. The covers are only on the Pro add-on's copy, so while the add-on is deactivated or deleted the gallery shows its placeholder instead of that photo, and the photo stays out of WordPress's public media list and attachment pages. Your team still sees it in the Media Library and the case editor
 
 = 1.5.1 =
