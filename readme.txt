@@ -45,18 +45,19 @@ The optional [Pro add-on](https://medicalbeforeaftergallery.com/) adds:
 * **A photo app for your phone** that lines up the after photo with the before photo: it tells you to step closer, move or turn, and both photos get the same frame. It runs from your own website (https needed), works without a connection, accepts a before photo you already have, and does the matching on the phone; no photo goes to an AI company. In plans with the photo app
 * Unlimited cases and categories, multiple photo pairs (angles) per case
 * Case filters (age, gender, procedure and your own), search, sort, filter by doctor, shareable links
-* A live map: visitors point at the face, body or smile and the results appear beside it
+* Several galleries, each with its own name and design: start with one of thirteen ready-made looks, change what you like while you see your own cases, and put the gallery on a page with a button
+* A body map, large above the results or beside them: visitors choose the face, body or smile and see those cases
 * Someone like you: the results closest to a visitor's gender, age and concern come first
-* Masonry layout plus Refined grid, Flip wall, Expanding strips, Open row, Spotlight, Procedure rows, Editorial, Angles and Uncropped layouts, style presets, slider, hover and switch cards
-* Case-window styles: Cinema, Drawer, Comparison desk with a linked magnifier, Case story, and a swipeable story mode on phones
-* Eight more category styles — tabs, photo pills, treatment cards, area then treatment, side menu, search first, icon chips and a filter bar — with 92 icons to choose from (among them a dental set: implants, crowns, veneers, braces, aligners, whitening…) or your own
-* Treatment hub, "concern first" and doctor-portfolio page structures, and compare two cases side by side
+* Refined grid, Flip wall, Open row, Masonry, Procedure rows and Editorial layouts, style presets, slider, hover and switch cards
+* Case-window styles: Cinema, Comparison desk with a linked magnifier, Case story, and a swipeable story mode on phones
+* Five more category styles — tabs, photo pills, side menu, search first and icon chips — with 92 icons to choose from (among them a dental set: implants, crowns, veneers, braces, aligners, whitening…) or your own
+* Galleries that start with your treatments or your doctors, and compare two cases side by side
 * Single-case embed for procedure pages and blog posts, in side-by-side, stacked or compact card layouts, and a category carousel embed
 * Progress timeline with real, dated photos (6 weeks, 3 months, 1 year…), in every case window and in the single-case embed
-* "Find by area" body and face map, and "Help me choose" guided search
+* "Find by area" and "Help me choose" buttons above any gallery
 * A photo line-up tool for photos you already have, and short before-and-after videos for social media
 * Watermarks that never touch your original photos, a sensitive-content notice, annotations with a "What to notice" tour
-* Live design preview, a setup wizard and a ready-to-publish checklist
+* A setup guide and a ready-to-publish checklist
 
 **Free demo:** [Try the free plugin](https://demo.medicalbeforeaftergallery.com/free/)
 

@@ -180,8 +180,9 @@ function medbeafgallery_pro_features_page() {
             'image' => 'pro-show.webp',
             'alt'   => __('A wall of before photos with one switch that turns them all to after photos.', 'medical-before-after-gallery'),
             'items' => array(
-                __('More layouts: photo wall, collage grid, strips, scroll story and more', 'medical-before-after-gallery'),
-                __('Case windows: cinema, side drawer, comparison desk, case story', 'medical-before-after-gallery'),
+                __('Several galleries, each with its own name and design', 'medical-before-after-gallery'),
+                __('More layouts: photo wall, collage grid, open rows, scroll story and more', 'medical-before-after-gallery'),
+                __('Case windows: cinema, comparison desk, case story', 'medical-before-after-gallery'),
                 __('Progress timeline with your own dated photos', 'medical-before-after-gallery'),
                 __('Several photo pairs per case, and markers that point out what changed', 'medical-before-after-gallery'),
             ),
@@ -191,7 +192,7 @@ function medbeafgallery_pro_features_page() {
             'image' => 'pro-find.webp',
             'alt'   => __('A face map: the forehead is chosen and three matching cases are shown.', 'medical-before-after-gallery'),
             'items' => array(
-                __('A live map of the face, body and smile', 'medical-before-after-gallery'),
+                __('A large body map: choose the face, body or smile and see its cases', 'medical-before-after-gallery'),
                 __('Filters for age, gender, treatment, doctor or your own fields', 'medical-before-after-gallery'),
                 __('"Someone like you": the closest results come first', 'medical-before-after-gallery'),
                 __('Search, sorting, subcategories and links to a single case', 'medical-before-after-gallery'),
@@ -212,7 +213,7 @@ function medbeafgallery_pro_features_page() {
             'image' => 'pro-time.webp',
             'alt'   => __('A gallery with one of the ready-made designs.', 'medical-before-after-gallery'),
             'items' => array(
-                __('Setup wizard, ready-made designs and a live preview', 'medical-before-after-gallery'),
+                __('Setup guide, thirteen ready-made looks and a preview with your own cases', 'medical-before-after-gallery'),
                 __('A checklist that shows what a case still needs before you publish it', 'medical-before-after-gallery'),
                 __('Line up photos you already have, and make short before-and-after videos', 'medical-before-after-gallery'),
                 __('No limit on cases and categories', 'medical-before-after-gallery'),
@@ -225,6 +226,7 @@ function medbeafgallery_pro_features_page() {
         array(__('Before and after slider, side by side and hover cards', 'medical-before-after-gallery'), true, true),
         array(__('Doctors, photo cropping, brand colour', 'medical-before-after-gallery'), true, true),
         array(__('Phone app for matching photos', 'medical-before-after-gallery'), false, __('In plans with the photo app', 'medical-before-after-gallery')),
+        array(__('Several galleries, each with its own design', 'medical-before-after-gallery'), false, true),
         array(__('More layouts, category styles and case windows', 'medical-before-after-gallery'), false, true),
         array(__('Several photo pairs and a progress timeline', 'medical-before-after-gallery'), false, true),
         array(__('Live map, filters, search and links to a case', 'medical-before-after-gallery'), false, true),
