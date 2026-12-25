@@ -367,8 +367,18 @@ function medbeafgallery_shortcode($atts) {
     </div>
     <?php
 
-    // Return the buffered content
-    $html = ob_get_clean();
+    /**
+     * Filter one gallery's finished markup. The last thing that runs for a
+     * gallery, so an add-on can also undo here what it set up while the gallery
+     * was drawn (from the `shortcode_atts_medbeafgallery` filter on).
+     *
+     * @since 1.6.0
+     * @param string $html  The gallery.
+     * @param array  $atts  This gallery's shortcode attributes.
+     * @param bool   $spare True when the page keeps this gallery back because it
+     *                      already shows one.
+     */
+    $html = (string) apply_filters('medbeafgallery_gallery_output', ob_get_clean(), $atts, $spare);
     if (!$spare) {
         return $html;
     }

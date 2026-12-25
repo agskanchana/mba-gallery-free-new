@@ -42,28 +42,64 @@ class MedBeAfGallery_Elementor_Gallery extends \Elementor\Widget_Base {
         return true;
     }
 
-    /** One setting per gallery option, the add-on's among them while it runs. */
+    /** One setting per option of a page, the add-on's among them while it runs. */
     protected function register_controls(): void {
         $options  = medbeafgallery_gallery_embed_options();
         $sections = array_filter(medbeafgallery_gallery_embed_sections(), function ($section) use ($options) {
             return in_array($section, array_column($options, 'section'), true);
         }, ARRAY_FILTER_USE_KEY);
-        $last = array_key_last($sections);
+        $last   = array_key_last($sections);
+        $hidden = array_diff(medbeafgallery_gallery_embed_reserved_names(), array_keys($options));
 
         foreach ($sections as $section => $label) {
             $this->start_controls_section('section_' . $section, array('label' => $label));
             foreach ($options as $name => $option) {
-                if ($option['section'] === $section) {
+                if ($option['section'] !== $section) {
+                    continue;
+                }
+                if ('select' === $option['type'] && !$option['choices']) {
+                    // Nothing to choose from: say what it is.
+                    $this->mba_text($name . '_is', '<strong>' . esc_html($option['label']) . '</strong><br>' . esc_html($option['unset']));
+                    $hidden[] = $name;
+                } else {
                     $this->add_control($name, medbeafgallery_elementor_control($option));
+                }
+                if ('gallery' === $name) {
+                    $this->mba_edit_links((bool) $option['choices']);
                 }
             }
             if ($section === $last) {
-                // Known, so that Elementor keeps what the add-on stored while it is off.
-                foreach (array_diff(medbeafgallery_gallery_embed_reserved_names(), array_keys($options)) as $name) {
+                if (!isset($options['gallery'])) {
+                    $this->mba_edit_links(false);
+                }
+                // Known, so that Elementor keeps what is stored, also while the add-on is off.
+                foreach ($hidden as $name) {
                     $this->add_control($name, array('type' => \Elementor\Controls_Manager::HIDDEN, 'default' => ''));
                 }
             }
             $this->end_controls_section();
+        }
+    }
+
+    /** A line in the settings that stores nothing. */
+    private function mba_text(string $name, string $html, array $more = array()): void {
+        $this->add_control($name, array('type' => \Elementor\Controls_Manager::RAW_HTML, 'raw' => $html) + $more);
+    }
+
+    /**
+     * "Edit this gallery", for people who may change it.
+     *
+     * @param bool $several Whether a gallery can be chosen: each has a link of its own then.
+     */
+    private function mba_edit_links(bool $several): void {
+        $links = medbeafgallery_gallery_embed_edit_links();
+        $number = 0;
+        foreach ($several ? $links : array_intersect_key($links, array('' => '')) as $gallery => $address) {
+            $this->mba_text('edit_gallery_' . (++$number), sprintf(
+                '<a href="%1$s" target="_blank" rel="noopener">%2$s</a>',
+                esc_url($address),
+                esc_html__('Edit this gallery', 'medical-before-after-gallery')
+            ), $several ? array('condition' => array('gallery' => (string) $gallery)) : array());
         }
     }
 

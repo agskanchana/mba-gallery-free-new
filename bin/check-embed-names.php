@@ -27,6 +27,7 @@ define('MEDBEAFGALLERY_VERSION', '0');
 function __($text) { return $text; }
 function _x($text) { return $text; }
 function esc_html__($text) { return $text; }
+function esc_html($text) { return $text; }
 function add_action() {}
 function add_filter() {}
 function add_shortcode() {}
@@ -36,6 +37,7 @@ function do_action() {}
 function get_option($name, $default = false) { return $default; }
 function get_terms() { return array(); }
 function is_wp_error() { return false; }
+function current_user_can() { return false; }
 function wp_parse_args($args, $defaults) { return array_merge($defaults, (array) $args); }
 function wp_strip_all_tags($text) { return strip_tags($text); }
 function wp_specialchars_decode($text) { return $text; }
@@ -73,10 +75,15 @@ foreach (medbeafgallery_gallery_embed_options() as $name => $option) {
         $list("values of $name", array_keys($option['choices']));
     }
 }
+// Only shortcodes hold these two: the block and the widget leave the look to the gallery.
+$list('values of category_style', array_keys(medbeafgallery_category_display_modes()));
+preg_match('/in_array\(\$atts\[\'card_style\'\], array\(([^)]+)\)/', file_get_contents($root . '/includes/shortcodes.php'), $cards);
+$list('values of card_style', isset($cards[1]) ? array_map(function ($card) { return trim($card, " '"); }, explode(',', $cards[1])) : array());
 $widgets = array(new MedBeAfGallery_Elementor_Gallery(), new MedBeAfGallery_Elementor_Addon_Carousel(), new MedBeAfGallery_Elementor_Addon_Case());
 $list('Elementor widgets', array_map(function ($widget) { return $widget->get_name(); }, $widgets));
 foreach ($widgets as $widget) {
-    $list($widget->get_name() . ' settings', array_keys($widget->get_controls()));
+    // A line of text among the settings stores nothing.
+    $list($widget->get_name() . ' settings', array_keys(array_filter($widget->get_controls(), function ($control) { return 'raw_html' !== $control['type']; })));
 }
 foreach (medbeafgallery_elementor_addon_widgets() as $name => $widget) {
     $list("$name as a shortcode", array_merge(array($widget['tag']), array_map(function ($setting, $option) { return "$setting = $option"; }, array_keys($widget['settings']), $widget['settings'])));
@@ -87,7 +94,7 @@ foreach (array('embeds', 'blocks', 'elementor') as $file) {
 }
 preg_match_all('/^function (medbeafgallery_\w+)/m', $source, $functions);
 $list('functions the Pro add-on may call', array_values(array_filter($functions[1], function ($name) {
-    return in_array($name, array('medbeafgallery_post_has_gallery', 'medbeafgallery_gallery_embed_options', 'medbeafgallery_embed_same_as', 'medbeafgallery_embed_category_choices', 'medbeafgallery_embed_normalise_options', 'medbeafgallery_embed_options_for_script', 'medbeafgallery_embed_clean_atts', 'medbeafgallery_embed_shortcode', 'medbeafgallery_embed_preview_frame', 'medbeafgallery_embed_preview_base_url', 'medbeafgallery_elementor_control', 'medbeafgallery_elementor_is_editing'), true);
+    return in_array($name, array('medbeafgallery_post_has_gallery', 'medbeafgallery_gallery_embed_options', 'medbeafgallery_gallery_embed_edit_links', 'medbeafgallery_embed_same_as', 'medbeafgallery_embed_category_choices', 'medbeafgallery_embed_normalise_options', 'medbeafgallery_embed_options_for_script', 'medbeafgallery_embed_clean_atts', 'medbeafgallery_embed_shortcode', 'medbeafgallery_embed_preview_frame', 'medbeafgallery_embed_preview_base_url', 'medbeafgallery_elementor_control', 'medbeafgallery_elementor_is_editing'), true);
 })));
 preg_match_all('/(?:apply_filters|do_action)\(\'(medbeafgallery_\w+)\'/', $source, $hooks);
 $list('hooks', $hooks[1]);

@@ -34,7 +34,7 @@ https://www.youtube.com/watch?v=LHW8qlbSHco
 * **Custom colours** — solid colours or gradients to match your brand
 * **Mobile first** — cards, slider and case window work with touch, at any screen width
 * **Accessible** — keyboard navigation, screen-reader labels, focus management, "reduce motion" respected
-* **A block and an Elementor widget** — add "Before & After Gallery" in the block editor or in Elementor, choose its options and see the gallery while you edit
+* **A block and an Elementor widget** — add "Before & After Gallery" in the block editor or in Elementor, choose which cases it shows and see the gallery while you edit
 * **Shortcode options** — `[medbeafgallery items_per_page="9" default_category="face" category_style="buttons" card_style="reveal" show_filters="false"]`
 * Up to 12 cases and 4 categories
 
@@ -140,9 +140,9 @@ They are kept, unless you tick "Also delete all cases, categories and their imag
 == Changelog ==
 
 = 1.6.0 =
-* Added: a "Before & After Gallery" block for the block editor (WordPress 6.3 or newer) and a widget with the same name for Elementor (3.5 or newer), with the gallery's options and a preview while you edit. A choice you do not make follows the gallery settings. The shortcode works as before
-* Added: with the Pro add-on, its gallery options are in the same block and widget. They stay in the page while the add-on is switched off
-* Added: `medbeafgallery_gallery_embed_options` lets an add-on add options to the block and the widget
+* Added: a "Before & After Gallery" block for the block editor (WordPress 6.3 or newer) and a widget with the same name for Elementor (3.5 or newer). They ask which cases the page shows (all, all starting with one category, or only one category) and how many at first, and show the gallery while you edit. How the gallery looks stays in its settings, one click away. The shortcode works as before
+* Added: with the Pro add-on, the block and the widget also ask which of your galleries the page shows. The choice stays in the page while the add-on is switched off
+* Added: for add-ons, `medbeafgallery_gallery_embed_options` (more options in the block and the widget), `medbeafgallery_gallery_embed_edit_links` (where the gallery is edited) and `medbeafgallery_gallery_output` (the finished gallery)
 * Changed: a page with the block or the widget loads the gallery's styles in its head, as a page with the shortcode does
 * Added: the Cases screen says when a case could not be published and why, instead of reporting it as published. Add-ons can check a case before it is published there (`medbeafgallery_cs_publish_check`), add a badge to its card (`medbeafgallery_cs_card_badges`) and refresh the list (the `medbeafgallery:cs-refresh` event)
 * Added: deleting a case permanently also deletes its photos, when nothing else uses them (no other case, category, doctor, featured image, page or post; when the plugin cannot tell, the photo stays). The Cases screen asks each time, ticked by default and saying how many photos; where WordPress asks nothing (the classic case list, Empty Trash, the automatic emptying of the trash) the new setting under Data & Uninstall decides. It is on unless you switch it off. Deleting the plugin never deletes photos

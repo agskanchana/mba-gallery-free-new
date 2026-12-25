@@ -20,6 +20,7 @@ class Controls_Manager {
     const SELECT2 = 'select2';
     const SWITCHER = 'switcher';
     const HIDDEN = 'hidden';
+    const RAW_HTML = 'raw_html';
 }
 
 abstract class Widget_Base {

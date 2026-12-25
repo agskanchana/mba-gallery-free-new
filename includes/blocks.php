@@ -106,12 +106,12 @@ function medbeafgallery_blocks_editor_data() {
         return;
     }
     $data = array(
-        'previewUrl'  => medbeafgallery_embed_preview_base_url(),
-        'settingsUrl' => current_user_can('manage_options') ? admin_url('admin.php?page=medbeafgallery-gallery') : '',
-        'gallery'     => array(
-            'core'     => medbeafgallery_gallery_embed_core_names(),
-            'sections' => medbeafgallery_gallery_embed_sections(),
-            'options'  => medbeafgallery_embed_options_for_script(medbeafgallery_gallery_embed_options()),
+        'previewUrl' => medbeafgallery_embed_preview_base_url(),
+        'gallery'    => array(
+            'core'      => medbeafgallery_gallery_embed_core_names(),
+            'sections'  => medbeafgallery_gallery_embed_sections(),
+            'options'   => medbeafgallery_embed_options_for_script(medbeafgallery_gallery_embed_options()),
+            'editLinks' => medbeafgallery_gallery_embed_edit_links(),
         ),
     );
     wp_add_inline_script(

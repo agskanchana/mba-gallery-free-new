@@ -9,10 +9,8 @@
     "textdomain": "medical-before-after-gallery",
     "attributes": {
         "default_category": { "type": "string" },
-        "items_per_page": { "type": "string" },
         "show_filters": { "type": "string" },
-        "card_style": { "type": "string" },
-        "category_style": { "type": "string" },
+        "items_per_page": { "type": "string" },
         "addon_options": { "type": "object" }
     },
     "supports": {

@@ -52,7 +52,7 @@ function render( $what ) {
 }
 
 $admin = (int) get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) )[0];
-$posts = array(); $users = array(); $term = 0;
+$posts = array(); $users = array(); $term = 0; $galleries = get_option( 'mba_gallery_pro_galleries', null );
 try {
     wp_set_current_user( $admin );
     // The free plugin stops at four categories: borrow one of the site's when it is full.
@@ -78,14 +78,14 @@ try {
     $groups = get_block_categories( new WP_Block_Editor_Context( array( 'name' => 'core/edit-post' ) ) );
     check( 'The group is in the list once', 1 === count( array_filter( $groups, function ( $g ) { return 'mba-gallery' === $g['slug']; } ) ) );
 
-    $values = json_encode( array( 'default_category' => $slug, 'items_per_page' => '2', 'category_style' => 'buttons' ) );
+    $values = json_encode( array( 'default_category' => $slug, 'items_per_page' => '2', 'show_filters' => 'false' ) );
     do_shortcode( '[medbeafgallery]' ); // What is printed once per page is out of the way.
     list( $block, $told )   = render( function () use ( $values ) { return do_blocks( '<!-- wp:medbeafgallery/gallery ' . $values . ' /-->' ); } );
-    list( $short, $told2 )  = render( function () use ( $slug ) { return do_shortcode( '[medbeafgallery default_category="' . $slug . '" items_per_page="2" category_style="buttons"]' ); } );
+    list( $short, $told2 )  = render( function () use ( $slug ) { return do_shortcode( '[medbeafgallery default_category="' . $slug . '" items_per_page="2" show_filters="false"]' ); } );
     $box = '<div class="wp-block-medbeafgallery-gallery">';
     check( 'The block prints what the shortcode prints, in its own box', 0 === strpos( $block, $box ) && '</div>' === substr( $block, -6 ) && trim( substr( $block, strlen( $box ), -6 ) ) === $short && strlen( $short ) > 1000, strlen( $short ) . '/' . strlen( $block ) );
     check( 'The gallery\'s script is told the same', '' !== $told && $told === $told2 );
-    $nasty = '<!-- wp:medbeafgallery/gallery ' . json_encode( array( 'default_category' => '"][gallery ids="1"]<script>alert(1)</script>', 'card_style' => array( 'x' ), 'addon_options' => array( 'layout' => '"]<img src=x onerror=1>', 'BAD NAME' => 'x', 'card_style' => 'split' ) ) ) . ' /-->';
+    $nasty = '<!-- wp:medbeafgallery/gallery ' . json_encode( array( 'default_category' => '"][gallery ids="1"]<script>alert(1)</script>', 'items_per_page' => array( 'x' ), 'addon_options' => array( 'gallery' => '"]<img src=x onerror=1>', 'BAD NAME' => 'x', 'show_filters' => 'false' ) ) ) . ' /-->';
     list( $html ) = render( function () use ( $nasty ) { return do_blocks( $nasty ); } );
     check( 'Values that are not options cannot get out of the shortcode', false === strpos( $html, '<script>alert' ) && false === strpos( $html, 'onerror' ) && false !== strpos( $html, 'medbeafgallery-gallery-grid' ) );
     check( 'Categories named in other alphabets keep their address', false !== strpos( medbeafgallery_embed_shortcode( 'medbeafgallery', array( 'default_category' => '%d0%bd%d0%be%d1%81' ) ), 'default_category="%d0%bd%d0%be%d1%81"' ) );
@@ -93,16 +93,30 @@ try {
     // ── The options ──
     $options = medbeafgallery_gallery_embed_options();
     $core    = medbeafgallery_gallery_embed_core_names();
-    $extra   = array_diff( array_keys( $options ), $core );
-    if ( $pro ) {
-        check( 'With Pro: every option its shortcode filter knows is offered', ! array_diff( array_keys( mba_gallery_pro_layouts_allowed_values() ), array_keys( $options ) ) );
-        check( 'Pro\'s options are all known to the free plugin by name', ! array_diff( $extra, medbeafgallery_gallery_embed_reserved_names() ), implode( ', ', $extra ) );
-    } else {
-        check( 'Without Pro only the free options are offered', ! $extra && count( $options ) === count( $core ), implode( ', ', $extra ) );
-    }
+    $extra   = array_values( array_diff( array_keys( $options ), $core ) );
+    check( 'A page says which cases and how many at first; the look belongs to the gallery', array( 'default_category', 'show_filters', 'items_per_page' ) === $core && $core === array_values( array_diff( array_keys( $options ), $extra ) ), implode( ', ', array_keys( $options ) ) );
+    check( $pro ? 'With Pro also which gallery, as the first question' : 'Without Pro nothing else is asked', $pro ? array( 'gallery' ) === $extra && 'gallery' === array_keys( $options )[0] : ! $extra, implode( ', ', $extra ) );
+    check( 'That name is known without Pro too, so a page keeps it', array( 'gallery' ) === medbeafgallery_gallery_embed_reserved_names() );
+    check( '"Only this category" is a question once there is a category', array( 'default_category!' => '' ) === $options['show_filters']['only_when'] && array( 'false' ) === array_keys( $options['show_filters']['choices'] ) );
     check( 'Every option says what "not set" does', ! array_filter( $options, function ( $o ) { return '' === trim( $o['unset'] ); } ) );
+    /** What the editor's script is told, for one person. */
+    $editor = function ( $user ) {
+        wp_set_current_user( $user );
+        wp_scripts()->registered['medbeafgallery-blocks-editor']->extra['before'] = array();
+        medbeafgallery_blocks_editor_data();
+        $text = implode( '', array_filter( wp_scripts()->registered['medbeafgallery-blocks-editor']->extra['before'] ) );
+        return json_decode( preg_replace( '/^.*?\{ data: | \}\);\s*$/s', '', $text ), true );
+    };
+    $told  = $editor( $admin );
+    $links = isset( $told['gallery']['editLinks'] ) ? $told['gallery']['editLinks'] : array();
+    check( 'Administrators get a link to edit the gallery', isset( $links[''] ) && 0 === strpos( $links[''], admin_url( 'admin.php?page=medbeafgallery-gallery' ) ), wp_json_encode( $links ) );
 
     // ── Pages saved by earlier versions ──
+    if ( $pro ) {
+        delete_option( 'mba_gallery_pro_galleries' );
+        $smile = mba_gallery_pro_gallery_create( 'Smile page', array( 'copy' => 'main' ) );
+        check( 'With Pro: the gallery those pages ask for is there', ! is_wp_error( $smile ) && 'smile-page' === $smile['key'] );
+    }
     require __DIR__ . '/elementor-stub.php';
     $elementor = \Elementor\Plugin::start();
     foreach ( glob( __DIR__ . '/fixtures/*', GLOB_ONLYDIR ) as $folder ) {
@@ -130,17 +144,42 @@ try {
     check( 'Elementor: not even when an author asks for a copy; other widgets keep that setting', array( 'x' ) === array_unique( array_merge( ...array_map( function ( $w ) { return array_keys( $w['settings'] ); }, array_slice( $asked[0]['elements'], 0, 3 ) ) ) ) && 'no' === $asked[0]['elements'][3]['settings']['_element_cache'] );
     check( 'Elementor: nothing of ours in its copies for AI crawlers', ! array_filter( $widgets, function ( $w ) { return '' !== $w->render_markdown(); } ) );
     check( 'Elementor: "MBA Gallery" group', isset( $elementor->elements_manager->categories['mba-gallery'] ) );
-    $controls = $widgets['medbeafgallery_gallery']->get_controls();
-    $visible  = array_keys( array_filter( $controls, function ( $c ) { return 'hidden' !== $c['type']; } ) );
-    check( 'Elementor: the same settings as the block', ! array_diff( $visible, array_keys( $options ) ) && ! array_diff( array_keys( $options ), $visible ) );
+    /** A new widget's settings: name => type; what only says something apart, as text. */
+    $class = get_class( $widgets['medbeafgallery_gallery'] );
+    $panel = function ( $user, $galleries = null ) use ( $class ) {
+        wp_set_current_user( $user );
+        $offer = function ( $options ) use ( $galleries ) { return array( 'gallery' => array( 'label' => 'Gallery', 'section' => 'show', 'choices' => $galleries, 'unset' => 'Main gallery' ) ) + $options; };
+        if ( null !== $galleries ) { add_filter( 'medbeafgallery_gallery_embed_options', $offer, 99 ); }
+        $controls = ( new $class() )->get_controls();
+        remove_filter( 'medbeafgallery_gallery_embed_options', $offer, 99 );
+        $texts = array_filter( $controls, function ( $c ) { return 'raw_html' === $c['type']; } );
+        return array( array_diff_key( $controls, $texts ), $texts );
+    };
+    list( $controls ) = $panel( $admin );
+    $options = medbeafgallery_gallery_embed_options();
+    check( 'Elementor: the same settings as the block', ! array_diff_key( $controls, $options + array( 'gallery' => 1 ) ) && ! array_diff_key( $options, $controls ), implode( ', ', array_keys( $controls ) ) );
     check( 'Elementor: every setting starts as "not set"', ! array_filter( $controls, function ( $c ) { return '' !== $c['default']; } ) );
+    list( $one, $says ) = $panel( $admin, array() );
+    check( 'Elementor: one gallery, nothing to choose: a line says which one, and the page keeps its choice', 'hidden' === $one['gallery']['type'] && false !== strpos( wp_json_encode( $says ), 'Main gallery' ), wp_json_encode( $says ) );
+    list( $two, $says ) = $panel( $admin, array( 'smile-page' => 'Smile <b>page</b>', '2' => 'Two' ) );
+    check( 'Elementor: several galleries: a list, the Main gallery on top, names as text', 'select' === $two['gallery']['type'] && 'gallery' === array_keys( $two )[0] && 'Main gallery' === $two['gallery']['options'][''] && 'Smile ‹b›page‹/b›' === $two['gallery']['options']['smile-page'] && '' === (string) array_keys( $two['gallery']['groups'] )[0], wp_json_encode( $two['gallery'] ) );
+    check( 'Elementor: a link to edit the gallery, in a new tab', (bool) preg_grep( '/<a [^>]*href="[^"]*page=medbeafgallery-gallery[^"]*"[^>]*target="_blank"/', array_column( $says, 'raw' ) ), wp_json_encode( $says ) );
+    $links = function () { return array( '' => 'https://example.test/main', 'smile-page' => 'https://example.test/smile"><script>', '2' => 'https://example.test/two' ); };
+    add_filter( 'medbeafgallery_gallery_embed_edit_links', $links );
+    list( , $says ) = $panel( $admin, array( 'smile-page' => 'Smile page', '2' => 'Two' ) );
+    $told = $editor( $admin );
+    remove_filter( 'medbeafgallery_gallery_embed_edit_links', $links );
+    $where = array();
+    foreach ( $says as $text ) { $where[ $text['condition']['gallery'] ?? 'always' ] = $text['raw']; }
+    check( 'Elementor: each gallery has its own link, shown while it is chosen', array( '', 'smile-page', 2 ) === array_keys( $where ) && false !== strpos( $where[''], 'example.test/main' ) && false !== strpos( $where['smile-page'], 'example.test/smile' ) && false === strpos( $where['smile-page'], '<script' ) && false !== strpos( $where[2], 'example.test/two' ) && ! array_filter( $says, function ( $c ) { return ! is_string( $c['condition']['gallery'] ); } ), wp_json_encode( $says ) );
+    check( 'The block has the same links', 'https://example.test/two' === ( $told['gallery']['editLinks'][2] ?? '' ) && 'https://example.test/main' === ( $told['gallery']['editLinks'][''] ?? '' ) );
     $folder = __DIR__ . '/fixtures/1.6.0/';
     $data   = json_decode( str_replace( '__CATEGORY__', $slug, file_get_contents( $folder . 'gallery-pro-options-elementor.json' ) ), true );
     check( 'Elementor: saving a page keeps every choice, Pro\'s too', \Elementor\Plugin::save_page( $data ) === $data );
     $others = json_decode( '[{"id":"a1","elType":"widget","settings":{"case_id":"12","photos_only":"yes","view":"side"},"elements":[],"widgetType":"mba_gallery_pro_case"},{"id":"a2","elType":"widget","settings":{"category":"face","limit":6,"autoplay":"true","autoplay_speed":4000},"elements":[],"widgetType":"mba_gallery_pro_carousel"}]', true );
     check( 'Elementor: Pro\'s widgets keep their choices too', \Elementor\Plugin::save_page( $others ) === $others );
     $plain = \Elementor\Plugin::plain_page( array_merge( $data, $others ) );
-    check( 'Elementor: the plain copy of a page holds shortcodes, no photos', false !== strpos( $plain, '[medbeafgallery default_category="' . $slug . '"' ) && false !== strpos( $plain, '[mba_case id="12" photos_only="yes"' ) && false !== strpos( $plain, '[mba_category_carousel category="face" limit="6"' ) && false === strpos( $plain, '<' ), $plain );
+    check( 'Elementor: the plain copy of a page holds shortcodes, no photos', false !== strpos( $plain, '[medbeafgallery gallery="smile-page" default_category="' . $slug . '"' ) && false !== strpos( $plain, '[mba_case id="12" photos_only="yes"' ) && false !== strpos( $plain, '[mba_category_carousel category="face" limit="6"' ) && false === strpos( $plain, '<' ), $plain );
     $elementor->editor->editing = true;
     $frame = \Elementor\Plugin::render_page( $data );
     check( 'Elementor: the editor shows the gallery in a frame of its own', 1 === substr_count( $frame, '<iframe' ) && false !== strpos( $frame, 'medbeafgallery_embed_preview=gallery' ) && false === strpos( $frame, 'medbeafgallery-gallery-grid' ) );
@@ -170,7 +209,10 @@ try {
     $contributor = (int) wp_insert_user( array( 'user_login' => 'embeds_co_' . wp_rand( 10000, 99999 ), 'user_pass' => wp_generate_password( 24 ), 'role' => 'contributor' ) );
     $subscriber  = (int) wp_insert_user( array( 'user_login' => 'embeds_su_' . wp_rand( 10000, 99999 ), 'user_pass' => wp_generate_password( 24 ), 'role' => 'subscriber' ) );
     $users = array( $contributor, $subscriber );
-    $answer = $ask( $contributor, array( 'items_per_page' => '2', 'addon_options' => array( 'layout' => 'masonry' ), 'align' => 'wide' ) );
+    list( , $says ) = $panel( $contributor, array( 'smile-page' => 'Smile page' ) );
+    $told = $editor( $contributor );
+    check( 'People who may not change the gallery get no link', ! $says && isset( $told['previewUrl'], $told['gallery']['options'] ) && empty( $told['gallery']['editLinks'] ), wp_json_encode( $says ) );
+    $answer = $ask( $contributor, array( 'items_per_page' => '2', 'addon_options' => array( 'gallery' => 'smile-page' ), 'align' => 'wide' ) );
     check( 'WordPress\'s own block preview (REST) draws the gallery', 200 === $answer->get_status() && false !== strpos( $answer->get_data()['rendered'], 'medbeafgallery-gallery-grid' ), $answer->get_status() );
     check( 'It is refused to people who cannot write', in_array( $ask( $subscriber, array() )->get_status(), array( 401, 403 ), true ) );
     $open = function ( $user, $kind = 'gallery', $nonce = true ) {
@@ -199,6 +241,7 @@ try {
     foreach ( $posts as $id ) { wp_delete_post( $id, true ); }
     foreach ( $users as $id ) { wp_delete_user( $id ); }
     if ( $term ) { wp_delete_term( $term, 'medbeafgallery_category' ); }
+    null === $galleries ? delete_option( 'mba_gallery_pro_galleries' ) : update_option( 'mba_gallery_pro_galleries', $galleries, false );
 }
 check( 'No PHP messages', ! $messages, implode( ' | ', array_slice( array_unique( $messages ), 0, 5 ) ) );
 echo $bad ? "$bad failed\n" : "all passed\n";

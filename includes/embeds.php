@@ -7,9 +7,10 @@
  * choices made for one page and hand them to the shortcode each time the page is
  * shown, so a page never holds an old copy of a gallery.
  *
- * A choice nobody made is not stored: it follows the gallery settings, also when
- * those change later. The names and values below are stored in people's pages:
- * add new ones, never rename or remove one (bin/embed-names.json, checked by
+ * A page says which cases it shows (and, with the Pro add-on, which gallery). How
+ * they look belongs to the gallery's own settings, so every page with it follows a
+ * change there. The names and values below are stored in people's pages: add new
+ * ones, never rename or remove one (bin/embed-names.json, checked by
  * bin/check-release.sh).
  *
  * @package Medical_Before_After_Gallery
@@ -22,13 +23,13 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * The shortcode options that belong to this plugin. Everything else a gallery
- * can carry comes from an add-on and is stored apart from these.
+ * This plugin's own options of one page. Everything else a page can carry comes
+ * from an add-on and is stored apart from these.
  *
  * @return string[]
  */
 function medbeafgallery_gallery_embed_core_names() {
-    return array('default_category', 'items_per_page', 'show_filters', 'card_style', 'category_style');
+    return array('default_category', 'show_filters', 'items_per_page');
 }
 
 /**
@@ -38,7 +39,7 @@ function medbeafgallery_gallery_embed_core_names() {
  * @return string[]
  */
 function medbeafgallery_gallery_embed_reserved_names() {
-    return array('structure', 'layout', 'columns', 'card_frame', 'compare', 'preset', 'motion');
+    return array('gallery');
 }
 
 /**
@@ -48,9 +49,7 @@ function medbeafgallery_gallery_embed_reserved_names() {
  */
 function medbeafgallery_gallery_embed_sections() {
     return array(
-        'find'  => __('Finding cases', 'medical-before-after-gallery'),
-        'cases' => __('Cases', 'medical-before-after-gallery'),
-        'style' => __('Style', 'medical-before-after-gallery'),
+        'show' => __('What to show', 'medical-before-after-gallery'),
     );
 }
 
@@ -106,15 +105,15 @@ function medbeafgallery_embed_category_choices() {
 }
 
 /**
- * Every option of one gallery that the block and the widget offer.
+ * Every option of one page that the block and the widget offer.
  *
  * Each option is an array:
  *   label    Name of the setting.
  *   section  Key of medbeafgallery_gallery_embed_sections().
  *   type     'select' or 'number'.
- *   choices  value => label ('select' only). Leave out "not set".
+ *   choices  value => label ('select' only). Leave out "not set". Without any, a line
+ *            says what 'unset' says.
  *   unset    Text of "not set": what the gallery then does.
- *   unset_when  Optional: other option => (its value => text to show instead of 'unset').
  *   only_when  Optional: show the setting only while another option has a value:
  *            array('autoplay' => 'true'), or, with "!" after the name, has not.
  *   help     Optional line under the setting.
@@ -125,53 +124,31 @@ function medbeafgallery_embed_category_choices() {
  * @return array name => option
  */
 function medbeafgallery_gallery_embed_options() {
-    $settings = medbeafgallery_get_settings();
-    $modes    = medbeafgallery_category_display_modes();
-    $mode     = medbeafgallery_get_category_display_mode();
-    $cards    = array(
-        'split'   => __('Side by side — before and after halves', 'medical-before-after-gallery'),
-        'reveal'  => __('Hover reveal — the before photo wipes to the after photo', 'medical-before-after-gallery'),
-        'refined' => __('Refined — portrait photos without boxes, wiping to the result', 'medical-before-after-gallery'),
-    );
-    $card = isset($settings['card_style'], $cards[$settings['card_style']]) ? $settings['card_style'] : 'split';
-
     $options = array(
         'default_category' => array(
-            'label'   => __('Category to start with', 'medical-before-after-gallery'),
-            'section' => 'find',
+            'label'   => __('Which cases', 'medical-before-after-gallery'),
+            'section' => 'show',
             'type'    => 'select',
             'choices' => medbeafgallery_embed_category_choices(),
-            'unset'   => __('All categories', 'medical-before-after-gallery'),
+            'unset'   => __('All cases', 'medical-before-after-gallery'),
         ),
+        // The block asks this and the category as one question (assets/js/blocks-editor.js).
         'show_filters' => array(
-            'label'   => __('Category bar', 'medical-before-after-gallery'),
-            'section' => 'find',
-            'type'    => 'select',
-            'choices' => array('false' => __('Hidden', 'medical-before-after-gallery')),
-            'unset'   => __('Shown', 'medical-before-after-gallery'),
-        ),
-        'category_style' => array(
-            'label'   => __('Category bar style', 'medical-before-after-gallery'),
-            'section' => 'find',
-            'type'    => 'select',
-            'choices' => $modes,
-            'unset'   => medbeafgallery_embed_same_as(isset($modes[$mode]) ? $modes[$mode] : $modes['carousel']),
+            'label'     => __('Show', 'medical-before-after-gallery'),
+            'section'   => 'show',
+            'type'      => 'select',
+            'choices'   => array('false' => __('Only this category', 'medical-before-after-gallery')),
+            'unset'     => __('All, starting with this category', 'medical-before-after-gallery'),
+            'only_when' => array('default_category!' => ''),
         ),
         'items_per_page' => array(
-            'label'   => __('Cases to show at first', 'medical-before-after-gallery'),
-            'section' => 'cases',
+            'label'   => __('Cases at first', 'medical-before-after-gallery'),
+            'section' => 'show',
             'type'    => 'number',
             'unset'   => '6',
             'min'     => 1,
             'max'     => 100,
-            'help'    => __('Visitors load more with a button. Empty = 6.', 'medical-before-after-gallery'),
-        ),
-        'card_style' => array(
-            'label'   => __('How photos compare', 'medical-before-after-gallery'),
-            'section' => 'cases',
-            'type'    => 'select',
-            'choices' => $cards,
-            'unset'   => medbeafgallery_embed_same_as($cards[$card]),
+            'help'    => __('Visitors load more with a button.', 'medical-before-after-gallery'),
         ),
     );
 
@@ -208,7 +185,6 @@ function medbeafgallery_embed_normalise_options($options, $sections) {
             'type'       => 'select',
             'choices'    => array(),
             'unset'      => '',
-            'unset_when' => array(),
             'only_when'  => array(),
             'help'       => '',
             'min'        => 1,
@@ -243,7 +219,6 @@ function medbeafgallery_embed_options_for_script($options) {
             'type'      => $option['type'],
             'choices'   => $choices,
             'unset'     => (string) $option['unset'],
-            'unsetWhen' => $option['unset_when'] ? $option['unset_when'] : new stdClass(),
             'onlyWhen'  => $option['only_when'] ? $option['only_when'] : new stdClass(),
             'help'      => (string) $option['help'],
             'min'       => (int) $option['min'],
@@ -251,6 +226,27 @@ function medbeafgallery_embed_options_for_script($options) {
         );
     }
     return $list;
+}
+
+/**
+ * Where the design of a gallery is changed, for the link "Edit this gallery": only
+ * for people who may change it.
+ *
+ * @return array The option "gallery" => address; '' is the gallery of a page that chose none.
+ */
+function medbeafgallery_gallery_embed_edit_links() {
+    if (!current_user_can('manage_options')) {
+        return array();
+    }
+    /**
+     * Filters where each gallery is changed.
+     *
+     * @since 1.6.0
+     * @param array $links The option "gallery" => address, '' for a page that chose none.
+     */
+    $links = apply_filters('medbeafgallery_gallery_embed_edit_links', array('' => admin_url('admin.php?page=medbeafgallery-gallery')));
+
+    return is_array($links) ? $links : array();
 }
 
 /**

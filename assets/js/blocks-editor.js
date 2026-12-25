@@ -113,18 +113,22 @@
         );
     }
 
+    /** Choices, with one more for a stored value that is not among them (any more). */
+    function withStored(choices, value) {
+        if (value === '' || choices.some(function (choice) { return choice.value === value; })) {
+            return choices;
+        }
+        return choices.concat({
+            value: value,
+            /* translators: %s: a stored value, e.g. the name of a deleted category */
+            label: sprintf(__('%s (not available now)', 'medical-before-after-gallery'), value)
+        });
+    }
+
     /** One setting. Its first choice is "not set": what the gallery then does. */
     function Option(props) {
         var option = props.option;
         var value = isSet(props.value) ? String(props.value) : '';
-        var unset = option.unset;
-        Object.keys(option.unsetWhen || {}).forEach(function (other) {
-            var texts = option.unsetWhen[other] || {};
-            var chosen = props.values[other];
-            if (isSet(chosen) && texts[chosen]) {
-                unset = texts[chosen];
-            }
-        });
 
         if (option.type === 'number') {
             return el(components.TextControl, {
@@ -133,7 +137,7 @@
                 type: 'number',
                 min: option.min,
                 max: option.max,
-                placeholder: unset,
+                placeholder: option.unset,
                 value: value,
                 onChange: function (next) {
                     props.onChange(option.name, next);
@@ -143,18 +147,14 @@
             });
         }
 
-        var choices = [{ value: '', label: unset }].concat(option.choices || []);
-        if (value !== '' && !choices.some(function (choice) { return choice.value === value; })) {
-            choices.push({
-                value: value,
-                /* translators: %s: a stored value, e.g. the name of a deleted category */
-                label: sprintf(__('%s (not available now)', 'medical-before-after-gallery'), value)
-            });
+        if (value === '' && !(option.choices || []).length) {
+            // Nothing to choose from: say what it is.
+            return el(components.BaseControl, { label: option.label, __nextHasNoMarginBottom: true }, el('div', null, option.unset));
         }
         return el(components.SelectControl, {
             label: option.label,
             help: option.help || undefined,
-            options: choices,
+            options: [{ value: '', label: option.unset }].concat(withStored(option.choices, value)),
             value: value,
             onChange: function (next) {
                 props.onChange(option.name, next);
@@ -174,12 +174,13 @@
         });
     }
 
-    /** The settings of a block, grouped in the sidebar. */
+    /** The settings of a block, grouped in the sidebar. `own`: what stands in the place of a setting, by its name. */
     function Options(props) {
+        var own = props.own || {};
         var first = true;
         return Object.keys(props.sections).map(function (section) {
             var options = props.options.filter(function (option) {
-                return option.section === section && applies(option, props.values);
+                return option.section === section && own[option.name] !== null && (own[option.name] || applies(option, props.values));
             });
             if (!options.length) {
                 return null;
@@ -189,7 +190,7 @@
             return el(components.PanelBody, { key: section, title: props.sections[section], initialOpen: open },
                 options.map(function (option) {
                     return el('div', { key: option.name, className: 'medbeafgallery-embed-option medbeafgallery-embed-option-' + option.name, style: { marginBottom: 16 } },
-                        el(Option, { option: option, value: props.values[option.name], values: props.values, onChange: props.onChange })
+                        own[option.name] || el(Option, { option: option, value: props.values[option.name], onChange: props.onChange })
                     );
                 })
             );
@@ -233,32 +234,100 @@
         return values;
     }
 
+    /** All cases, all starting with one category, or only one category: `default_category` and `show_filters` as one question. */
+    function WhichCases(props) {
+        var category = isSet(props.category) ? String(props.category) : '';
+        var last = useRef('');
+        if (category !== '') {
+            last.current = category;
+        }
+        var which = category === '' ? 'all' : (props.only ? 'only' : 'start');
+
+        return el(wp.element.Fragment, null,
+            el(components.RadioControl, {
+                label: props.option.label,
+                selected: which,
+                options: [
+                    { value: 'all', label: props.option.unset },
+                    { value: 'start', label: __('All, starting with one category', 'medical-before-after-gallery') },
+                    { value: 'only', label: __('Only one category', 'medical-before-after-gallery') }
+                ],
+                onChange: function (next) {
+                    props.onChange({
+                        default_category: next === 'all' ? '' : last.current || props.option.choices[0].value,
+                        show_filters: next === 'only' ? 'false' : ''
+                    });
+                }
+            }),
+            category !== '' && el('div', { style: { marginTop: 12 } },
+                el(components.SelectControl, {
+                    label: __('Category', 'medical-before-after-gallery'),
+                    options: withStored(props.option.choices, category),
+                    value: category,
+                    onChange: function (next) {
+                        props.onChange({ default_category: next });
+                    },
+                    __next40pxDefaultSize: true,
+                    __nextHasNoMarginBottom: true
+                })
+            )
+        );
+    }
+
     function GalleryEdit(props) {
         var values = galleryValues(props.attributes);
+        var byName = {};
+        data.gallery.options.forEach(function (option) {
+            byName[option.name] = option;
+        });
 
-        function change(name, value) {
+        /** Several choices at once are one step for Undo. */
+        function set(chosen) {
             var next = {};
-            if (data.gallery.core.indexOf(name) !== -1) {
-                next[name] = isSet(value) ? String(value) : undefined;
-            } else {
+            Object.keys(chosen).forEach(function (name) {
+                var value = isSet(chosen[name]) ? String(chosen[name]) : undefined;
+                if (data.gallery.core.indexOf(name) !== -1) {
+                    next[name] = value;
+                    return;
+                }
                 // Leave every other add-on option as it is, also ones this version does not know.
-                var addon = Object.assign({}, props.attributes.addon_options);
-                if (isSet(value)) {
-                    addon[name] = String(value);
-                } else {
+                var addon = Object.assign({}, next.addon_options || props.attributes.addon_options);
+                if (value === undefined) {
                     delete addon[name];
+                } else {
+                    addon[name] = value;
                 }
                 next.addon_options = Object.keys(addon).length ? addon : undefined;
-            }
+            });
             props.setAttributes(next);
+        }
+
+        function change(name, value) {
+            var chosen = {};
+            chosen[name] = value;
+            set(chosen);
+        }
+
+        var own = {};
+        var category = byName.default_category;
+        if (category && (category.choices.length || isSet(values.default_category))) {
+            own.default_category = el(WhichCases, { option: category, category: values.default_category, only: values.show_filters === 'false', onChange: set });
+            own.show_filters = null;
+        }
+        // Which gallery it is, and below it the way to its settings.
+        var address = data.gallery.editLinks[isSet(values.gallery) ? values.gallery : ''] || data.gallery.editLinks[''];
+        var link = address && el(components.ExternalLink, { href: address }, __('Edit this gallery', 'medical-before-after-gallery'));
+        if (byName.gallery) {
+            own.gallery = el(wp.element.Fragment, null,
+                el(Option, { option: byName.gallery, value: values.gallery, onChange: change }),
+                link && el('div', { style: { marginTop: 8 } }, link)
+            );
         }
 
         return el(wp.element.Fragment, null,
             el(InspectorControls, null,
-                el(Options, { sections: data.gallery.sections, options: data.gallery.options, values: values, onChange: change }),
-                data.settingsUrl && el(components.PanelBody, null,
-                    el(components.ExternalLink, { href: data.settingsUrl }, __('Gallery settings for the whole site', 'medical-before-after-gallery'))
-                )
+                el(Options, { sections: data.gallery.sections, options: data.gallery.options, values: values, onChange: change, own: own }),
+                link && !byName.gallery && el(components.PanelBody, null, link)
             ),
             el('div', useBlockProps(),
                 el(Preview, { kind: 'gallery', atts: values, title: __('Preview of the gallery', 'medical-before-after-gallery') })
