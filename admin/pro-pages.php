@@ -171,6 +171,19 @@ function medbeafgallery_photo_app_page() {
 }
 
 /**
+ * "Request a feature": what it is for, and a link to the form on our website. The Pro add-on
+ * says the same under Help & account.
+ *
+ * @param string $class Class of the link.
+ */
+function medbeafgallery_feature_request($class) {
+    ?>
+    <p><?php esc_html_e('Is something missing? Tell us what would help your clinic. A short form opens on our website; nothing from your site is sent.', 'medical-before-after-gallery'); ?></p>
+    <p><a class="<?php echo esc_attr($class); ?>" href="https://medicalbeforeaftergallery.com/request-a-feature/?from=free" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Request a feature', 'medical-before-after-gallery'); ?><span class="screen-reader-text"> <?php esc_html_e('(opens in a new tab)', 'medical-before-after-gallery'); ?></span></a></p>
+    <?php
+}
+
+/**
  * "Pro Features": the add-on in groups and one short comparison.
  */
 function medbeafgallery_pro_features_page() {
@@ -323,6 +336,9 @@ function medbeafgallery_pro_features_page() {
             </blockquote>
             <?php endforeach; ?>
         </div>
+
+        <h2 id="medbeafgallery-pp-wish"><?php esc_html_e('Request a feature', 'medical-before-after-gallery'); ?></h2>
+        <?php medbeafgallery_feature_request('button'); ?>
     </div>
     <?php
 }

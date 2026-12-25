@@ -133,7 +133,7 @@ They are kept, unless you switch on "Also delete all cases, categories and docto
 2. The case window: Slider, Before and After views, a blurred photo background and the doctor who treated the case
 3. On a phone: the gallery and the case window
 4. Adding a case: a checklist that ticks itself (title, photos, category, details, publish), the photos first, and the doctor
-5. Gallery settings: colours, category style, card style and case-window background
+5. Gallery settings beside a preview of your own gallery, as on a computer, a tablet or a phone; what the Pro add-on has besides is marked "Pro"
 6. Doctors: a staff directory with photo, credentials, location and case count; add and edit in a side panel
 7. Categories: add, rename, nest and drag into order, with a tile image for each
 8. Cases: photo cards with status, categories and doctor; search, filter, and publish or trash several at once
@@ -161,6 +161,9 @@ They are kept, unless you switch on "Also delete all cases, categories and docto
 * Fixed: on phones, the case editor shows all five steps and the whole example title, and the plugin's screens keep a margin on both sides
 * Fixed: on websites written from right to left, the slider in the case window works, "Before" and "After" stand on their own photos and the close button no longer covers the view buttons
 * Fixed: where the gallery's colour was never saved, saving another setting changed the blue that visitors see
+* Added: "Request a feature" at the end of the MBA Gallery screen and of Pro Features opens a short form on our website; nothing from your site is sent
+* Fixed: the chosen category has a light tint of your gallery's colour instead of a fixed blue, and the "All" picture has your colour too. With the standard blue the gallery looks as before
+* Fixed: on websites written from right to left, the two arrows beside the round category pictures stand at the two ends again and both work
 * Fixed: the filters in use and "Clear All" are easier to read; with a gradient as the gallery's colour, the words "Clear All" could not be seen
 * Privacy: a photo that the Pro add-on covers for privacy (a bar over the eyes, a blurred face) is never shown uncovered. The covers are only on the Pro add-on's copy, so while the add-on is deactivated or deleted the gallery shows its placeholder instead of that photo, and the photo stays out of WordPress's public media list and attachment pages. Your team still sees it in the Media Library and the case editor
 

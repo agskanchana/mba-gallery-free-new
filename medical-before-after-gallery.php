@@ -241,7 +241,7 @@ define('MEDBEAFGALLERY_DB_VERSION', '1.0.0');
 // The Pro add-on release this version was built and tested with. An older Pro
 // keeps working; the owner is asked to update it (includes/pro-compat.php).
 // Raise it whenever a release depends on a matching Pro change.
-define('MEDBEAFGALLERY_RECOMMENDED_PRO_VERSION', '1.6.0');
+define('MEDBEAFGALLERY_RECOMMENDED_PRO_VERSION', '1.7.0');
 define('MEDBEAFGALLERY_PATH', plugin_dir_path(__FILE__));
 define('MEDBEAFGALLERY_URL', plugin_dir_url(__FILE__));
 define('MEDBEAFGALLERY_BASENAME', plugin_basename(__FILE__));

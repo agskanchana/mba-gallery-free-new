@@ -38,6 +38,8 @@
 .medbeafgallery-gs-jump a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 11px; border: 1px solid #c3cdd6; border-radius: 99px; font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .medbeafgallery-gs-jump a:hover { background: var(--tint); }
 .medbeafgallery-gs-part { padding: 22px 20px 18px; border-block-end: 1px solid var(--line); scroll-margin-top: calc(var(--bar) + var(--head) + var(--jump)); }
+/* The Cases screen links to a single setting. */
+.medbeafgallery-gs-ctl[id] { scroll-margin-top: calc(var(--bar) + var(--head) + var(--jump)); }
 .medbeafgallery-gs-part h2 { margin-block-end: 12px; font-size: 19px; font-weight: 600; line-height: 1.25; }
 .medbeafgallery-gs-part h2:focus { outline: 0; }
 .medbeafgallery-gs-sub { color: var(--quiet); }
@@ -166,7 +168,7 @@
     .medbeafgallery-gs-cols[data-side="set"] > .medbeafgallery-gs-pre, .medbeafgallery-gs-cols[data-side="look"] > .medbeafgallery-gs-sets { display: none; }
     .medbeafgallery-gs-sets { border: 0; }
     .medbeafgallery-gs-jump { position: static; }
-    .medbeafgallery-gs-part { scroll-margin-top: calc(var(--bar) + var(--head) + var(--side)); }
+    .medbeafgallery-gs-part, .medbeafgallery-gs-ctl[id] { scroll-margin-top: calc(var(--bar) + var(--head) + var(--side)); }
     .medbeafgallery-gs-part > * { max-width: 620px; }
     .medbeafgallery-gs-pre { top: calc(var(--bar) + var(--head) + var(--side)); height: calc(100vh - var(--bar) - var(--head) - var(--side)); }
 }

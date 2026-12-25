@@ -25,6 +25,8 @@
   transform: translateY(-50%);
   display: none;
   justify-content: space-between;
+  /* "←" stays at the left end and "→" at the right end, also on right-to-left pages. */
+  direction: ltr;
   z-index: 10;
   pointer-events: none;
 }
@@ -251,9 +253,31 @@
 .medbeafgallery-carousel-item:focus {
   outline: none;
   border-color: #3b82f6;
+  border-color: var(--medbeafgallery-primary-solid, #3b82f6);
   box-shadow:
     0 0 0 3px rgba(59, 130, 246, 0.1),
     0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* The chosen category in light tints of the gallery's colour: with the standard blue the
+   same as the fixed blues above, which older browsers keep. */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .medbeafgallery-carousel-item.active {
+    background: color-mix(in srgb, var(--medbeafgallery-primary-solid, #3b82f6) 8%, #fff);
+    box-shadow:
+      0 10px 15px -3px color-mix(in srgb, var(--medbeafgallery-primary-solid, #2563eb) 10%, transparent),
+      0 4px 6px -2px color-mix(in srgb, var(--medbeafgallery-primary-solid, #2563eb) 5%, transparent);
+  }
+
+  .medbeafgallery-carousel-item.active img {
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--medbeafgallery-primary-solid, #2563eb) 20%, transparent);
+  }
+
+  .medbeafgallery-carousel-item:focus {
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--medbeafgallery-primary-solid, #3b82f6) 10%, transparent),
+      0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
 }
 
 /* Responsive Grid */

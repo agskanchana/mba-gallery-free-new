@@ -270,6 +270,9 @@ function medbeafgallery_gallery_screen($stats) {
                     medbeafgallery_gs_part_galleries();
                     medbeafgallery_gs_part_protect();
                     medbeafgallery_gs_part_data($values);
+                    medbeafgallery_gs_open('wish', __('Request a feature', 'medical-before-after-gallery'));
+                    medbeafgallery_feature_request('medbeafgallery-gs-btn');
+                    medbeafgallery_gs_close();
                     ?>
                     <p class="medbeafgallery-gs-foot">
                         <a href="<?php echo esc_url(admin_url('admin.php?page=medbeafgallery-gallery-pro-features')); ?>"><?php esc_html_e('See all Pro features', 'medical-before-after-gallery'); ?></a>

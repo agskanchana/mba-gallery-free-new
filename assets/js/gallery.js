@@ -442,12 +442,12 @@ function initCarouselNavigation() {
     if (!wrapper || !prevBtn || !nextBtn) return;
 
     function updateNavigation() {
-        const scrollLeft = wrapper.scrollLeft;
-        const scrollWidth = wrapper.scrollWidth;
-        const clientWidth = wrapper.clientWidth;
+        const room = wrapper.scrollWidth - wrapper.clientWidth;
+        // Right to left the row begins at its right end, and scrollLeft counts down from 0.
+        const fromLeft = getComputedStyle(wrapper).direction === 'rtl' ? wrapper.scrollLeft + room : wrapper.scrollLeft;
 
-        prevBtn.disabled = scrollLeft <= 0;
-        nextBtn.disabled = scrollLeft >= scrollWidth - clientWidth - 1;
+        prevBtn.disabled = fromLeft < 1;
+        nextBtn.disabled = fromLeft >= room - 1;
     }
 
     function scrollCarousel(direction) {

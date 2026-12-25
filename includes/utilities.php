@@ -1217,6 +1217,14 @@ function medbeafgallery_output_custom_colors() {
         }';
     }
 
+    // The picture of "All" keeps its own blue beside the two standard blues.
+    if (!in_array(strtolower($primary_solid), array('#3b82f6', '#2563eb'), true)) {
+        $custom_css .= '
+        .medbeafgallery-all-category-icon > rect {
+            fill: var(--medbeafgallery-primary-solid);
+        }';
+    }
+
     // Add inline CSS to the main gallery stylesheet - try multiple approaches for theme compatibility
     if (wp_style_is('medbeafgallery-css', 'enqueued') || wp_style_is('medbeafgallery-css', 'done')) {
         wp_add_inline_style('medbeafgallery-css', $custom_css);
