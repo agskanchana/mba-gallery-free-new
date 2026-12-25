@@ -378,13 +378,10 @@ function medbeafgallery_embed_preview_frame($kind, $atts, $title) {
 }
 
 /**
- * Answer a request for the preview page.
+ * A private page: not kept by any cache, not for search engines, only in frames of
+ * this website. Also used by includes/settings-preview.php.
  */
-function medbeafgallery_embed_preview_render() {
-    if (!isset($_GET['medbeafgallery_embed_preview']) || !is_string($_GET['medbeafgallery_embed_preview'])) {
-        return;
-    }
-
+function medbeafgallery_preview_headers() {
     nocache_headers();
     header('Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0', true);
     header('X-Robots-Tag: noindex, nofollow, noarchive, nosnippet', true);
@@ -393,6 +390,32 @@ function medbeafgallery_embed_preview_render() {
     if (!defined('DONOTCACHEPAGE')) {
         define('DONOTCACHEPAGE', true);
     }
+}
+
+/**
+ * The address of a preview is the home page's, but it is not that page: what is
+ * loaded for the home page's own content does not belong there.
+ */
+function medbeafgallery_preview_empty_page() {
+    global $wp_query;
+    $GLOBALS['post'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- a page of its own; exits after printing.
+    if ($wp_query instanceof WP_Query) {
+        $wp_query->init();
+        $wp_query->posts      = array();
+        $wp_query->post       = null;
+        $wp_query->post_count = 0;
+    }
+}
+
+/**
+ * Answer a request for the preview page.
+ */
+function medbeafgallery_embed_preview_render() {
+    if (!isset($_GET['medbeafgallery_embed_preview']) || !is_string($_GET['medbeafgallery_embed_preview'])) {
+        return;
+    }
+
+    medbeafgallery_preview_headers();
 
     $kind  = sanitize_key(wp_unslash($_GET['medbeafgallery_embed_preview']));
     $kinds = medbeafgallery_embed_preview_kinds();
@@ -416,16 +439,7 @@ add_action('template_redirect', 'medbeafgallery_embed_preview_render', -10);
  * @param array  $atts Cleaned shortcode options.
  */
 function medbeafgallery_embed_preview_document($kind, $tag, $atts) {
-    global $wp_query;
-    // The address is the home page's, but this is not that page: what is loaded for
-    // the home page's own content does not belong here.
-    $GLOBALS['post'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- a page of its own; exits after printing.
-    if ($wp_query instanceof WP_Query) {
-        $wp_query->init();
-        $wp_query->posts      = array();
-        $wp_query->post       = null;
-        $wp_query->post_count = 0;
-    }
+    medbeafgallery_preview_empty_page();
 
     /**
      * Before a preview is drawn: the place for an add-on to switch off what only

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <title>Sample illustration: body after treatment</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f0f2"/><stop offset="1" stop-color="#c3d5da"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bf8f72"/><stop offset="0.5" stop-color="#e2b89b"/><stop offset="1" stop-color="#bf8f72"/></linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <path d="M250 80 C300 120 340 130 400 130 C460 130 500 120 550 80 L590 140 C596 250 586 320 566 420 C552 500 566 600 600 690 L620 800 L180 800 L200 690 C234 600 248 500 234 420 C214 320 204 250 210 140 Z" fill="url(#skin)"/>
+  <path d="M232 150 C290 190 340 200 400 200 C460 200 510 190 568 150 L578 250 C520 285 460 295 400 295 C340 295 280 285 222 250 Z" fill="#2f6f73"/>
+  <path d="M400 320 L400 440" stroke="#b58366" stroke-width="4" fill="none" opacity="0.5" stroke-linecap="round"/>
+  <path d="M330 350 C340 400 344 440 338 480" stroke="#b58366" stroke-width="4" fill="none" opacity="0.35" stroke-linecap="round"/>
+  <path d="M470 350 C460 400 456 440 462 480" stroke="#b58366" stroke-width="4" fill="none" opacity="0.35" stroke-linecap="round"/>
+  <ellipse cx="400" cy="470" rx="8" ry="13" fill="#9a6f57"/>
+  <path d="M198 690 L602 690 L620 800 L180 800 Z" fill="#1f4f53"/>
+  <rect x="330" y="30" width="140" height="40" rx="20" fill="#111827" fill-opacity="0.55"/>
+  <text x="400" y="57" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#ffffff" text-anchor="middle">SAMPLE</text>
+</svg>

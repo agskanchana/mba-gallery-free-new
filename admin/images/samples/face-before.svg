@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <title>Sample illustration: face before treatment</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8ccd2"/><stop offset="1" stop-color="#a4a9b1"/></linearGradient>
+    <radialGradient id="skin" cx="0.45" cy="0.38" r="0.75"><stop offset="0" stop-color="#d3b39d"/><stop offset="1" stop-color="#ad8670"/></radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <path d="M130 800 C150 650 280 598 400 598 C520 598 650 650 670 800 Z" fill="#5f6672"/>
+  <path d="M350 470 L350 604 C372 628 428 628 450 604 L450 470 Z" fill="#a98269"/>
+  <ellipse cx="400" cy="335" rx="190" ry="220" fill="#463830"/>
+  <ellipse cx="400" cy="362" rx="150" ry="186" fill="url(#skin)"/>
+  <path d="M248 304 C256 182 338 140 410 146 C502 152 562 214 553 304 C512 242 442 222 382 232 C322 242 282 272 248 304 Z" fill="#463830"/>
+  <path d="M316 332 Q344 320 372 332" stroke="#463830" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M428 332 Q456 320 484 332" stroke="#463830" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="345" cy="364" rx="17" ry="8" fill="#33291f"/>
+  <ellipse cx="455" cy="364" rx="17" ry="8" fill="#33291f"/>
+  <path d="M322 388 Q345 400 368 388" stroke="#8f6a57" stroke-width="5" fill="none" opacity="0.7"/>
+  <path d="M432 388 Q455 400 478 388" stroke="#8f6a57" stroke-width="5" fill="none" opacity="0.7"/>
+  <path d="M400 372 Q391 420 406 432" stroke="#94705d" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M362 474 Q400 482 438 474" stroke="#7f5148" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g fill="#9a5e4d" opacity="0.55">
+    <circle cx="300" cy="430" r="7"/><circle cx="318" cy="452" r="5"/><circle cx="286" cy="456" r="6"/><circle cx="330" cy="420" r="4"/>
+    <circle cx="500" cy="436" r="7"/><circle cx="482" cy="458" r="5"/><circle cx="516" cy="412" r="5"/><circle cx="470" cy="480" r="4"/>
+    <circle cx="372" cy="292" r="5"/><circle cx="428" cy="286" r="4"/><circle cx="400" cy="520" r="5"/>
+  </g>
+  <rect x="330" y="30" width="140" height="40" rx="20" fill="#111827" fill-opacity="0.55"/>
+  <text x="400" y="57" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#ffffff" text-anchor="middle">SAMPLE</text>
+</svg>

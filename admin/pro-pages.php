@@ -91,7 +91,7 @@ function medbeafgallery_pro_buttons($second) {
     $new_tab = !empty($second[2]);
     ?>
     <p class="medbeafgallery-pp-actions">
-        <a class="button button-primary button-large" href="<?php echo esc_url(medbeafgallery_pro_pricing_url()); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('See Pro plans', 'medical-before-after-gallery'); ?><span class="screen-reader-text"> <?php esc_html_e('(opens in a new tab)', 'medical-before-after-gallery'); ?></span></a>
+        <a class="button button-primary button-large" href="<?php echo esc_url(medbeafgallery_pro_pricing_url()); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('See the Pro plan', 'medical-before-after-gallery'); ?><span class="screen-reader-text"> <?php esc_html_e('(opens in a new tab)', 'medical-before-after-gallery'); ?></span></a>
         <a class="button button-large" href="<?php echo esc_url($second[0]); ?>"<?php echo $new_tab ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html($second[1]); ?><?php if ($new_tab) : ?><span class="screen-reader-text"> <?php esc_html_e('(opens in a new tab)', 'medical-before-after-gallery'); ?></span><?php endif; ?></a>
     </p>
     <?php
@@ -176,6 +176,7 @@ function medbeafgallery_photo_app_page() {
 function medbeafgallery_pro_features_page() {
     $groups = array(
         array(
+            'id'    => 'show',
             'title' => __('Show your cases', 'medical-before-after-gallery'),
             'image' => 'pro-show.webp',
             'alt'   => __('A wall of before photos with one switch that turns them all to after photos.', 'medical-before-after-gallery'),
@@ -188,6 +189,7 @@ function medbeafgallery_pro_features_page() {
             ),
         ),
         array(
+            'id'    => 'find',
             'title' => __('Help visitors find the right case', 'medical-before-after-gallery'),
             'image' => 'pro-find.webp',
             'alt'   => __('A face map: the forehead is chosen and three matching cases are shown.', 'medical-before-after-gallery'),
@@ -199,6 +201,7 @@ function medbeafgallery_pro_features_page() {
             ),
         ),
         array(
+            'id'    => 'protect',
             'title' => __('Protect patients\' photos', 'medical-before-after-gallery'),
             'image' => 'pro-protect.webp',
             'alt'   => __('Blurred photos with the label "Sensitive photo, Show".', 'medical-before-after-gallery'),
@@ -209,6 +212,7 @@ function medbeafgallery_pro_features_page() {
             ),
         ),
         array(
+            'id'    => 'time',
             'title' => __('Save time', 'medical-before-after-gallery'),
             'image' => 'pro-time.webp',
             'alt'   => __('A gallery with one of the ready-made designs.', 'medical-before-after-gallery'),
@@ -225,7 +229,7 @@ function medbeafgallery_pro_features_page() {
         array(__('Cases and categories', 'medical-before-after-gallery'), __('Up to 12 cases, 4 categories', 'medical-before-after-gallery'), __('No limit', 'medical-before-after-gallery')),
         array(__('Before and after slider, side by side and hover cards', 'medical-before-after-gallery'), true, true),
         array(__('Doctors, photo cropping, brand colour', 'medical-before-after-gallery'), true, true),
-        array(__('Phone app for matching photos', 'medical-before-after-gallery'), false, __('In plans with the photo app', 'medical-before-after-gallery')),
+        array(__('Phone app for matching photos', 'medical-before-after-gallery'), false, true),
         array(__('Several galleries, each with its own design', 'medical-before-after-gallery'), false, true),
         array(__('More layouts, category styles and case windows', 'medical-before-after-gallery'), false, true),
         array(__('Several photo pairs and a progress timeline', 'medical-before-after-gallery'), false, true),
@@ -273,7 +277,7 @@ function medbeafgallery_pro_features_page() {
 
         <div class="medbeafgallery-pp-groups">
             <?php foreach ($groups as $group) : ?>
-            <section class="medbeafgallery-pp-group">
+            <section class="medbeafgallery-pp-group" id="medbeafgallery-pp-<?php echo esc_attr($group['id']); ?>">
                 <img src="<?php echo esc_url(MEDBEAFGALLERY_URL . 'admin/images/' . $group['image']); ?>" alt="<?php echo esc_attr($group['alt']); ?>" width="800" height="450" loading="lazy" decoding="async">
                 <div>
                     <h2><?php echo esc_html($group['title']); ?></h2>

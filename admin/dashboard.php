@@ -45,6 +45,12 @@ function medbeafgallery_admin_page() {
         }
     }
 
+    // Without a Pro add-on: the settings beside the live gallery (admin/gallery-screen.php).
+    if (function_exists('medbeafgallery_gallery_screen') && medbeafgallery_gallery_screen_in_use()) {
+        medbeafgallery_gallery_screen($stats);
+        return;
+    }
+
     // Get current settings
     $settings = get_option('medbeafgallery_settings', array(
         'cropping_enabled' => false,

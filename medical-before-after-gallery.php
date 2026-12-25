@@ -524,10 +524,14 @@ require_once MEDBEAFGALLERY_PATH . 'includes/photo-captions.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/embeds.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/blocks.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/elementor.php';
+// The private preview beside the settings of the gallery screen.
+require_once MEDBEAFGALLERY_PATH . 'includes/settings-preview.php';
 
 // Include admin files
 if (is_admin()) {
     require_once MEDBEAFGALLERY_PATH . 'admin/metaboxes.php';
+    // The gallery screen: MBA Gallery's first screen where no Pro add-on is active.
+    require_once MEDBEAFGALLERY_PATH . 'admin/gallery-screen.php';
     // The Categories screen (also serves its admin-ajax actions).
     require_once MEDBEAFGALLERY_PATH . 'admin/categories-manager.php';
     // The Doctors and Cases screens (with their admin-ajax actions) and the case editor layout.
