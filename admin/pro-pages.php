@@ -118,7 +118,7 @@ function medbeafgallery_photo_app_page() {
     $facts = array(
         array('smartphone', __('No app store', 'medical-before-after-gallery'), __('It opens from your own website and can be added to the Home Screen of an Android phone, iPhone or iPad. Your website needs a secure (https) address.', 'medical-before-after-gallery')),
         array('format-image', __('Already have the before photo?', 'medical-before-after-gallery'), __('Pick it from the phone, or use the one in the case on your website, and take only the after photo.', 'medical-before-after-gallery')),
-        array('cloud-saved', __('Works without a connection', 'medical-before-after-gallery'), __('Photos taken offline wait in the app and are sent when the phone is online again.', 'medical-before-after-gallery')),
+        array('cloud-saved', __('Safe when the Wi-Fi drops', 'medical-before-after-gallery'), __('Photos you have taken wait in the app and are sent when the phone is online again.', 'medical-before-after-gallery')),
         array('lock', __('Photos stay between the phone and your website', 'medical-before-after-gallery'), __('Matching happens on the phone. Photos are not sent to an AI company and are not saved in the phone\'s photo gallery. The app removes its copy after your website has received it.', 'medical-before-after-gallery')),
         array('admin-users', __('For your staff', 'medical-before-after-gallery'), __('Connect a phone with a code. A photographer account can take photos and send them for review, but cannot publish.', 'medical-before-after-gallery')),
         array('visibility', __('Only the position is matched', 'medical-before-after-gallery'), __('The app never retouches skin, colour or light. If the lighting is different, it tells you.', 'medical-before-after-gallery')),
@@ -130,7 +130,7 @@ function medbeafgallery_photo_app_page() {
         <section class="medbeafgallery-pp-hero">
             <div>
                 <h2><?php esc_html_e('After photos that match the before photo', 'medical-before-after-gallery'); ?></h2>
-                <p class="medbeafgallery-pp-lead"><?php esc_html_e('Your phone tells you how to stand, so the after photo has the same distance, angle and position. No more pairs that jump when a visitor moves the slider.', 'medical-before-after-gallery'); ?></p>
+                <p class="medbeafgallery-pp-lead"><?php esc_html_e('Your phone shows you where to stand, so the after photo has the same distance, angle and position. No more pairs that jump when a visitor moves the slider.', 'medical-before-after-gallery'); ?></p>
                 <p><?php esc_html_e('The photo app is part of the separate Pro add-on. This page only shows what it does; everything you use in the free plugin stays as it is.', 'medical-before-after-gallery'); ?></p>
                 <?php medbeafgallery_pro_buttons(array(admin_url('admin.php?page=medbeafgallery-gallery-pro-features'), __('Everything in Pro', 'medical-before-after-gallery'))); ?>
             </div>

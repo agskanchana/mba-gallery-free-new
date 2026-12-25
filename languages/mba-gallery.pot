@@ -2843,7 +2843,7 @@ msgid "Your clinic's name on the photos visitors see. Your original photos stay 
 msgstr ""
 
 #: admin/gallery-screen.php:668
-msgid "The photo app shows you how to stand, so the after photo matches the before photo."
+msgid "The photo app shows you where to stand, so the after photo matches the before photo."
 msgstr ""
 
 #: admin/gallery-screen.php:668
@@ -3095,11 +3095,11 @@ msgid "Pick it from the phone, or use the one in the case on your website, and t
 msgstr ""
 
 #: admin/pro-pages.php:121
-msgid "Works without a connection"
+msgid "Safe when the Wi-Fi drops"
 msgstr ""
 
 #: admin/pro-pages.php:121
-msgid "Photos taken offline wait in the app and are sent when the phone is online again."
+msgid "Photos you have taken wait in the app and are sent when the phone is online again."
 msgstr ""
 
 #: admin/pro-pages.php:122
@@ -3136,7 +3136,7 @@ msgid "After photos that match the before photo"
 msgstr ""
 
 #: admin/pro-pages.php:133
-msgid "Your phone tells you how to stand, so the after photo has the same distance, angle and position. No more pairs that jump when a visitor moves the slider."
+msgid "Your phone shows you where to stand, so the after photo has the same distance, angle and position. No more pairs that jump when a visitor moves the slider."
 msgstr ""
 
 #: admin/pro-pages.php:134

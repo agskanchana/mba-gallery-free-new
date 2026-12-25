@@ -2,7 +2,7 @@
 Contributors: agskanchana
 Tags: before-after, medical, gallery, comparison, healthcare
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.6.0
 License: GPLv2 or later
@@ -42,7 +42,7 @@ https://www.youtube.com/watch?v=LHW8qlbSHco
 
 The optional [Pro add-on](https://medicalbeforeaftergallery.com/) adds:
 
-* **A photo app for your phone** that lines up the after photo with the before photo: it tells you to step closer, move or turn, and both photos get the same frame. It runs from your own website (https needed), works without a connection, accepts a before photo you already have, and does the matching on the phone; no photo goes to an AI company
+* **A photo app for your phone** that lines up the after photo with the before photo: it tells you to step closer, move or turn, and both photos get the same frame. It runs from your own website (https needed), keeps the photos you took when the connection drops and sends them later, accepts a before photo you already have, and does the matching on the phone; no photo goes to an AI company
 * Unlimited cases and categories, multiple photo pairs (angles) per case
 * Case filters (age, gender, procedure and your own), search, sort, filter by doctor, shareable links
 * Several galleries, each with its own name and design: start with one of thirteen ready-made looks, change what you like while you see your own cases, and put the gallery on a page with a button
@@ -115,7 +115,7 @@ No. Photos stay in your WordPress Media Library and the gallery sends nothing to
 = Will it slow down my site? =
 Its scripts and styles load only on pages that show a gallery, and cards use a properly sized thumbnail instead of the full photo.
 
-= Can I customize the colors? =
+= Can I change the colours? =
 Yes. Open MBA Gallery and pick a solid colour or a gradient under Colours. Your own gallery is drawn beside the settings, so you see it before you save.
 
 = Does it work on mobile devices? =
@@ -141,44 +141,43 @@ They are kept, unless you switch on "Also delete all cases, categories and docto
 == Changelog ==
 
 = 1.6.0 =
+* Security: a user who can write posts (Contributor or higher) could make the gallery run a script through the `default_category` shortcode option
+* Security: a photo of a case you may not edit can no longer be put into a case of your own. The case editor says when a photo was not saved for this reason
+* Privacy: photos of draft, deleted and password-protected cases, and photos you replaced, no longer appear in WordPress's public media list (`/wp-json/wp/v2/media`) or on attachment pages. Photos your gallery shows, and what your team sees in the Media Library, are unchanged
+* Privacy: password-protected cases are no longer listed in the public gallery
+* Privacy: a photo that the Pro add-on covers for privacy (a bar over the eyes, a blurred face) is never shown uncovered. The covers are only on the Pro add-on's copy, so while the add-on is deactivated or deleted the gallery shows its placeholder instead of that photo, and the photo stays out of WordPress's public media list and attachment pages. Your team still sees it in the Media Library and the case editor
 * Added: MBA Gallery opens with your own gallery drawn beside its settings, as on a computer, a tablet or a phone. Every change shows at once, before you save it, with Undo and a question before you leave with unsaved changes. The settings are the ones you had, and your website looks the same after the update. What the Pro add-on has besides is shown in grey and marked "Pro". With the Pro add-on active the screen stays as it was
 * Added: a "Before & After Gallery" block for the block editor (WordPress 6.3 or newer) and a widget with the same name for Elementor (3.5 or newer). They ask which cases the page shows (all, all starting with one category, or only one category) and how many at first, and show the gallery while you edit. How the gallery looks stays in its settings, one click away. The shortcode works as before
 * Added: with the Pro add-on, the block and the widget also ask which of your galleries the page shows. The choice stays in the page while the add-on is switched off
-* Added: for add-ons, `medbeafgallery_gallery_embed_options` (more options in the block and the widget), `medbeafgallery_gallery_embed_edit_links` (where the gallery is edited) and `medbeafgallery_gallery_output` (the finished gallery)
-* Changed: a page with the block or the widget loads the gallery's styles in its head, as a page with the shortcode does
 * Added: the Cases screen says when a case could not be published and why, instead of reporting it as published. Add-ons can check a case before it is published there (`medbeafgallery_cs_publish_check`), add a badge to its card (`medbeafgallery_cs_card_badges`) and refresh the list (the `medbeafgallery:cs-refresh` event)
 * Added: deleting a case permanently also deletes its photos, when nothing else uses them (no other case, category, doctor, featured image, page or post; when the plugin cannot tell, the photo stays). The Cases screen asks each time, ticked by default and saying how many photos; where WordPress asks nothing (the classic case list, Empty Trash, the automatic emptying of the trash) the new setting under Photos & data decides. It is on unless you switch it off. Deleting the plugin never deletes photos
-* Changed: a photo without alt text of its own is read aloud from the case: before or after, the pair's view label and the category, for example "After, Front view, Rhinoplasty". It used to read the case title, which can be a patient reference. The case editor shows the text under each photo, and alt text you wrote in the Media Library is never changed
 * Added: a "Photo App (Pro)" page that shows how the Pro add-on's phone app matches after photos to before photos
+* Added: "Request a feature" at the end of the MBA Gallery screen and of Pro Features opens a short form on our website; nothing from your site is sent
+* Changed: a page with the block or the widget loads the gallery's styles in its head, as a page with the shortcode does
+* Changed: a photo without alt text of its own is read aloud from the case: before or after, the pair's view label and the category, for example "After, Front view, Rhinoplasty". It used to read the case title, which can be a patient reference. The case editor shows the text under each photo, and alt text you wrote in the Media Library is never changed
 * Changed: the admin menu is now called "MBA Gallery" and has its own coloured icon. Screens, addresses and settings stay where they were
 * Changed: a shorter Pro Features page with pictures and one comparison table
 * Changed: plans and prices are only on the website, so an installed plugin never shows an old one
 * Changed: a page shows one gallery. A second `[medbeafgallery]` on the same page shows people who can edit the page a short note and visitors nothing (two galleries on one page never worked: the second stayed empty)
 * Changed: the gallery asks the server for its categories and its cases at the same time, so it shows up sooner, most of all on phones
-* Added: `medbeafgallery_case_editor_to_fix` lets an add-on tell the case editor's header that something still has to be put right before it says "Ready"
+* Improved: fewer requests and database queries per gallery page, and one reaction per click on a category
+* Improved: only users who manage categories can change the "All" tile image; a cropped photo is attached to its case
 * Fixed: deleting a staff account with "Delete all content" deleted the photos they had uploaded for the gallery. Those photos are now kept and given to the administrator who deletes the account, and the confirmation screen says so
 * Fixed: saving a case kept every photo as the editor had loaded it, so a photo added meanwhile (for example from the Pro add-on's phone app) was replaced. The main before and after photos are now saved only when you changed them
 * Fixed: on phones, the case editor shows all five steps and the whole example title, and the plugin's screens keep a margin on both sides
 * Fixed: on websites written from right to left, the slider in the case window works, "Before" and "After" stand on their own photos and the close button no longer covers the view buttons
 * Fixed: where the gallery's colour was never saved, saving another setting changed the blue that visitors see
-* Added: "Request a feature" at the end of the MBA Gallery screen and of Pro Features opens a short form on our website; nothing from your site is sent
 * Fixed: the chosen category has a light tint of your gallery's colour instead of a fixed blue, and the "All" picture has your colour too. With the standard blue the gallery looks as before
 * Fixed: on websites written from right to left, the two arrows beside the round category pictures stand at the two ends again and both work
 * Fixed: the filters in use and "Clear All" are easier to read; with a gradient as the gallery's colour, the words "Clear All" could not be seen
-* Privacy: a photo that the Pro add-on covers for privacy (a bar over the eyes, a blurred face) is never shown uncovered. The covers are only on the Pro add-on's copy, so while the add-on is deactivated or deleted the gallery shows its placeholder instead of that photo, and the photo stays out of WordPress's public media list and attachment pages. Your team still sees it in the Media Library and the case editor
-
-= 1.5.1 =
-* Security: a user who can write posts (Contributor or higher) could make the gallery run a script through the `default_category` shortcode option
-* Privacy: photos of draft, deleted and password-protected cases, and photos you replaced, no longer appear in WordPress's public media list (`/wp-json/wp/v2/media`) or on attachment pages. Photos your gallery shows, and what your team sees in the Media Library, are unchanged
-* Privacy: password-protected cases are no longer listed in the public gallery
 * Fixed: "Also delete all cases…" stopped half-way when the plugin was deleted, because the "All" category could not be removed
 * Fixed: a contact form on the same page with a field named "gender" or "age" could filter the gallery
 * Fixed: the age filter put "60+" cases under 46-60 when the age was chosen as a range (Pro add-on)
 * Fixed: a view picked while the photos were still loading was undone
 * Fixed: when the gallery could not be loaded, visitors saw "no results" instead of the error message
 * Fixed: `items_per_page="0"` showed an empty gallery with a Load More button that did nothing
-* Improved: fewer requests and database queries per gallery page, and one reaction per click on a category
-* Improved: only users who manage categories can change the "All" tile image; a cropped photo is attached to its case
+* Added: for add-ons, `medbeafgallery_gallery_embed_options` (more options in the block and the widget), `medbeafgallery_gallery_embed_edit_links` (where the gallery is edited) and `medbeafgallery_gallery_output` (the finished gallery)
+* Added: `medbeafgallery_case_editor_to_fix` lets an add-on tell the case editor's header that something still has to be put right before it says "Ready"
 
 = 1.5.0 =
 * Changed: the Categories screen edits a category in one panel — name, description and (with the Pro add-on) its icon; WordPress's own category and doctor screens are only offered when JavaScript is off
@@ -240,10 +239,7 @@ They are kept, unless you switch on "Also delete all cases, categories and docto
 == Upgrade Notice ==
 
 = 1.6.0 =
-Shows what the Pro add-on's new photo app does. Coming from 1.5.0 or older, this also brings the security and privacy fixes of 1.5.1.
-
-= 1.5.1 =
-Security and privacy update: closes a script-injection hole open to users who can write posts, and keeps photos of unpublished cases out of WordPress's public media list. Please update.
+Security and privacy update, please install it: closes a hole open to users who can write posts, and keeps photos of unpublished cases out of public lists. New: your own gallery beside its settings, a block and an Elementor widget. Your gallery looks the same after the update.
 
 = 1.5.0 =
 Adds four category styles, simpler Categories, Doctors and Cases screens, a guided case editor, hover-reveal cards, doctors and a blurred case-window background, and fixes the ignored items_per_page and default_category shortcode options. Works with every Pro add-on version.
@@ -259,7 +255,8 @@ Major update: simplified free version with core gallery features only.
 
 == Support ==
 
-For support and documentation, please visit: https://medicalbeforeaftergallery.com#support
+Step-by-step guides: https://medicalbeforeaftergallery.com/docs/
+Questions: the support forum on WordPress.org, or https://medicalbeforeaftergallery.com/contact/
 
 
 == Privacy Policy ==

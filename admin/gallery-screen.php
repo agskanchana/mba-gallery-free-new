@@ -665,7 +665,7 @@ function medbeafgallery_gs_part_data($values) {
         . esc_html__('When off, deleting the plugin removes only its settings — every case and category is left untouched, so reinstalling restores your gallery. When on, deleting the plugin permanently erases your entire case library. This cannot be undone.', 'medical-before-after-gallery') . ' '
         . esc_html__('Deleting the plugin never deletes photos: they stay in your Media Library; delete them there if they should go too.', 'medical-before-after-gallery')
     );
-    medbeafgallery_gs_close(__('The photo app shows you how to stand, so the after photo matches the before photo.', 'medical-before-after-gallery'), admin_url('admin.php?page=' . MEDBEAFGALLERY_PHOTO_APP_PAGE), __('Photo app', 'medical-before-after-gallery'));
+    medbeafgallery_gs_close(__('The photo app shows you where to stand, so the after photo matches the before photo.', 'medical-before-after-gallery'), admin_url('admin.php?page=' . MEDBEAFGALLERY_PHOTO_APP_PAGE), __('Photo app', 'medical-before-after-gallery'));
 }
 
 /** "Put it on a page": block, Elementor, shortcode. Without JavaScript it stands under the settings. */
