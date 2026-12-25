@@ -10,7 +10,6 @@
  * License: GPL v2 or later
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
  * Requires at least: 5.0
- * Tested up to: 7.2
  * Requires PHP: 7.4
  *
  * @package Medical_Before_After_Gallery
@@ -713,7 +712,7 @@ function medbeafgallery_display_limit_notices() {
                 printf(
                     /* translators: %1$d: maximum cases, %2$s: upgrade link */
                     esc_html__('You have reached the maximum limit of %1$d cases in the free version. %2$s to add unlimited cases.', 'medical-before-after-gallery'),
-                    $max_cases,
+                    (int) $max_cases,
                     $pro_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Already escaped above
                 );
                 ?>
@@ -738,8 +737,8 @@ function medbeafgallery_display_limit_notices() {
                         printf(
                             /* translators: %1$d: current cases, %2$d: maximum cases, %3$s: upgrade link */
                             esc_html__('You are using %1$d of %2$d cases allowed in the free version. %3$s for unlimited cases, watermarking, advanced filters, and more.', 'medical-before-after-gallery'),
-                            $total_cases,
-                            $max_cases,
+                            (int) $total_cases,
+                            (int) $max_cases,
                             $pro_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         );
                         ?>
@@ -756,8 +755,8 @@ function medbeafgallery_display_limit_notices() {
                         printf(
                             /* translators: %1$d: current cases, %2$d: maximum cases, %3$s: upgrade link */
                             esc_html__('You are using %1$d of %2$d cases allowed in the free version. %3$s for unlimited cases and more features.', 'medical-before-after-gallery'),
-                            $total_cases,
-                            $max_cases,
+                            (int) $total_cases,
+                            (int) $max_cases,
                             $pro_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         );
                         ?>
@@ -783,8 +782,8 @@ function medbeafgallery_display_limit_notices() {
                         printf(
                             /* translators: %1$d: current categories, %2$d: maximum categories, %3$s: upgrade link */
                             esc_html__('You are using %1$d of %2$d categories allowed in the free version. %3$s for unlimited categories and more features.', 'medical-before-after-gallery'),
-                            $total_categories,
-                            $max_categories,
+                            (int) $total_categories,
+                            (int) $max_categories,
                             $pro_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         );
                         ?>
@@ -800,8 +799,8 @@ function medbeafgallery_display_limit_notices() {
                         printf(
                             /* translators: %1$d: current categories, %2$d: maximum categories, %3$s: upgrade link */
                             esc_html__('You are using %1$d of %2$d categories allowed in the free version. %3$s for unlimited categories.', 'medical-before-after-gallery'),
-                            $total_categories,
-                            $max_categories,
+                            (int) $total_categories,
+                            (int) $max_categories,
                             $pro_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         );
                         ?>
@@ -900,6 +899,7 @@ function medbeafgallery_modify_submenu_labels() {
 
             if ($total_cases >= $max_cases) {
                 $item[0] = '<span style="opacity:0.5;">' . esc_html(sprintf(
+                    /* translators: 1: number of cases, 2: highest number of cases in the free version */
                     __('Add New Case (%1$d/%2$d)', 'medical-before-after-gallery'),
                     $total_cases,
                     $max_cases

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25T13:13:43+00:00\n"
+"POT-Creation-Date: 2026-12-25T15:36:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: medical-before-after-gallery\n"
@@ -18,11 +18,11 @@ msgstr ""
 #. Author of the plugin
 #: medical-before-after-gallery.php
 #: admin/menu.php:57
-#: medical-before-after-gallery.php:711
-#: medical-before-after-gallery.php:736
-#: medical-before-after-gallery.php:754
-#: medical-before-after-gallery.php:781
-#: medical-before-after-gallery.php:798
+#: medical-before-after-gallery.php:710
+#: medical-before-after-gallery.php:735
+#: medical-before-after-gallery.php:753
+#: medical-before-after-gallery.php:780
+#: medical-before-after-gallery.php:797
 msgid "Medical Before After Gallery"
 msgstr ""
 
@@ -1209,7 +1209,7 @@ msgstr ""
 #: admin/categories-manager.php:662
 #: admin/dashboard/statistics.php:96
 #: admin/dashboard/statistics.php:120
-#: medical-before-after-gallery.php:702
+#: medical-before-after-gallery.php:701
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -1696,7 +1696,7 @@ msgstr ""
 
 #: admin/dashboard/help-guide.php:44
 #: admin/gallery-screen.php:713
-#: admin/metaboxes.php:282
+#: admin/metaboxes.php:283
 msgid "Copy"
 msgstr ""
 
@@ -2050,10 +2050,10 @@ msgstr ""
 #: admin/doctors-manager.php:878
 #: admin/metaboxes.php:95
 #: admin/metaboxes.php:111
-#: admin/metaboxes.php:167
-#: admin/metaboxes.php:179
-#: admin/metaboxes.php:215
-#: admin/metaboxes.php:224
+#: admin/metaboxes.php:168
+#: admin/metaboxes.php:180
+#: admin/metaboxes.php:216
+#: admin/metaboxes.php:225
 msgid "Remove"
 msgstr ""
 
@@ -2938,26 +2938,26 @@ msgid "Main Before & After Images (Required)"
 msgstr ""
 
 #: admin/metaboxes.php:85
-#: admin/metaboxes.php:160
-#: admin/metaboxes.php:211
+#: admin/metaboxes.php:161
+#: admin/metaboxes.php:212
 msgid "Before Image"
 msgstr ""
 
 #: admin/metaboxes.php:94
-#: admin/metaboxes.php:166
-#: admin/metaboxes.php:214
+#: admin/metaboxes.php:167
+#: admin/metaboxes.php:215
 msgid "Upload Before Image"
 msgstr ""
 
 #: admin/metaboxes.php:101
-#: admin/metaboxes.php:172
-#: admin/metaboxes.php:220
+#: admin/metaboxes.php:173
+#: admin/metaboxes.php:221
 msgid "After Image"
 msgstr ""
 
 #: admin/metaboxes.php:110
-#: admin/metaboxes.php:178
-#: admin/metaboxes.php:223
+#: admin/metaboxes.php:179
+#: admin/metaboxes.php:224
 msgid "Upload After Image"
 msgstr ""
 
@@ -2969,73 +2969,74 @@ msgstr ""
 msgid "Add multiple before/after image pairs for different views or angles."
 msgstr ""
 
-#: admin/metaboxes.php:153
+#. translators: %d: number of the photo pair
+#: admin/metaboxes.php:154
 #, php-format
 msgid "Image Pair %d"
 msgstr ""
 
-#: admin/metaboxes.php:184
 #: admin/metaboxes.php:185
-#: admin/metaboxes.php:229
+#: admin/metaboxes.php:186
 #: admin/metaboxes.php:230
+#: admin/metaboxes.php:231
 msgid "View Label:"
 msgstr ""
 
-#: admin/metaboxes.php:185
-#: admin/metaboxes.php:230
+#: admin/metaboxes.php:186
+#: admin/metaboxes.php:231
 msgid "e.g. Front View"
 msgstr ""
 
-#: admin/metaboxes.php:195
+#: admin/metaboxes.php:196
 msgid "Add Additional Image Pair"
 msgstr ""
 
-#: admin/metaboxes.php:204
+#: admin/metaboxes.php:205
 msgid "Image Pair"
 msgstr ""
 
-#: admin/metaboxes.php:240
+#: admin/metaboxes.php:241
 msgid "The Pro add-on has a phone app that lines up the after photo with the before photo for you."
 msgstr ""
 
-#: admin/metaboxes.php:241
+#: admin/metaboxes.php:242
 msgid "See the photo app"
 msgstr ""
 
-#: admin/metaboxes.php:260
+#: admin/metaboxes.php:261
 msgid "These details will be used for filtering and displaying information about the case."
 msgstr ""
 
-#: admin/metaboxes.php:269
+#: admin/metaboxes.php:270
 msgid "Case details come with the Pro add-on."
 msgstr ""
 
-#: admin/metaboxes.php:278
+#: admin/metaboxes.php:279
 msgid "In the block editor or Elementor, add “Before & After Gallery” to a page. Anywhere else, use this shortcode:"
 msgstr ""
 
-#: admin/metaboxes.php:340
+#: admin/metaboxes.php:341
 msgid "A photo was not saved in this case. It belongs to a case you cannot edit, or your account may not use the Media Library. Ask an administrator to add it for you."
 msgstr ""
 
-#: admin/metaboxes.php:639
-#: admin/metaboxes.php:665
+#: admin/metaboxes.php:640
+#: admin/metaboxes.php:666
 msgid "Category Image"
-msgstr ""
-
-#: admin/metaboxes.php:643
-#: admin/metaboxes.php:674
-msgid "Upload Image"
 msgstr ""
 
 #: admin/metaboxes.php:644
 #: admin/metaboxes.php:675
+msgid "Upload Image"
+msgstr ""
+
+#: admin/metaboxes.php:645
+#: admin/metaboxes.php:676
 #: includes/post-types.php:249
 msgid "Remove Image"
 msgstr ""
 
-#: admin/metaboxes.php:646
-#: admin/metaboxes.php:677
+#: admin/metaboxes.php:647
+#: admin/metaboxes.php:678
 msgid "Upload an image for the category carousel. Recommended size: 120x120 pixels."
 msgstr ""
 
@@ -4043,113 +4044,114 @@ msgid "Warning: Neither ImageMagick nor GD libraries are available."
 msgstr ""
 
 #. translators: %1$s: required PHP version, %2$s: current PHP version
-#: medical-before-after-gallery.php:47
+#: medical-before-after-gallery.php:46
 #, php-format
 msgid "Medical Before After Gallery requires PHP version %1$s or higher. You are running version %2$s."
 msgstr ""
 
 #. translators: %1$s: required WordPress version, %2$s: current WordPress version
-#: medical-before-after-gallery.php:57
+#: medical-before-after-gallery.php:56
 #, php-format
 msgid "Medical Before After Gallery requires WordPress version %1$s or higher. You are running version %2$s."
 msgstr ""
 
-#: medical-before-after-gallery.php:67
+#: medical-before-after-gallery.php:66
 msgid "Medical Before After Gallery cannot be activated:"
 msgstr ""
 
-#: medical-before-after-gallery.php:329
+#: medical-before-after-gallery.php:328
 msgid "Loading..."
 msgstr ""
 
-#: medical-before-after-gallery.php:330
+#: medical-before-after-gallery.php:329
 msgid "An error occurred. Please try again."
 msgstr ""
 
-#: medical-before-after-gallery.php:331
+#: medical-before-after-gallery.php:330
 msgid "No results found."
 msgstr ""
 
 #. translators: %s: error message
-#: medical-before-after-gallery.php:368
+#: medical-before-after-gallery.php:367
 #, php-format
 msgid "Medical Before After Gallery Error: %s"
 msgstr ""
 
-#: medical-before-after-gallery.php:370
+#: medical-before-after-gallery.php:369
 msgid "Gallery temporarily unavailable. Please try again later."
 msgstr ""
 
-#: medical-before-after-gallery.php:442
+#: medical-before-after-gallery.php:441
 msgid "Medical Before After Gallery Warning:"
 msgstr ""
 
-#: medical-before-after-gallery.php:443
+#: medical-before-after-gallery.php:442
 msgid "Your server configuration may limit some functionality. Please contact your hosting provider if you experience issues."
 msgstr ""
 
-#: medical-before-after-gallery.php:487
+#: medical-before-after-gallery.php:486
 msgid "Medical Before After Gallery Health Check"
 msgstr ""
 
-#: medical-before-after-gallery.php:490
+#: medical-before-after-gallery.php:489
 msgid "⚠️ PHP version should be 7.4 or higher for optimal performance"
 msgstr ""
 
-#: medical-before-after-gallery.php:493
+#: medical-before-after-gallery.php:492
 msgid "⚠️ WordPress version should be 5.0 or higher"
 msgstr ""
 
-#: medical-before-after-gallery.php:496
+#: medical-before-after-gallery.php:495
 msgid "⚠️ No image processing library detected."
 msgstr ""
 
-#: medical-before-after-gallery.php:499
+#: medical-before-after-gallery.php:498
 msgid "⚠️ Memory limit may be too low for processing large images"
 msgstr ""
 
-#: medical-before-after-gallery.php:502
+#: medical-before-after-gallery.php:501
 msgid "⚠️ Upload directory is not writable"
 msgstr ""
 
 #. translators: %d: maximum number of categories allowed
-#: medical-before-after-gallery.php:681
+#: medical-before-after-gallery.php:680
 #, php-format
 msgid "You have reached the maximum limit of %d categories in the free version. Please upgrade to the Pro version to add unlimited categories."
 msgstr ""
 
 #. translators: %1$d: maximum cases, %2$s: upgrade link
-#: medical-before-after-gallery.php:715
+#: medical-before-after-gallery.php:714
 #, php-format
 msgid "You have reached the maximum limit of %1$d cases in the free version. %2$s to add unlimited cases."
 msgstr ""
 
 #. translators: %1$d: current cases, %2$d: maximum cases, %3$s: upgrade link
-#: medical-before-after-gallery.php:740
+#: medical-before-after-gallery.php:739
 #, php-format
 msgid "You are using %1$d of %2$d cases allowed in the free version. %3$s for unlimited cases, watermarking, advanced filters, and more."
 msgstr ""
 
 #. translators: %1$d: current cases, %2$d: maximum cases, %3$s: upgrade link
-#: medical-before-after-gallery.php:758
+#: medical-before-after-gallery.php:757
 #, php-format
 msgid "You are using %1$d of %2$d cases allowed in the free version. %3$s for unlimited cases and more features."
 msgstr ""
 
 #. translators: %1$d: current categories, %2$d: maximum categories, %3$s: upgrade link
-#: medical-before-after-gallery.php:785
+#: medical-before-after-gallery.php:784
 #, php-format
 msgid "You are using %1$d of %2$d categories allowed in the free version. %3$s for unlimited categories and more features."
 msgstr ""
 
 #. translators: %1$d: current categories, %2$d: maximum categories, %3$s: upgrade link
-#: medical-before-after-gallery.php:802
+#: medical-before-after-gallery.php:801
 #, php-format
 msgid "You are using %1$d of %2$d categories allowed in the free version. %3$s for unlimited categories."
 msgstr ""
 
 #. translators: %1$d: current cases, %2$d: max cases
-#: medical-before-after-gallery.php:896
+#. translators: 1: number of cases, 2: highest number of cases in the free version
+#: medical-before-after-gallery.php:895
 #: medical-before-after-gallery.php:903
 #, php-format
 msgid "Add New Case (%1$d/%2$d)"

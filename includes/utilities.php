@@ -1236,7 +1236,7 @@ function medbeafgallery_output_custom_colors() {
         } else {
             // Last resort: Create a standalone style tag
             add_action('wp_head', function() use ($custom_css) {
-                echo '<style id="medbeafgallery-custom-colors">' . $custom_css . '</style>';
+                echo '<style id="medbeafgallery-custom-colors">' . wp_strip_all_tags($custom_css) . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS made above from checked colour values.
             }, 100);
         }
     }
@@ -1327,7 +1327,7 @@ function medbeafgallery_create_dynamic_css() {
         }
 
         // Generate CSS content
-        $css_content = "/* Medical Before After Gallery Custom Colors - Generated " . date('Y-m-d H:i:s') . " */
+        $css_content = "/* Medical Before After Gallery Custom Colors - Generated " . gmdate('Y-m-d H:i:s') . " */
 body .medbeafgallery-nav-btn:hover { color: {$primary_color} !important; }
 body .medbeafgallery-carousel-item.active::after { background: {$primary_color} !important; }
 body .medbeafgallery-load-more { background: {$primary_color} !important; }

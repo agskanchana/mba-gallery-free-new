@@ -293,7 +293,7 @@ function medbeafgallery_user_gallery_photo_ids($user_id) {
     $parents = array_values(array_unique(array_filter(array_map('absint', wp_list_pluck($owned, 'post_parent')))));
     $cases   = array();
     foreach (array_chunk($parents, 500) as $chunk) {
-        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- integers only.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL, WordPress.DB.PreparedSQLPlaceholders, PluginCheck.Security.DirectDB.UnescapedDBParameter -- integers only.
         $cases = array_merge($cases, array_map('absint', $wpdb->get_col("SELECT ID FROM {$wpdb->posts} WHERE post_type = 'medbeafgallery_case' AND ID IN (" . implode(',', $chunk) . ')')));
     }
     foreach ($owned as $attachment) {
@@ -307,7 +307,7 @@ function medbeafgallery_user_gallery_photo_ids($user_id) {
     if ($markers) {
         $holders = implode(',', array_fill(0, count($markers), '%s'));
         foreach (array_chunk($owned_ids, 500) as $chunk) {
-            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders -- $holders is a list of %s, the IDs are integers.
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL, WordPress.DB.PreparedSQLPlaceholders, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $holders is a list of %s, the IDs are integers.
             $keep = array_merge($keep, $wpdb->get_col($wpdb->prepare("SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key IN ($holders) AND post_id IN (" . implode(',', $chunk) . ')', $markers)));
         }
     }
@@ -398,7 +398,7 @@ function medbeafgallery_give_away_gallery_photos($user_id, $with_cases = false) 
     }
     $owner = medbeafgallery_gallery_photos_new_owner($user_id);
     foreach (array_chunk($ids, 500) as $chunk) {
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- integers only.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL, WordPress.DB.PreparedSQLPlaceholders, PluginCheck.Security.DirectDB.UnescapedDBParameter -- integers only.
         $wpdb->query($wpdb->prepare("UPDATE {$wpdb->posts} SET post_author = %d WHERE post_author = %d AND ID IN (" . implode(',', $chunk) . ')', $owner, $user_id));
     }
     foreach ($ids as $id) {

@@ -150,7 +150,8 @@ function medbeafgallery_image_pairs_metabox($post) {
                     <div class="medbeafgallery-image-pair medbeafgallery-additional-pair" data-index="<?php echo esc_attr($index); ?>">
                         <input type="hidden" class="medbeafgallery-pair-origin" name="medbeafgallery_pairs[<?php echo esc_attr($index); ?>][origin]" value="<?php echo esc_attr($index); ?>">
                         <div class="medbeafgallery-pair-header">
-                            <?php printf(esc_html__('Image Pair %d', 'medical-before-after-gallery'), $index + 1); ?>
+                            <?php /* translators: %d: number of the photo pair */ ?>
+                            <?php printf(esc_html__('Image Pair %d', 'medical-before-after-gallery'), (int) $index + 1); ?>
                             <span class="medbeafgallery-remove-pair dashicons dashicons-trash"></span>
                             <span class="medbeafgallery-drag-handle dashicons dashicons-move"></span>
                         </div>

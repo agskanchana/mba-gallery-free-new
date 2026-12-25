@@ -1256,7 +1256,7 @@ function medbeafgallery_cs_category_options($selected) {
             '<option value="%1$d"%2$s>%3$s%4$s</option>',
             (int) $row['id'],
             selected($selected, $row['id'], false),
-            str_repeat('&nbsp;&nbsp;&nbsp;', max(0, $row['depth'])),
+            wp_kses_post(str_repeat('&nbsp;&nbsp;&nbsp;', max(0, (int) $row['depth']))),
             esc_html(wp_specialchars_decode($row['name'], ENT_QUOTES))
         );
     }
