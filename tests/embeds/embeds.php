@@ -107,9 +107,10 @@ try {
         $text = implode( '', array_filter( wp_scripts()->registered['medbeafgallery-blocks-editor']->extra['before'] ) );
         return json_decode( preg_replace( '/^.*?\{ data: | \}\);\s*$/s', '', $text ), true );
     };
+    $edit_page = function_exists( 'mba_gallery_pro_galleries_list' ) ? 'mba-gallery-galleries' : 'medbeafgallery-gallery'; // Pro's Galleries screen, or free's own page.
     $told  = $editor( $admin );
     $links = isset( $told['gallery']['editLinks'] ) ? $told['gallery']['editLinks'] : array();
-    check( 'Administrators get a link to edit the gallery', isset( $links[''] ) && 0 === strpos( $links[''], admin_url( 'admin.php?page=medbeafgallery-gallery' ) ), wp_json_encode( $links ) );
+    check( 'Administrators get a link to edit the gallery', isset( $links[''] ) && 0 === strpos( $links[''], admin_url( 'admin.php?page=' . $edit_page ) ), wp_json_encode( $links ) );
 
     // ── Pages saved by earlier versions ──
     if ( $pro ) {
@@ -163,7 +164,7 @@ try {
     check( 'Elementor: one gallery, nothing to choose: a line says which one, and the page keeps its choice', 'hidden' === $one['gallery']['type'] && false !== strpos( wp_json_encode( $says ), 'Main gallery' ), wp_json_encode( $says ) );
     list( $two, $says ) = $panel( $admin, array( 'smile-page' => 'Smile <b>page</b>', '2' => 'Two' ) );
     check( 'Elementor: several galleries: a list, the Main gallery on top, names as text', 'select' === $two['gallery']['type'] && 'gallery' === array_keys( $two )[0] && 'Main gallery' === $two['gallery']['options'][''] && 'Smile ‹b›page‹/b›' === $two['gallery']['options']['smile-page'] && '' === (string) array_keys( $two['gallery']['groups'] )[0], wp_json_encode( $two['gallery'] ) );
-    check( 'Elementor: a link to edit the gallery, in a new tab', (bool) preg_grep( '/<a [^>]*href="[^"]*page=medbeafgallery-gallery[^"]*"[^>]*target="_blank"/', array_column( $says, 'raw' ) ), wp_json_encode( $says ) );
+    check( 'Elementor: a link to edit the gallery, in a new tab', (bool) preg_grep( '/<a [^>]*href="[^"]*page=' . $edit_page . '[^"]*"[^>]*target="_blank"/', array_column( $says, 'raw' ) ), wp_json_encode( $says ) );
     $links = function () { return array( '' => 'https://example.test/main', 'smile-page' => 'https://example.test/smile"><script>', '2' => 'https://example.test/two' ); };
     add_filter( 'medbeafgallery_gallery_embed_edit_links', $links );
     list( , $says ) = $panel( $admin, array( 'smile-page' => 'Smile page', '2' => 'Two' ) );
