@@ -48,8 +48,8 @@ The optional [Pro add-on](https://medicalbeforeaftergallery.com/) adds:
 * Several galleries, each with its own name and design: start with one of thirteen ready-made looks, change what you like while you see your own cases, and put the gallery on a page with a button
 * A body map, large above the results or beside them: visitors choose the face, body or smile and see those cases
 * Someone like you: the results closest to a visitor's gender, age and concern come first
-* Refined grid, Flip wall, Open row, Masonry, Procedure rows and Editorial layouts, style presets, slider, hover and switch cards
-* Case-window styles: Cinema, Comparison desk with a linked magnifier, Case story, and a swipeable story mode on phones
+* Clean grid, Cards, Masonry, Rows by treatment, One per row, Flip wall and Open row layouts, style presets, slider, hover and switch cards
+* Case-window styles: Full screen, Comparison desk with a linked magnifier, Case story, and a swipeable story mode on phones
 * Five more category styles — tabs, photo pills, side menu, search first and icon chips — with 92 icons to choose from (among them a dental set: implants, crowns, veneers, braces, aligners, whitening…) or your own
 * Galleries that start with your treatments or your doctors, and compare two cases side by side
 * Single-case embed for procedure pages and blog posts, in side-by-side, stacked or compact card layouts, and a category carousel embed
