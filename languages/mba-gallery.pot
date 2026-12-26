@@ -1,60 +1,4211 @@
-
-# Medical Before After Gallery POT File
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the Medical Before After Gallery package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Copyright (C) 2026 Medical Before After Gallery
+# This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Medical Before After Gallery 1.2.8\n"
-"Report-Msgid-Bugs-To: https://medicalbeforeaftergallery.com/support/\n"
-"POT-Creation-Date: 2025-08-14 12:00+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Project-Id-Version: Medical Before After Gallery 1.6.0\n"
+"Report-Msgid-Bugs-To: https://medicalbeforeaftergallery.com/contact/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-25T15:36:07+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: medical-before-after-gallery\n"
 
-
-#: medical-before-after-gallery.php:45
-msgid "Medical Before After Gallery requires PHP version %s or higher. You are running version %s."
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: medical-before-after-gallery.php
+#: admin/menu.php:57
+#: medical-before-after-gallery.php:710
+#: medical-before-after-gallery.php:735
+#: medical-before-after-gallery.php:753
+#: medical-before-after-gallery.php:780
+#: medical-before-after-gallery.php:797
+msgid "Medical Before After Gallery"
 msgstr ""
 
-#: medical-before-after-gallery.php:52
-msgid "Medical Before After Gallery requires WordPress version %s or higher. You are running version %s."
+#. Plugin URI of the plugin
+#: medical-before-after-gallery.php
+msgid "https://medicalbeforeaftergallery.com/"
 msgstr ""
 
-#: medical-before-after-gallery.php:62
+#. Description of the plugin
+#: medical-before-after-gallery.php
+msgid "Professional before-after image gallery plugin with filtering and categories for healthcare professionals. Free version with core features."
+msgstr ""
+
+#: admin/case-editor.php:151
+msgid "Case title, e.g. “Rhinoplasty — 6 months after”"
+msgstr ""
+
+#: admin/case-editor.php:166
+#: admin/cases-manager.php:102
+#: admin/cases-manager.php:348
+msgid "Published"
+msgstr ""
+
+#: admin/case-editor.php:168
+#: admin/cases-manager.php:356
+msgid "Scheduled"
+msgstr ""
+
+#: admin/case-editor.php:170
+#: admin/cases-manager.php:354
+msgid "Private"
+msgstr ""
+
+#: admin/case-editor.php:172
+#: admin/cases-manager.php:352
+msgid "Pending review"
+msgstr ""
+
+#: admin/case-editor.php:174
+#: admin/cases-manager.php:350
+msgid "Draft"
+msgstr ""
+
+#: admin/case-editor.php:176
+msgid "Not saved yet"
+msgstr ""
+
+#: admin/case-editor.php:186
+msgid "Title"
+msgstr ""
+
+#: admin/case-editor.php:187
+#: admin/gallery-screen.php:224
+#: admin/gallery-screen.php:327
+msgid "Photos"
+msgstr ""
+
+#: admin/case-editor.php:188
+#: admin/cases-manager.php:1332
+#: includes/shortcodes.php:285
+#: assets/js/blocks-editor.js:264
+msgid "Category"
+msgstr ""
+
+#: admin/case-editor.php:189
+#: includes/shortcodes.php:277
+msgid "Details"
+msgstr ""
+
+#: admin/case-editor.php:190
+#: admin/cases-manager.php:1377
+msgid "Publish"
+msgstr ""
+
+#: admin/case-editor.php:209
+#: admin/cases-manager.php:1288
+#: admin/gallery-screen.php:223
+#: admin/gallery-screen.php:325
+#: admin/menu.php:92
+#: includes/doctors.php:303
+msgid "Cases"
+msgstr ""
+
+#: admin/case-editor.php:212
+msgid "New case"
+msgstr ""
+
+#: admin/case-editor.php:212
+msgid "Edit case"
+msgstr ""
+
+#: admin/case-editor.php:218
+msgid "Case checklist"
+msgstr ""
+
+#. translators: %s: number of things to fix
+#: admin/case-editor.php:288
+#, php-format
+msgid "%s thing to fix"
+msgid_plural "%s things to fix"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/case-editor.php:290
+msgid "done"
+msgstr ""
+
+#: admin/case-editor.php:291
+msgid "to do"
+msgstr ""
+
+#: admin/case-editor.php:292
+msgid "optional"
+msgstr ""
+
+#. translators: 1: steps done, 2: number of steps
+#: admin/case-editor.php:294
+#, php-format
+msgid "%1$d of %2$d done"
+msgstr ""
+
+#: admin/case-editor.php:295
+msgid "Ready"
+msgstr ""
+
+#: admin/case-editor.php:296
+#: includes/shortcodes.php:276
+msgid "Description"
+msgstr ""
+
+#: admin/case-editor.php:297
+msgid "What was treated, how, and over what time. Shown with the photos."
+msgstr ""
+
+#: admin/case-editor.php:298
+msgid "Case title"
+msgstr ""
+
+#: admin/cases-manager.php:101
+#: admin/categories-manager.php:777
+#: includes/post-types.php:140
+#: includes/rest/category-endpoints.php:89
+#: includes/settings-preview.php:124
+#: includes/utilities.php:136
+#: includes/utilities.php:455
+msgid "All"
+msgstr ""
+
+#: admin/cases-manager.php:103
+msgid "Drafts"
+msgstr ""
+
+#: admin/cases-manager.php:104
+msgid "Pending"
+msgstr ""
+
+#: admin/cases-manager.php:105
+msgid "Trash"
+msgstr ""
+
+#: admin/cases-manager.php:125
+msgid "Newest first"
+msgstr ""
+
+#: admin/cases-manager.php:126
+msgid "Oldest first"
+msgstr ""
+
+#: admin/cases-manager.php:127
+msgid "Title A–Z"
+msgstr ""
+
+#: admin/cases-manager.php:128
+msgid "Recently edited"
+msgstr ""
+
+#. translators: %1$d: cases in use, %2$d: cases the free plan allows
+#: admin/cases-manager.php:304
+#, php-format
+msgid "%1$d of %2$d case used"
+msgid_plural "%1$d of %2$d cases used"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/cases-manager.php:358
+msgid "In trash"
+msgstr ""
+
+#. translators: 1: kind of content (Page, Post, Case), 2: its title
+#: admin/cases-manager.php:372
+#: includes/case-photo-deletion.php:426
+msgid "(no title)"
+msgstr ""
+
+#: admin/cases-manager.php:429
+msgid "No photo"
+msgstr ""
+
+#. translators: %s: time since the case was last edited, e.g. "3 days"
+#: admin/cases-manager.php:465
+#, php-format
+msgid "Edited %s ago"
+msgstr ""
+
+#: admin/cases-manager.php:484
+#: includes/photo-captions.php:87
+#: includes/settings-preview.php:117
+#: includes/shortcodes.php:89
+#: includes/shortcodes.php:227
+#: includes/shortcodes.php:267
+msgid "Before"
+msgstr ""
+
+#: admin/cases-manager.php:485
+#: includes/photo-captions.php:88
+#: includes/settings-preview.php:118
+#: includes/shortcodes.php:90
+#: includes/shortcodes.php:230
+#: includes/shortcodes.php:268
+msgid "After"
+msgstr ""
+
+#. translators: %s: case title
+#: admin/cases-manager.php:493
+#, php-format
+msgid "Select “%s”"
+msgstr ""
+
+#. translators: %d: number of things to fix before the case is ready
+#: admin/cases-manager.php:516
+#, php-format
+msgid "%d to fix"
+msgid_plural "%d to fix"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: case title
+#: admin/cases-manager.php:520
+#, php-format
+msgid "in “%s”"
+msgstr ""
+
+#: admin/cases-manager.php:535
+#: admin/categories-manager.php:1242
+#: admin/dashboard/statistics.php:105
+#: admin/gallery-screen.php:326
+#: admin/menu.php:125
+#: admin/menu.php:126
+#: admin/menu.php:134
+#: admin/menu.php:135
+msgid "Categories"
+msgstr ""
+
+#. translators: %d: number of further categories
+#: admin/cases-manager.php:547
+#, php-format
+msgid "+%d more"
+msgstr ""
+
+#: admin/cases-manager.php:552
+msgid "No category"
+msgstr ""
+
+#: admin/cases-manager.php:559
+msgid "Doctor:"
+msgstr ""
+
+#. translators: %d: number of before/after photo pairs
+#: admin/cases-manager.php:570
+#, php-format
+msgid "%d photo pair"
+msgid_plural "%d photo pairs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/cases-manager.php:572
+msgid "No photos yet"
+msgstr ""
+
+#: admin/cases-manager.php:592
+msgid "Open the case to fix these"
+msgstr ""
+
+#: admin/cases-manager.php:600
+#: admin/categories-manager.php:579
+#: admin/categories-manager.php:634
+#: admin/doctors-manager.php:329
+#: admin/doctors-manager.php:821
+msgid "Edit"
+msgstr ""
+
+#: admin/cases-manager.php:603
+msgid "Duplicate"
+msgstr ""
+
+#: admin/cases-manager.php:606
+#: admin/cases-manager.php:1379
+msgid "Move to trash"
+msgstr ""
+
+#: admin/cases-manager.php:609
+#: admin/cases-manager.php:1380
+msgid "Restore"
+msgstr ""
+
+#: admin/cases-manager.php:615
+#: admin/cases-manager.php:853
+#: admin/cases-manager.php:1381
+msgid "Delete permanently"
+msgstr ""
+
+#. translators: %d: number of days
+#: admin/cases-manager.php:663
+#, php-format
+msgid "Cases in the trash are deleted permanently after %d day."
+msgid_plural "Cases in the trash are deleted permanently after %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/cases-manager.php:666
+msgid "Their photos go with them, unless another case, a category, a doctor or a page uses them."
+msgstr ""
+
+#: admin/cases-manager.php:667
+msgid "Their photos stay in the Media Library."
+msgstr ""
+
+#: admin/cases-manager.php:670
+msgid "Change this in the settings"
+msgstr ""
+
+#. translators: 1: first case shown, 2: last case shown, 3: total cases
+#: admin/cases-manager.php:718
+#, php-format
+msgid "Showing %1$d–%2$d of %3$d cases"
+msgstr ""
+
+#. translators: %d: number of cases
+#. translators: %d: number of cases in the most popular category
+#: admin/cases-manager.php:725
+#: admin/categories-manager.php:621
+#: admin/categories-manager.php:1330
+#: admin/dashboard/statistics.php:142
+#: admin/doctors-manager.php:811
+#: admin/gallery-screen.php:334
+#, php-format
+msgid "%d case"
+msgid_plural "%d cases"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/cases-manager.php:739
+msgid "Pages of cases"
+msgstr ""
+
+#: admin/cases-manager.php:741
+#: admin/cases-manager.php:743
+msgid "Previous"
+msgstr ""
+
+#. translators: 1: current page, 2: number of pages
+#: admin/cases-manager.php:747
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: admin/cases-manager.php:750
+#: admin/cases-manager.php:752
+msgid "Next"
+msgstr ""
+
+#: admin/cases-manager.php:762
+#: admin/categories-manager.php:619
+#: admin/categories-manager.php:1333
+#: admin/doctors-manager.php:344
+#: admin/doctors-manager.php:814
+msgid "No cases yet"
+msgstr ""
+
+#: admin/cases-manager.php:763
+msgid "A case is one patient’s before and after photos, with a title and a category. Add one and it appears in your gallery as soon as you publish it."
+msgstr ""
+
+#: admin/cases-manager.php:765
+msgid "Add your first case"
+msgstr ""
+
+#: admin/cases-manager.php:774
+msgid "No cases match these filters"
+msgstr ""
+
+#: admin/cases-manager.php:775
+msgid "Clear the search and filters"
+msgstr ""
+
+#: admin/cases-manager.php:777
+msgid "The trash is empty"
+msgstr ""
+
+#: admin/cases-manager.php:778
+msgid "Cases you move to the trash wait here until you restore them or delete them permanently."
+msgstr ""
+
+#. translators: %s: status filter name, e.g. "Drafts"
+#: admin/cases-manager.php:783
+#, php-format
+msgid "Nothing in “%s”"
+msgstr ""
+
+#: admin/cases-manager.php:787
+msgid "Show all cases"
+msgstr ""
+
+#: admin/cases-manager.php:847
+msgid "Working…"
+msgstr ""
+
+#: admin/cases-manager.php:848
+msgid "Loading cases…"
+msgstr ""
+
+#: admin/cases-manager.php:849
+msgid "That did not work. Check your connection and try again."
+msgstr ""
+
+#: admin/cases-manager.php:850
+#: admin/gallery-screen.php:243
+msgid "Undo"
+msgstr ""
+
+#: admin/cases-manager.php:851
+#: includes/pro-compat.php:108
+msgid "Dismiss"
+msgstr ""
+
+#: admin/cases-manager.php:852
+#: admin/categories-manager.php:589
+#: admin/doctors-manager.php:343
+#: admin/doctors-manager.php:912
+msgid "Cancel"
+msgstr ""
+
+#. translators: %s: case title
+#: admin/cases-manager.php:855
+#, php-format
+msgid "Delete “%s” permanently?"
+msgstr ""
+
+#: admin/cases-manager.php:856
+msgid "This cannot be undone. Its photos stay in the Media Library."
+msgstr ""
+
+#: admin/cases-manager.php:857
+msgid "This cannot be undone."
+msgstr ""
+
+#. translators: %d: number of photos
+#: admin/cases-manager.php:859
+#, php-format
+msgid "Also delete this case’s %d photo"
+msgstr ""
+
+#. translators: %d: number of photos
+#: admin/cases-manager.php:861
+#, php-format
+msgid "Also delete this case’s %d photos"
+msgstr ""
+
+#. translators: %d: number of photos
+#: admin/cases-manager.php:863
+#, php-format
+msgid "Also delete their %d photo"
+msgstr ""
+
+#. translators: %d: number of photos
+#: admin/cases-manager.php:865
+#, php-format
+msgid "Also delete their %d photos"
+msgstr ""
+
+#: admin/cases-manager.php:866
+msgid "Only photos that no other case, category, doctor or page uses. Unticked, they stay in the Media Library."
+msgstr ""
+
+#: admin/cases-manager.php:867
+msgid "Its photos stay: something else uses them."
+msgstr ""
+
+#: admin/cases-manager.php:868
+msgid "Their photos stay: something else uses them."
+msgstr ""
+
+#: admin/cases-manager.php:869
+msgid "Counting photos…"
+msgstr ""
+
+#. translators: %d: number of cases
+#: admin/cases-manager.php:871
+#, php-format
+msgid "Delete %d case permanently?"
+msgstr ""
+
+#. translators: %d: number of cases
+#: admin/cases-manager.php:873
+#, php-format
+msgid "Delete %d cases permanently?"
+msgstr ""
+
+#. translators: %d: number of selected cases
+#: admin/cases-manager.php:875
+#: admin/cases-manager.php:877
+#, php-format
+msgid "%d selected"
+msgstr ""
+
+#: admin/cases-manager.php:878
+msgid "Select cases to publish, unpublish or trash several at once."
+msgstr ""
+
+#: admin/cases-manager.php:879
+msgid "Select cases to restore or delete several at once."
+msgstr ""
+
+#: admin/cases-manager.php:880
+#: admin/cases-manager.php:1362
+msgid "Grid"
+msgstr ""
+
+#: admin/cases-manager.php:881
+#: admin/cases-manager.php:1365
+msgid "List"
+msgstr ""
+
+#: admin/cases-manager.php:882
+msgid "Show what to fix"
+msgstr ""
+
+#: admin/cases-manager.php:897
+msgid "Card view"
+msgstr ""
+
+#. translators: %d: number of cases the free plan allows
+#: admin/cases-manager.php:947
+#, php-format
+msgid "The free plan holds %d cases (published, drafts and private). Move one to the trash first, or upgrade to the Pro add-on for unlimited cases."
+msgstr ""
+
+#: admin/cases-manager.php:976
+msgid "That case no longer exists."
+msgstr ""
+
+#: admin/cases-manager.php:983
+msgid "You are not allowed to move this case to the trash."
+msgstr ""
+
+#: admin/cases-manager.php:988
+msgid "The case could not be moved to the trash."
+msgstr ""
+
+#: admin/cases-manager.php:993
+msgid "You are not allowed to restore this case."
+msgstr ""
+
+#: admin/cases-manager.php:1010
+msgid "The case could not be restored."
+msgstr ""
+
+#: admin/cases-manager.php:1014
+msgid "You are not allowed to delete this case."
+msgstr ""
+
+#: admin/cases-manager.php:1017
+msgid "Only cases in the trash can be deleted permanently."
+msgstr ""
+
+#: admin/cases-manager.php:1019
+msgid "The case could not be deleted."
+msgstr ""
+
+#: admin/cases-manager.php:1024
+msgid "You are not allowed to edit this case."
+msgstr ""
+
+#: admin/cases-manager.php:1027
+msgid "You are not allowed to publish cases."
+msgstr ""
+
+#: admin/cases-manager.php:1030
+msgid "Restore the case from the trash first."
+msgstr ""
+
+#: admin/cases-manager.php:1050
+msgid "The case was not published. Open it to see why."
+msgstr ""
+
+#: admin/cases-manager.php:1055
+#: admin/cases-manager.php:1155
+#: admin/categories-manager.php:715
+#: admin/doctors-manager.php:416
+msgid "Unknown action."
+msgstr ""
+
+#. translators: %d: number of photos
+#: admin/cases-manager.php:1070
+#, php-format
+msgid "%d photo was deleted too."
+msgid_plural "%d photos were deleted too."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: case title
+#: admin/cases-manager.php:1088
+#, php-format
+msgid "“%s” moved to the trash."
+msgstr ""
+
+#. translators: %s: case title
+#: admin/cases-manager.php:1091
+#, php-format
+msgid "“%s” restored as a draft."
+msgstr ""
+
+#. translators: %s: case title
+#: admin/cases-manager.php:1094
+#, php-format
+msgid "“%s” is back."
+msgstr ""
+
+#. translators: %s: case title
+#: admin/cases-manager.php:1097
+#, php-format
+msgid "“%s” deleted permanently."
+msgstr ""
+
+#. translators: %s: case title
+#: admin/cases-manager.php:1100
+#, php-format
+msgid "“%s” published."
+msgstr ""
+
+#. translators: %s: case title
+#: admin/cases-manager.php:1103
+#, php-format
+msgid "“%s” moved to drafts."
+msgstr ""
+
+#. translators: %d: number of cases
+#: admin/cases-manager.php:1109
+#, php-format
+msgid "%d case moved to the trash."
+msgid_plural "%d cases moved to the trash."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of cases
+#: admin/cases-manager.php:1112
+#, php-format
+msgid "%d case restored as a draft."
+msgid_plural "%d cases restored as drafts."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of cases
+#: admin/cases-manager.php:1115
+#, php-format
+msgid "%d case is back."
+msgid_plural "%d cases are back."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of cases
+#: admin/cases-manager.php:1118
+#, php-format
+msgid "%d case deleted permanently."
+msgid_plural "%d cases deleted permanently."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of cases
+#: admin/cases-manager.php:1121
+#, php-format
+msgid "%d case published."
+msgid_plural "%d cases published."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of cases
+#: admin/cases-manager.php:1124
+#, php-format
+msgid "%d case moved to drafts."
+msgid_plural "%d cases moved to drafts."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/cases-manager.php:1140
+#: admin/categories-manager.php:699
+#: admin/doctors-manager.php:404
+msgid "Your session has expired. Please reload the page and try again."
+msgstr ""
+
+#: admin/cases-manager.php:1143
+msgid "You are not allowed to manage cases."
+msgstr ""
+
+#: admin/cases-manager.php:1164
+msgid "No cases were selected."
+msgstr ""
+
+#: admin/cases-manager.php:1226
+msgid "Nothing changed."
+msgstr ""
+
+#: admin/cases-manager.php:1270
+msgid "Sorry, you are not allowed to manage cases."
+msgstr ""
+
+#: admin/cases-manager.php:1293
+msgid "Add case"
+msgstr ""
+
+#: admin/cases-manager.php:1304
+msgid "The free plan is full."
+msgstr ""
+
+#: admin/cases-manager.php:1305
+msgid "Free plan."
+msgstr ""
+
+#: admin/cases-manager.php:1307
+msgid "Upgrade to Pro for unlimited cases"
+msgstr ""
+
+#: admin/cases-manager.php:1307
+#: admin/categories-manager.php:1257
+#: admin/doctors-manager.php:817
+#: admin/gallery-screen.php:128
+#: admin/gallery-screen.php:279
+#: admin/pro-pages.php:94
+#: admin/pro-pages.php:95
+#: admin/pro-pages.php:182
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: admin/cases-manager.php:1315
+msgid "Turn on JavaScript to select several cases at once and to change cases without reloading the page. Everything else on this screen works without it."
+msgstr ""
+
+#: admin/cases-manager.php:1319
+msgid "Filter cases by status"
+msgstr ""
+
+#: admin/cases-manager.php:1323
+msgid "Find cases"
+msgstr ""
+
+#: admin/cases-manager.php:1327
+msgid "Search cases"
+msgstr ""
+
+#: admin/cases-manager.php:1329
+msgid "Search cases…"
+msgstr ""
+
+#: admin/cases-manager.php:1334
+#: includes/rest/category-endpoints.php:91
+#: includes/shortcodes.php:565
+msgid "All categories"
+msgstr ""
+
+#: admin/cases-manager.php:1340
+#: admin/gallery-screen.php:518
+#: includes/doctors.php:328
+msgid "Doctor"
+msgstr ""
+
+#: admin/cases-manager.php:1342
+msgid "All doctors"
+msgstr ""
+
+#: admin/cases-manager.php:1350
+msgid "Sort"
+msgstr ""
+
+#: admin/cases-manager.php:1358
+msgid "Apply"
+msgstr ""
+
+#: admin/cases-manager.php:1360
+msgid "Layout"
+msgstr ""
+
+#: admin/cases-manager.php:1370
+msgid "Change several cases"
+msgstr ""
+
+#: admin/cases-manager.php:1373
+msgid "Select all on this page"
+msgstr ""
+
+#: admin/cases-manager.php:1378
+msgid "Move to draft"
+msgstr ""
+
+#: admin/cases-manager.php:1392
+msgid "Classic list: open the standard WordPress cases table (quick edit, more columns)"
+msgstr ""
+
+#. translators: %1$d: categories in use, %2$d: categories the free plan allows
+#: admin/categories-manager.php:322
+#, php-format
+msgid "%1$d of %2$d category used"
+msgid_plural "%1$d of %2$d categories used"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/categories-manager.php:393
+#: includes/settings-preview.php:90
+msgid "Face"
+msgstr ""
+
+#: admin/categories-manager.php:394
+msgid "Nose"
+msgstr ""
+
+#: admin/categories-manager.php:395
+msgid "Breast"
+msgstr ""
+
+#: admin/categories-manager.php:396
+#: includes/settings-preview.php:92
+msgid "Body"
+msgstr ""
+
+#: admin/categories-manager.php:397
+msgid "Skin"
+msgstr ""
+
+#: admin/categories-manager.php:398
+#: includes/settings-preview.php:91
+msgid "Smile"
+msgstr ""
+
+#: admin/categories-manager.php:399
+msgid "Hair"
+msgstr ""
+
+#: admin/categories-manager.php:564
+msgid "Top level"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:566
+#, php-format
+msgid "Reorder “%s”"
+msgstr ""
+
+#: admin/categories-manager.php:567
+#: admin/categories-manager.php:1354
+msgid "Drag, or press the Up and Down arrow keys, to change the order."
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:569
+#, php-format
+msgid "Move “%s” up"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:571
+#, php-format
+msgid "Move “%s” down"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:573
+#, php-format
+msgid "Choose an image for “%s”"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:575
+#, php-format
+msgid "Change the image for “%s”"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:577
+#, php-format
+msgid "Rename “%s”"
+msgstr ""
+
+#: admin/categories-manager.php:578
+msgid "Rename"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:581
+#, php-format
+msgid "Edit “%s”"
+msgstr ""
+
+#: admin/categories-manager.php:582
+#: admin/categories-manager.php:1274
+#: admin/doctors-manager.php:885
+msgid "Name"
+msgstr ""
+
+#: admin/categories-manager.php:583
+msgid "Description (optional)"
+msgstr ""
+
+#: admin/categories-manager.php:584
+msgid "A sentence or two about this treatment. The Pro treatment hub shows it at the top of the treatment’s page."
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:586
+#, php-format
+msgid "“%s” saved."
+msgstr ""
+
+#: admin/categories-manager.php:587
+msgid "New name"
+msgstr ""
+
+#: admin/categories-manager.php:588
+#: admin/gallery-screen.php:41
+#: admin/gallery-screen.php:245
+msgid "Save"
+msgstr ""
+
+#: admin/categories-manager.php:590
+msgid "Add subcategory"
+msgstr ""
+
+#. translators: %s: parent category name
+#: admin/categories-manager.php:592
+#, php-format
+msgid "New subcategory inside “%s”"
+msgstr ""
+
+#: admin/categories-manager.php:593
+msgid "Add"
+msgstr ""
+
+#: admin/categories-manager.php:594
+msgid "Move to…"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:596
+#, php-format
+msgid "Move “%s” to"
+msgstr ""
+
+#: admin/categories-manager.php:597
+msgid "Move"
+msgstr ""
+
+#: admin/categories-manager.php:598
+msgid "Inside"
+msgstr ""
+
+#: admin/categories-manager.php:599
+msgid "Remove image"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:601
+#, php-format
+msgid "Remove the image of “%s”"
+msgstr ""
+
+#: admin/categories-manager.php:602
+#: admin/categories-manager.php:1337
+#: admin/doctors-manager.php:913
+msgid "More settings"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:604
+#, php-format
+msgid "More settings for “%s”"
+msgstr ""
+
+#: admin/categories-manager.php:605
+#: admin/doctors-manager.php:332
+msgid "Delete"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:607
+#, php-format
+msgid "Delete “%s”"
+msgstr ""
+
+#: admin/categories-manager.php:608
+msgid "Delete category"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:610
+#, php-format
+msgid "Delete “%s”?"
+msgstr ""
+
+#: admin/categories-manager.php:611
+msgid "No cases are filed under it."
+msgstr ""
+
+#. translators: %d: number of cases
+#: admin/categories-manager.php:613
+#, php-format
+msgid "%d case is filed under it. It stays published but loses this category."
+msgstr ""
+
+#. translators: %d: number of cases
+#: admin/categories-manager.php:615
+#, php-format
+msgid "%d cases are filed under it. They stay published but lose this category."
+msgstr ""
+
+#. translators: %s: where the subcategories go ("the top level" or a category name)
+#: admin/categories-manager.php:617
+#, php-format
+msgid "Its subcategories move up to %s."
+msgstr ""
+
+#: admin/categories-manager.php:618
+msgid "the top level"
+msgstr ""
+
+#. translators: %d: number of cases
+#: admin/categories-manager.php:623
+#: admin/doctors-manager.php:347
+#, php-format
+msgid "%d cases"
+msgstr ""
+
+#. translators: %d: number of cases including subcategories
+#: admin/categories-manager.php:625
+#, php-format
+msgid "%d in subcategories"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:627
+#, php-format
+msgid "See the cases filed under “%s”"
+msgstr ""
+
+#: admin/categories-manager.php:628
+msgid "Subcategory"
+msgstr ""
+
+#: admin/categories-manager.php:629
+msgid "No image"
+msgstr ""
+
+#: admin/categories-manager.php:630
+msgid "Choose a category image"
+msgstr ""
+
+#: admin/categories-manager.php:631
+msgid "Use this image"
+msgstr ""
+
+#: admin/categories-manager.php:632
+#: admin/categories-manager.php:1302
+#: admin/gallery-screen.php:694
+#: includes/embeds.php:133
+msgid "All cases"
+msgstr ""
+
+#: admin/categories-manager.php:633
+#: admin/categories-manager.php:1304
+msgid "Always shown first in the gallery."
+msgstr ""
+
+#: admin/categories-manager.php:635
+msgid "Edit the “All cases” tile"
+msgstr ""
+
+#: admin/categories-manager.php:636
+msgid "“All cases” always comes first and cannot be renamed, moved or deleted."
+msgstr ""
+
+#: admin/categories-manager.php:637
+msgid "“All cases” saved."
+msgstr ""
+
+#. translators: %s: name of the chosen option, e.g. an icon
+#: admin/categories-manager.php:639
+#, php-format
+msgid "Chosen: %s"
+msgstr ""
+
+#: admin/categories-manager.php:640
+msgid "Nothing matches. Try another word."
+msgstr ""
+
+#. translators: %d: number of matching options
+#: admin/categories-manager.php:642
+#, php-format
+msgid "%d match"
+msgstr ""
+
+#. translators: %d: number of matching options
+#: admin/categories-manager.php:644
+#, php-format
+msgid "%d matches"
+msgstr ""
+
+#: admin/categories-manager.php:645
+msgid "Choose image"
+msgstr ""
+
+#: admin/categories-manager.php:646
+msgid "Change image"
+msgstr ""
+
+#: admin/categories-manager.php:647
+msgid "No image chosen yet."
+msgstr ""
+
+#: admin/categories-manager.php:648
+msgid "Choose an image"
+msgstr ""
+
+#: admin/categories-manager.php:649
+msgid "Choose an image for the “All cases” tile"
+msgstr ""
+
+#: admin/categories-manager.php:650
+msgid "Change the image for the “All cases” tile"
+msgstr ""
+
+#: admin/categories-manager.php:651
+msgid "Remove the image of the “All cases” tile"
+msgstr ""
+
+#: admin/categories-manager.php:652
+msgid "No categories yet"
+msgstr ""
+
+#: admin/categories-manager.php:653
+msgid "Add your first category above, or start with one of these:"
+msgstr ""
+
+#: admin/categories-manager.php:654
+msgid "Quick start: add a common category"
+msgstr ""
+
+#. translators: %s: suggested category name
+#: admin/categories-manager.php:656
+#, php-format
+msgid "Add “%s”"
+msgstr ""
+
+#: admin/categories-manager.php:657
+msgid "Hide suggestions"
+msgstr ""
+
+#: admin/categories-manager.php:658
+#: admin/categories-manager.php:772
+msgid "Please type a name."
+msgstr ""
+
+#: admin/categories-manager.php:659
+#: admin/doctors-manager.php:371
+#: admin/gallery-screen.php:42
+msgid "Saving…"
+msgstr ""
+
+#: admin/categories-manager.php:660
+#: admin/doctors-manager.php:372
+msgid "The change could not be saved. Check your connection and try again."
+msgstr ""
+
+#: admin/categories-manager.php:661
+msgid "All categories in the free plan are in use. Upgrade to the Pro add-on for unlimited categories."
+msgstr ""
+
+#: admin/categories-manager.php:662
+#: admin/dashboard/statistics.php:96
+#: admin/dashboard/statistics.php:120
+#: medical-before-after-gallery.php:701
+msgid "Upgrade to Pro"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:664
+#, php-format
+msgid "“%s” added."
+msgstr ""
+
+#. translators: 1: subcategory name, 2: parent category name
+#: admin/categories-manager.php:666
+#, php-format
+msgid "“%1$s” added inside “%2$s”."
+msgstr ""
+
+#. translators: 1: old name, 2: new name
+#: admin/categories-manager.php:668
+#, php-format
+msgid "“%1$s” renamed to “%2$s”."
+msgstr ""
+
+#. translators: 1: category name, 2: destination ("Top level" or a category name)
+#: admin/categories-manager.php:670
+#, php-format
+msgid "“%1$s” moved to %2$s."
+msgstr ""
+
+#. translators: 1: category name, 2: position, 3: number of positions
+#: admin/categories-manager.php:672
+#, php-format
+msgid "“%1$s” is now %2$d of %3$d."
+msgstr ""
+
+#: admin/categories-manager.php:673
+msgid "Order saved."
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:675
+#, php-format
+msgid "Image saved for “%s”."
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:677
+#, php-format
+msgid "Image removed from “%s”."
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:679
+#, php-format
+msgid "“%s” deleted."
+msgstr ""
+
+#: admin/categories-manager.php:680
+msgid "There is nowhere else to move this category."
+msgstr ""
+
+#: admin/categories-manager.php:681
+msgid "It has subcategories of its own, so it can only stay at the top level."
+msgstr ""
+
+#: admin/categories-manager.php:718
+msgid "You are not allowed to change categories."
+msgstr ""
+
+#: admin/categories-manager.php:775
+#: admin/doctors-manager.php:582
+msgid "That name is too long. Please keep it under 200 characters."
+msgstr ""
+
+#: admin/categories-manager.php:779
+msgid "“All” is reserved for the tile that shows every case. Please choose another name."
+msgstr ""
+
+#: admin/categories-manager.php:792
+#: admin/categories-manager.php:1066
+msgid "The “All cases” tile cannot be changed this way."
+msgstr ""
+
+#: admin/categories-manager.php:799
+#: admin/categories-manager.php:1063
+#: admin/categories-manager.php:1173
+msgid "That category no longer exists. The list has been refreshed."
+msgstr ""
+
+#: admin/categories-manager.php:817
+msgid "Categories cannot be placed inside “All cases”."
+msgstr ""
+
+#: admin/categories-manager.php:820
+msgid "A category cannot be placed inside itself."
+msgstr ""
+
+#: admin/categories-manager.php:833
+msgid "The chosen parent category no longer exists. The list has been refreshed."
+msgstr ""
+
+#: admin/categories-manager.php:842
+msgid "A category cannot be placed inside one of its own subcategories."
+msgstr ""
+
+#: admin/categories-manager.php:847
+msgid "This category has subcategories of its own, so it can only stay at the top level."
+msgstr ""
+
+#: admin/categories-manager.php:852
+msgid "Subcategories cannot hold subcategories of their own here. Choose a top-level category."
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:890
+#, php-format
+msgid "There is already a category called “%s” here."
+msgstr ""
+
+#: admin/categories-manager.php:1020
+msgid "Please keep the description under 1,000 characters."
+msgstr ""
+
+#: admin/categories-manager.php:1145
+#: admin/doctors-manager.php:705
+msgid "The list changed in the meantime. It has been refreshed — please try again."
+msgstr ""
+
+#: admin/categories-manager.php:1181
+msgid "Please choose an image file."
+msgstr ""
+
+#: admin/categories-manager.php:1217
+msgid "This category could not be deleted."
+msgstr ""
+
+#: admin/categories-manager.php:1228
+msgid "Sorry, you are not allowed to manage categories."
+msgstr ""
+
+#: admin/categories-manager.php:1247
+msgid "Categories are the treatment groups visitors choose in the gallery — for example Face, Body or Skin. Subcategories appear under their parent."
+msgstr ""
+
+#: admin/categories-manager.php:1251
+msgid "In the free plugin a subcategory’s cases are shown under its parent; the Pro add-on also gives each subcategory its own filter button."
+msgstr ""
+
+#: admin/categories-manager.php:1257
+msgid "Upgrade to Pro for unlimited categories"
+msgstr ""
+
+#: admin/categories-manager.php:1266
+msgid "Turn on JavaScript to add, edit, reorder or delete categories on this screen. You can also use the standard WordPress categories screen (link below)."
+msgstr ""
+
+#: admin/categories-manager.php:1271
+msgid "Add a category"
+msgstr ""
+
+#: admin/categories-manager.php:1275
+msgid "e.g. Face"
+msgstr ""
+
+#: admin/categories-manager.php:1278
+msgid "Inside (optional)"
+msgstr ""
+
+#: admin/categories-manager.php:1282
+msgid "Add category"
+msgstr ""
+
+#: admin/categories-manager.php:1289
+msgid "Your categories"
+msgstr ""
+
+#. translators: %s: category name
+#: admin/categories-manager.php:1339
+#, php-format
+msgid "for “%s”"
+msgstr ""
+
+#: admin/categories-manager.php:1350
+msgid "No categories yet."
+msgstr ""
+
+#: admin/categories-manager.php:1360
+msgid "Open the standard WordPress categories screen"
+msgstr ""
+
+#: admin/dashboard.php:65
+#: admin/gallery-screen.php:241
+#: admin/menu.php:56
+#: admin/menu.php:71
+#: admin/menu.php:79
+#: admin/settings.php:19
+#: includes/blocks.php:94
+#: includes/elementor.php:39
+msgid "MBA Gallery"
+msgstr ""
+
+#: admin/dashboard.php:69
+msgid "Before & After Gallery Management"
+msgstr ""
+
+#: admin/dashboard.php:70
+msgid "Manage your before and after gallery cases, categories, and settings."
+msgstr ""
+
+#: admin/dashboard.php:74
+#: admin/dashboard/help-guide.php:34
+#: admin/gallery-screen.php:351
+#: admin/menu.php:111
+#: admin/menu.php:112
+#: includes/post-types.php:25
+msgid "Add New Case"
+msgstr ""
+
+#: admin/dashboard.php:77
+#: admin/dashboard/help-guide.php:26
+#: admin/gallery-screen.php:352
+msgid "Manage Categories"
+msgstr ""
+
+#: admin/dashboard.php:82
+#: admin/gallery-screen.php:279
+msgid "Love this plugin? Support us!"
+msgstr ""
+
+#: admin/dashboard.php:193
+msgid "Gallery settings saved successfully!"
+msgstr ""
+
+#: admin/dashboard.php:221
+#: admin/dashboard/settings.php:53
+msgid "Gallery Settings"
+msgstr ""
+
+#: admin/dashboard.php:227
+#: admin/dashboard/settings.php:61
+#: admin/gallery-screen.php:633
+msgid "Image Cropping"
+msgstr ""
+
+#: admin/dashboard.php:230
+#: admin/dashboard/settings.php:64
+msgid "Enable Cropping"
+msgstr ""
+
+#: admin/dashboard.php:234
+#: admin/gallery-screen.php:638
+msgid "Enable image cropping for before/after images"
+msgstr ""
+
+#: admin/dashboard.php:236
+#: admin/gallery-screen.php:639
+msgid "Shows a cropping tool on upload and saves every before/after image at the exact Crop Width × Crop Height below, so both images stay the same size and line up in the comparison slider (originals are never changed). Leave this off only if you always upload the before and after at identical dimensions — mismatched sizes can misalign the slider."
+msgstr ""
+
+#: admin/dashboard.php:240
+#: admin/gallery-screen.php:643
+msgid "Crop Width"
+msgstr ""
+
+#: admin/dashboard.php:243
+msgid "Output width for cropped images in pixels."
+msgstr ""
+
+#: admin/dashboard.php:247
+#: admin/gallery-screen.php:643
+msgid "Crop Height"
+msgstr ""
+
+#: admin/dashboard.php:250
+msgid "Output height for cropped images in pixels."
+msgstr ""
+
+#: admin/dashboard.php:278
+msgid "Design"
+msgstr ""
+
+#: admin/dashboard.php:282
+msgid "Gallery Color"
+msgstr ""
+
+#: admin/dashboard.php:311
+msgid "Choose the main color for your gallery. Supports solid colors (hex codes) and gradients. This affects buttons, headings, and other elements throughout the gallery."
+msgstr ""
+
+#: admin/dashboard.php:316
+msgid "Category Navigation"
+msgstr ""
+
+#. translators: %s: example shortcode attribute
+#: admin/dashboard.php:327
+#, php-format
+msgid "How visitors choose a category above the gallery. One gallery can use a different style with %s."
+msgstr ""
+
+#: admin/dashboard.php:334
+msgid "Card Style"
+msgstr ""
+
+#: admin/dashboard.php:337
+msgid "Side by side — before and after halves"
+msgstr ""
+
+#: admin/dashboard.php:338
+msgid "Hover reveal — the before photo wipes to the after photo"
+msgstr ""
+
+#: admin/dashboard.php:339
+msgid "Refined — portrait photos without boxes, wiping to the result"
+msgstr ""
+
+#: admin/dashboard.php:341
+msgid "Hover reveal shows each card's full before photo. Pointing at a card (or pressing and holding it on a phone) wipes to the after photo, and every card plays the wipe once when it first scrolls into view. Visitors who ask their device for reduced motion see no animation. Applies to the classic grid layout."
+msgstr ""
+
+#: admin/dashboard.php:345
+msgid "Case Window Background"
+msgstr ""
+
+#: admin/dashboard.php:348
+msgid "Blurred copy of the photo"
+msgstr ""
+
+#: admin/dashboard.php:349
+msgid "Plain black"
+msgstr ""
+
+#: admin/dashboard.php:351
+msgid "What fills the space around a photo that does not fill the case window, instead of black bars."
+msgstr ""
+
+#: admin/dashboard.php:355
+msgid "Category Counts"
+msgstr ""
+
+#: admin/dashboard.php:359
+#: admin/gallery-screen.php:444
+msgid "Count subcategory cases toward their parent category"
+msgstr ""
+
+#: admin/dashboard.php:361
+msgid "A category tile normally counts only the cases assigned to it directly, so a parent whose cases all sit in subcategories shows \"0\" — even though clicking it does list those cases. Turn this on to show the subtree total instead, matching what visitors actually see when they open the category. This changes the numbers on your category tiles."
+msgstr ""
+
+#: admin/dashboard.php:368
+msgid "Data &amp; Uninstall"
+msgstr ""
+
+#: admin/dashboard.php:371
+#: admin/gallery-screen.php:647
+msgid "Deleted Cases"
+msgstr ""
+
+#: admin/dashboard.php:376
+#: admin/gallery-screen.php:652
+msgid "When a case is deleted permanently, also delete its photos"
+msgstr ""
+
+#: admin/dashboard.php:379
+#: admin/gallery-screen.php:653
+msgid "Only photos nothing else uses: never a photo another case, a category, a doctor, a page or a post still shows. When the plugin cannot tell, it keeps the photo."
+msgstr ""
+
+#: admin/dashboard.php:380
+#: admin/gallery-screen.php:654
+msgid "The Cases screen asks each time you delete a case permanently, ticked as set here. Everywhere WordPress does not ask (the classic case list, Empty Trash, and the automatic emptying of the trash) this setting decides."
+msgstr ""
+
+#: admin/dashboard.php:385
+#: admin/gallery-screen.php:658
+msgid "On Uninstall"
+msgstr ""
+
+#: admin/dashboard.php:389
+#: admin/gallery-screen.php:663
+msgid "Also delete all cases, categories and doctors when this plugin is deleted"
+msgstr ""
+
+#: admin/dashboard.php:392
+#: admin/gallery-screen.php:664
+msgid "Leave this off unless you are sure."
+msgstr ""
+
+#: admin/dashboard.php:393
+#: admin/gallery-screen.php:665
+msgid "When off, deleting the plugin removes only its settings — every case and category is left untouched, so reinstalling restores your gallery. When on, deleting the plugin permanently erases your entire case library. This cannot be undone."
+msgstr ""
+
+#: admin/dashboard.php:394
+#: admin/gallery-screen.php:666
+msgid "Deleting the plugin never deletes photos: they stay in your Media Library; delete them there if they should go too."
+msgstr ""
+
+#: admin/dashboard.php:401
+#: admin/dashboard/settings.php:90
+msgid "Save Settings"
+msgstr ""
+
+#: admin/dashboard.php:443
+msgid "Phone app that lines up the after photo with the before photo"
+msgstr ""
+
+#: admin/dashboard.php:444
+msgid "Unlimited cases and categories"
+msgstr ""
+
+#: admin/dashboard.php:445
+msgid "Case filters, search, sort and doctor filter"
+msgstr ""
+
+#: admin/dashboard.php:446
+msgid "Masonry layout and five case-window styles"
+msgstr ""
+
+#: admin/dashboard.php:447
+msgid "Progress timeline with dated photos"
+msgstr ""
+
+#: admin/dashboard.php:448
+msgid "\"Find by area\" body map and \"Help me choose\""
+msgstr ""
+
+#: admin/dashboard.php:449
+msgid "Line up photos you already have, and make before-and-after videos"
+msgstr ""
+
+#: admin/dashboard.php:450
+msgid "Watermarks that never touch your originals"
+msgstr ""
+
+#: admin/dashboard.php:456
+msgid "Do more with the Pro add-on"
+msgstr ""
+
+#: admin/dashboard.php:457
+msgid "A separate add-on. Your cases and settings carry over."
+msgstr ""
+
+#: admin/dashboard.php:460
+#: admin/gallery-screen.php:278
+msgid "See all Pro features"
+msgstr ""
+
+#: admin/dashboard.php:461
+msgid "See Pro plans"
+msgstr ""
+
+#: admin/dashboard/help-guide.php:19
+#: admin/gallery-screen.php:355
+msgid "Getting Started"
+msgstr ""
+
+#: admin/dashboard/help-guide.php:23
+#: admin/gallery-screen.php:356
+msgid "1. Create Categories"
+msgstr ""
+
+#: admin/dashboard/help-guide.php:24
+#: admin/gallery-screen.php:357
+msgid "First, create categories for your before-after cases, such as \"Face\", \"Nose\", \"Body\", etc."
+msgstr ""
+
+#: admin/dashboard/help-guide.php:31
+#: admin/gallery-screen.php:358
+msgid "2. Add Cases"
+msgstr ""
+
+#: admin/dashboard/help-guide.php:32
+#: admin/gallery-screen.php:359
+msgid "Add your before-after cases with images, descriptions, and metadata."
+msgstr ""
+
+#: admin/dashboard/help-guide.php:39
+#: admin/gallery-screen.php:360
+msgid "3. Display Gallery"
+msgstr ""
+
+#: admin/dashboard/help-guide.php:40
+#: admin/gallery-screen.php:361
+msgid "In the block editor or Elementor, add “Before & After Gallery”. Anywhere else, paste this shortcode."
+msgstr ""
+
+#: admin/dashboard/help-guide.php:44
+#: admin/gallery-screen.php:713
+#: admin/metaboxes.php:283
+msgid "Copy"
+msgstr ""
+
+#: admin/dashboard/settings.php:68
+msgid "Enable square image cropping for before/after images"
+msgstr ""
+
+#: admin/dashboard/settings.php:70
+msgid "This will provide a cropping interface when uploading images."
+msgstr ""
+
+#: admin/dashboard/settings.php:74
+msgid "Cropping Size"
+msgstr ""
+
+#: admin/dashboard/settings.php:77
+msgid "Output size for cropped images (width = height for square aspect ratio). Minimum 300px, maximum 2000px."
+msgstr ""
+
+#: admin/dashboard/settings.php:85
+msgid "Watermarking"
+msgstr ""
+
+#: admin/dashboard/statistics.php:68
+msgid "None"
+msgstr ""
+
+#: admin/dashboard/statistics.php:82
+msgid "Total Cases"
+msgstr ""
+
+#: admin/dashboard/statistics.php:95
+#: admin/dashboard/statistics.php:119
+msgid "Limit reached"
+msgstr ""
+
+#: admin/dashboard/statistics.php:100
+#: admin/gallery-screen.php:325
+msgid "View All"
+msgstr ""
+
+#: admin/dashboard/statistics.php:124
+#: admin/gallery-screen.php:326
+msgid "Manage"
+msgstr ""
+
+#: admin/dashboard/statistics.php:129
+msgid "Total Images"
+msgstr ""
+
+#: admin/dashboard/statistics.php:132
+msgid "Before & after photos in gallery"
+msgstr ""
+
+#: admin/dashboard/statistics.php:137
+#: admin/gallery-screen.php:331
+msgid "Popular Category"
+msgstr ""
+
+#: admin/doctors-manager.php:323
+#: admin/doctors-manager.php:759
+#: admin/doctors-manager.php:863
+msgid "Add doctor"
+msgstr ""
+
+#. translators: %s: doctor name
+#: admin/doctors-manager.php:325
+#: admin/doctors-manager.php:331
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#: admin/doctors-manager.php:326
+msgid "Edit doctor"
+msgstr ""
+
+#: admin/doctors-manager.php:327
+#: admin/doctors-manager.php:911
+msgid "Save doctor"
+msgstr ""
+
+#: admin/doctors-manager.php:328
+msgid "Save changes"
+msgstr ""
+
+#. translators: %s: doctor name
+#: admin/doctors-manager.php:334
+#, php-format
+msgid "Delete %s"
+msgstr ""
+
+#: admin/doctors-manager.php:335
+msgid "Delete doctor"
+msgstr ""
+
+#. translators: %s: doctor name
+#: admin/doctors-manager.php:337
+#, php-format
+msgid "Delete %s?"
+msgstr ""
+
+#: admin/doctors-manager.php:338
+msgid "No cases name this doctor."
+msgstr ""
+
+#: admin/doctors-manager.php:339
+msgid "1 case will no longer show a doctor."
+msgstr ""
+
+#. translators: %d: number of cases
+#: admin/doctors-manager.php:341
+#, php-format
+msgid "%d cases will no longer show a doctor."
+msgstr ""
+
+#: admin/doctors-manager.php:342
+msgid "The cases themselves stay published."
+msgstr ""
+
+#: admin/doctors-manager.php:345
+msgid "1 case"
+msgstr ""
+
+#. translators: %s: doctor name
+#: admin/doctors-manager.php:349
+#, php-format
+msgid "See the cases of %s"
+msgstr ""
+
+#: admin/doctors-manager.php:350
+#: admin/doctors-manager.php:817
+msgid "Profile"
+msgstr ""
+
+#. translators: %s: doctor name
+#: admin/doctors-manager.php:352
+#, php-format
+msgid "Profile page of %s (opens in a new tab)"
+msgstr ""
+
+#. translators: %s: doctor name
+#: admin/doctors-manager.php:354
+#, php-format
+msgid "Photo of %s"
+msgstr ""
+
+#: admin/doctors-manager.php:355
+#: admin/doctors-manager.php:877
+#: includes/doctors.php:185
+msgid "Choose photo"
+msgstr ""
+
+#: admin/doctors-manager.php:356
+msgid "Change photo"
+msgstr ""
+
+#: admin/doctors-manager.php:357
+msgid "Choose a photo of the doctor"
+msgstr ""
+
+#: admin/doctors-manager.php:358
+#: includes/doctors.php:168
+msgid "Use this photo"
+msgstr ""
+
+#: admin/doctors-manager.php:359
+msgid "The media library is not available on this page."
+msgstr ""
+
+#. translators: %s: doctor name
+#: admin/doctors-manager.php:361
+#, php-format
+msgid "Reorder %s"
+msgstr ""
+
+#. translators: %s: doctor name
+#: admin/doctors-manager.php:363
+#, php-format
+msgid "Move %s earlier"
+msgstr ""
+
+#. translators: %s: doctor name
+#: admin/doctors-manager.php:365
+#, php-format
+msgid "Move %s later"
+msgstr ""
+
+#. translators: 1: doctor name, 2: position, 3: number of doctors
+#: admin/doctors-manager.php:367
+#, php-format
+msgid "%1$s is now %2$d of %3$d."
+msgstr ""
+
+#: admin/doctors-manager.php:368
+#: admin/doctors-manager.php:579
+msgid "Please type the doctor’s name."
+msgstr ""
+
+#: admin/doctors-manager.php:369
+#: admin/doctors-manager.php:488
+msgid "Please enter a full web address, for example https://example.com/dr-smith"
+msgstr ""
+
+#: admin/doctors-manager.php:370
+msgid "Please check the highlighted field."
+msgstr ""
+
+#. translators: %s: doctor name
+#: admin/doctors-manager.php:374
+#, php-format
+msgid "%s added."
+msgstr ""
+
+#. translators: %s: doctor name
+#: admin/doctors-manager.php:376
+#, php-format
+msgid "%s saved."
+msgstr ""
+
+#. translators: %s: doctor name
+#: admin/doctors-manager.php:378
+#, php-format
+msgid "%s deleted."
+msgstr ""
+
+#: admin/doctors-manager.php:379
+msgid "1 doctor"
+msgstr ""
+
+#. translators: %d: number of doctors
+#: admin/doctors-manager.php:381
+#, php-format
+msgid "%d doctors"
+msgstr ""
+
+#. translators: 1: doctors shown, 2: all doctors
+#: admin/doctors-manager.php:383
+#, php-format
+msgid "%1$d of %2$d doctors"
+msgstr ""
+
+#. translators: %s: search text
+#: admin/doctors-manager.php:385
+#, php-format
+msgid "No doctor matches “%s”."
+msgstr ""
+
+#: admin/doctors-manager.php:386
+msgid "Clear search"
+msgstr ""
+
+#: admin/doctors-manager.php:387
+msgid "Clear the search to change the order."
+msgstr ""
+
+#: admin/doctors-manager.php:419
+msgid "Doctors are not available."
+msgstr ""
+
+#: admin/doctors-manager.php:422
+msgid "You are not allowed to change doctors."
+msgstr ""
+
+#: admin/doctors-manager.php:502
+msgid "That doctor no longer exists. The list has been refreshed."
+msgstr ""
+
+#. translators: %s: doctor name
+#: admin/doctors-manager.php:536
+#, php-format
+msgid "There is already a doctor called “%s”."
+msgstr ""
+
+#: admin/doctors-manager.php:600
+msgid "Please choose an image file for the photo."
+msgstr ""
+
+#: admin/doctors-manager.php:677
+msgid "This doctor could not be deleted."
+msgstr ""
+
+#: admin/doctors-manager.php:743
+msgid "Sorry, you are not allowed to manage doctors."
+msgstr ""
+
+#: admin/doctors-manager.php:749
+msgid "Name the doctor who treated each case: their card appears in the case window, and visitors can filter the gallery by doctor."
+msgstr ""
+
+#: admin/doctors-manager.php:750
+msgid "Name the doctor who treated each case: their card appears in the case window, and the Pro add-on adds a doctor filter to the gallery."
+msgstr ""
+
+#: admin/doctors-manager.php:755
+#: admin/gallery-screen.php:416
+#: includes/doctors.php:109
+#: includes/doctors.php:110
+#: includes/doctors.php:120
+#: includes/doctors.php:121
+#: includes/post-types.php:103
+msgid "Doctors"
+msgstr ""
+
+#: admin/doctors-manager.php:769
+msgid "Turn on JavaScript to add, edit, reorder or delete doctors on this screen. You can also use the standard WordPress screen (link below)."
+msgstr ""
+
+#: admin/doctors-manager.php:775
+msgid "Search doctors"
+msgstr ""
+
+#: admin/doctors-manager.php:777
+msgid "Search by name, credentials or location"
+msgstr ""
+
+#: admin/doctors-manager.php:782
+msgid "Your doctors"
+msgstr ""
+
+#: admin/doctors-manager.php:834
+msgid "No doctors yet"
+msgstr ""
+
+#: admin/doctors-manager.php:835
+msgid "Add the doctors and other providers at your practice, then choose one on each case to show visitors who treated it."
+msgstr ""
+
+#: admin/doctors-manager.php:836
+msgid "Add your first doctor"
+msgstr ""
+
+#: admin/doctors-manager.php:839
+msgid "Drag, or press the arrow keys, to change the order."
+msgstr ""
+
+#: admin/doctors-manager.php:844
+msgid "Open the standard WordPress doctors screen"
+msgstr ""
+
+#: admin/doctors-manager.php:864
+msgid "Close without saving"
+msgstr ""
+
+#: admin/doctors-manager.php:875
+#: includes/doctors.php:196
+#: includes/doctors.php:223
+#: includes/doctors.php:295
+msgid "Photo"
+msgstr ""
+
+#: admin/doctors-manager.php:878
+#: admin/metaboxes.php:95
+#: admin/metaboxes.php:111
+#: admin/metaboxes.php:168
+#: admin/metaboxes.php:180
+#: admin/metaboxes.php:216
+#: admin/metaboxes.php:225
+msgid "Remove"
+msgstr ""
+
+#: admin/doctors-manager.php:878
+msgid "photo"
+msgstr ""
+
+#: admin/doctors-manager.php:880
+#: includes/doctors.php:198
+msgid "A square head-and-shoulders photo works best."
+msgstr ""
+
+#: admin/doctors-manager.php:885
+msgid "(required)"
+msgstr ""
+
+#: admin/doctors-manager.php:886
+msgid "e.g. Dr. Jane Smith"
+msgstr ""
+
+#: admin/doctors-manager.php:891
+#: includes/doctors.php:201
+#: includes/doctors.php:227
+msgid "Credentials"
+msgstr ""
+
+#: admin/doctors-manager.php:893
+#: includes/doctors.php:203
+#: includes/doctors.php:230
+msgid "For example: MD, FACS — Board-certified plastic surgeon."
+msgstr ""
+
+#: admin/doctors-manager.php:897
+#: includes/doctors.php:206
+#: includes/doctors.php:234
+msgid "Location"
+msgstr ""
+
+#: admin/doctors-manager.php:899
+msgid "The clinic or city where they see patients."
+msgstr ""
+
+#: admin/doctors-manager.php:903
+#: includes/doctors.php:210
+#: includes/doctors.php:238
+msgid "Profile link"
+msgstr ""
+
+#: admin/doctors-manager.php:905
+#: includes/doctors.php:212
+msgid "Optional page about this doctor on your website."
+msgstr ""
+
+#: admin/gallery-screen.php:36
+msgid "Your gallery as visitors see it"
+msgstr ""
+
+#: admin/gallery-screen.php:37
+msgid "Drawing your gallery…"
+msgstr ""
+
+#: admin/gallery-screen.php:38
+msgid "The preview could not be shown. Your settings still work and can be saved."
+msgstr ""
+
+#: admin/gallery-screen.php:39
+msgid "Try again"
+msgstr ""
+
+#: admin/gallery-screen.php:40
+msgid "You have no published case yet, so these are drawn examples."
+msgstr ""
+
+#: admin/gallery-screen.php:43
+msgid "Saved"
+msgstr ""
+
+#: admin/gallery-screen.php:44
+msgid "Saved. Your website shows the gallery like this now."
+msgstr ""
+
+#: admin/gallery-screen.php:45
+msgid "Not saved: your website did not answer. Please try again."
+msgstr ""
+
+#: admin/gallery-screen.php:46
+msgid "Not saved: you are no longer logged in. Log in again in another tab, then press Save here."
+msgstr ""
+
+#: admin/gallery-screen.php:47
+msgid "Please use a colour code such as #0f766e."
+msgstr ""
+
+#: admin/gallery-screen.php:48
+msgid "Copied."
+msgstr ""
+
+#: admin/gallery-screen.php:49
+msgid "Copying is blocked here. Please select the text and copy it yourself."
+msgstr ""
+
+#: admin/gallery-screen.php:50
+msgid "Undone."
+msgstr ""
+
+#: admin/gallery-screen.php:90
+msgid "Pro"
+msgstr ""
+
+#: admin/gallery-screen.php:128
+msgid "See it in Pro"
+msgstr ""
+
+#: admin/gallery-screen.php:220
+#: admin/gallery-screen.php:402
+msgid "Look"
+msgstr ""
+
+#: admin/gallery-screen.php:221
+#: admin/gallery-screen.php:407
+#: admin/gallery-screen.php:449
+msgid "Finding cases"
+msgstr ""
+
+#: admin/gallery-screen.php:222
+#: admin/gallery-screen.php:455
+msgid "Filters"
+msgstr ""
+
+#: admin/gallery-screen.php:225
+#: admin/gallery-screen.php:392
+#: admin/gallery-screen.php:470
+msgid "Cards"
+msgstr ""
+
+#: admin/gallery-screen.php:226
+msgid "Case window"
+msgstr ""
+
+#: admin/gallery-screen.php:227
+msgid "Colours"
+msgstr ""
+
+#: admin/gallery-screen.php:228
+#: admin/gallery-screen.php:631
+msgid "Photos & data"
+msgstr ""
+
+#: admin/gallery-screen.php:244
+#: admin/gallery-screen.php:677
+msgid "Put it on a page"
+msgstr ""
+
+#: admin/gallery-screen.php:248
+#: includes/embeds.php:52
+msgid "What to show"
+msgstr ""
+
+#: admin/gallery-screen.php:249
+msgid "Settings"
+msgstr ""
+
+#: admin/gallery-screen.php:250
+#: admin/gallery-screen.php:283
+msgid "Preview"
+msgstr ""
+
+#: admin/gallery-screen.php:255
+msgid "Parts of the settings"
+msgstr ""
+
+#: admin/gallery-screen.php:273
+#: admin/pro-pages.php:182
+#: admin/pro-pages.php:340
+msgid "Request a feature"
+msgstr ""
+
+#: admin/gallery-screen.php:285
+msgid "Size of the preview"
+msgstr ""
+
+#: admin/gallery-screen.php:286
+msgid "Computer"
+msgstr ""
+
+#: admin/gallery-screen.php:287
+msgid "Tablet"
+msgstr ""
+
+#: admin/gallery-screen.php:288
+msgid "Phone"
+msgstr ""
+
+#: admin/gallery-screen.php:290
+msgid "Open a case"
+msgstr ""
+
+#: admin/gallery-screen.php:293
+msgid "The preview needs JavaScript. You can change and save every setting without it."
+msgstr ""
+
+#: admin/gallery-screen.php:322
+msgid "Your cases"
+msgstr ""
+
+#. translators: %d: how many cases the free plugin shows
+#: admin/gallery-screen.php:343
+#, php-format
+msgid "Visitors see your %d newest cases. Pro shows all of them."
+msgstr ""
+
+#: admin/gallery-screen.php:345
+msgid "That is all the free plugin has room for: drafts and private cases count too. Pro has no limit."
+msgstr ""
+
+#: admin/gallery-screen.php:347
+msgid "The free plugin has room for no more categories. Pro has no limit."
+msgstr ""
+
+#: admin/gallery-screen.php:364
+#: admin/pro-pages.php:236
+msgid "No limit on cases and categories"
+msgstr ""
+
+#: admin/gallery-screen.php:370
+#: admin/gallery-screen.php:411
+msgid "Large body map"
+msgstr ""
+
+#: admin/gallery-screen.php:371
+#: admin/gallery-screen.php:412
+msgid "Body map with cases"
+msgstr ""
+
+#: admin/gallery-screen.php:372
+#: admin/gallery-screen.php:413
+msgid "Someone like you"
+msgstr ""
+
+#: admin/gallery-screen.php:373
+#: admin/gallery-screen.php:474
+msgid "Flip wall"
+msgstr ""
+
+#: admin/gallery-screen.php:374
+#: admin/gallery-screen.php:475
+msgid "Open row"
+msgstr ""
+
+#: admin/gallery-screen.php:375
+#: admin/gallery-screen.php:415
+msgid "Treatment list"
+msgstr ""
+
+#: admin/gallery-screen.php:376
+msgid "Our doctors"
+msgstr ""
+
+#: admin/gallery-screen.php:377
+msgid "Clean grid"
+msgstr ""
+
+#: admin/gallery-screen.php:378
+#: admin/gallery-screen.php:471
+msgid "Masonry"
+msgstr ""
+
+#: admin/gallery-screen.php:379
+msgid "Large pairs"
+msgstr ""
+
+#: admin/gallery-screen.php:380
+#: admin/gallery-screen.php:472
+msgid "Rows by treatment"
+msgstr ""
+
+#: admin/gallery-screen.php:381
+#: admin/gallery-screen.php:473
+msgid "One per row"
+msgstr ""
+
+#: admin/gallery-screen.php:387
+msgid "Choose a look"
+msgstr ""
+
+#: admin/gallery-screen.php:393
+msgid "Your cases on cards, with the category and the title under the photos."
+msgstr ""
+
+#: admin/gallery-screen.php:396
+msgid "More looks, in the Pro add-on"
+msgstr ""
+
+#: admin/gallery-screen.php:402
+msgid "Twelve more looks: choose one, and your own cases are in it."
+msgstr ""
+
+#: admin/gallery-screen.php:407
+msgid "What visitors see first."
+msgstr ""
+
+#: admin/gallery-screen.php:409
+msgid "Visitors start with"
+msgstr ""
+
+#: admin/gallery-screen.php:410
+msgid "The cases"
+msgstr ""
+
+#: admin/gallery-screen.php:414
+msgid "Treatment hub"
+msgstr ""
+
+#: admin/gallery-screen.php:420
+msgid "Round pictures"
+msgstr ""
+
+#: admin/gallery-screen.php:420
+msgid "Pictures in one row that scrolls sideways."
+msgstr ""
+
+#: admin/gallery-screen.php:421
+msgid "Boxes"
+msgstr ""
+
+#: admin/gallery-screen.php:421
+msgid "Every category at once, each with its picture."
+msgstr ""
+
+#: admin/gallery-screen.php:422
+msgid "Buttons"
+msgstr ""
+
+#: admin/gallery-screen.php:422
+msgid "Small text buttons that wrap onto several lines."
+msgstr ""
+
+#: admin/gallery-screen.php:423
+msgid "Drop-down"
+msgstr ""
+
+#: admin/gallery-screen.php:423
+msgid "One compact list, good for many categories."
+msgstr ""
+
+#: admin/gallery-screen.php:426
+msgid "Category bar"
+msgstr ""
+
+#: admin/gallery-screen.php:434
+msgid "Photo pills"
+msgstr ""
+
+#: admin/gallery-screen.php:435
+msgid "Icon pills"
+msgstr ""
+
+#: admin/gallery-screen.php:436
+msgid "Tabs"
+msgstr ""
+
+#: admin/gallery-screen.php:437
+#: admin/gallery-screen.php:460
+msgid "Search box"
+msgstr ""
+
+#: admin/gallery-screen.php:438
+msgid "Side menu"
+msgstr ""
+
+#: admin/gallery-screen.php:445
+msgid "The category bars of the free plugin show no numbers. An add-on that shows them uses this."
+msgstr ""
+
+#: admin/gallery-screen.php:447
+msgid "Button “Find by area”"
+msgstr ""
+
+#: admin/gallery-screen.php:447
+msgid "Opens the body map in a window."
+msgstr ""
+
+#: admin/gallery-screen.php:448
+msgid "Button “Help me choose”"
+msgstr ""
+
+#: admin/gallery-screen.php:448
+msgid "Opens your questions, which lead to the right treatment."
+msgstr ""
+
+#: admin/gallery-screen.php:449
+msgid "A body map: visitors point at what they would like to improve and see those cases."
+msgstr ""
+
+#: admin/gallery-screen.php:454
+#: admin/gallery-screen.php:463
+msgid "Filters, search and sort"
+msgstr ""
+
+#: admin/gallery-screen.php:454
+msgid "Visitors see your newest cases first."
+msgstr ""
+
+#: admin/gallery-screen.php:456
+msgid "Sidebar"
+msgstr ""
+
+#: admin/gallery-screen.php:457
+msgid "Button"
+msgstr ""
+
+#: admin/gallery-screen.php:459
+msgid "Search and sort"
+msgstr ""
+
+#: admin/gallery-screen.php:461
+msgid "Sort menu"
+msgstr ""
+
+#: admin/gallery-screen.php:463
+msgid "Visitors choose a treatment, an age or a doctor and see only the cases that fit."
+msgstr ""
+
+#: admin/gallery-screen.php:468
+#: admin/gallery-screen.php:491
+msgid "How cases are shown"
+msgstr ""
+
+#: admin/gallery-screen.php:469
+msgid "Arrangement"
+msgstr ""
+
+#: admin/gallery-screen.php:478
+msgid "Columns"
+msgstr ""
+
+#: admin/gallery-screen.php:479
+#: admin/gallery-screen.php:486
+msgid "Automatic"
+msgstr ""
+
+#: admin/gallery-screen.php:485
+msgid "Photo shape"
+msgstr ""
+
+#: admin/gallery-screen.php:487
+msgid "Square"
+msgstr ""
+
+#: admin/gallery-screen.php:488
+msgid "Wide"
+msgstr ""
+
+#: admin/gallery-screen.php:489
+msgid "Tall"
+msgstr ""
+
+#: admin/gallery-screen.php:491
+msgid "An arrangement that suits you: a few large cases, or many at a glance."
+msgstr ""
+
+#: admin/gallery-screen.php:497
+msgid "Side by side"
+msgstr ""
+
+#: admin/gallery-screen.php:497
+msgid "Both photos next to each other."
+msgstr ""
+
+#: admin/gallery-screen.php:498
+msgid "Hover reveal"
+msgstr ""
+
+#: admin/gallery-screen.php:498
+msgid "The before photo first. Pointing at a card, or holding it on a phone, wipes to the after photo."
+msgstr ""
+
+#: admin/gallery-screen.php:499
+msgid "Refined"
+msgstr ""
+
+#: admin/gallery-screen.php:499
+msgid "Tall photos without boxes. Pointing at a card, or holding it on a phone, wipes to the after photo."
+msgstr ""
+
+#: admin/gallery-screen.php:501
+#: admin/gallery-screen.php:512
+msgid "How photos compare"
+msgstr ""
+
+#: admin/gallery-screen.php:502
+msgid "On each photo"
+msgstr ""
+
+#: admin/gallery-screen.php:506
+msgid "After, then before"
+msgstr ""
+
+#: admin/gallery-screen.php:507
+#: includes/shortcodes.php:224
+msgid "Slider"
+msgstr ""
+
+#: admin/gallery-screen.php:508
+msgid "Switch"
+msgstr ""
+
+#: admin/gallery-screen.php:509
+msgid "Stacked"
+msgstr ""
+
+#: admin/gallery-screen.php:511
+msgid "Let visitors compare two cases"
+msgstr ""
+
+#: admin/gallery-screen.php:512
+msgid "The slider on the card itself, so visitors compare without opening the case."
+msgstr ""
+
+#: admin/gallery-screen.php:517
+#: admin/gallery-screen.php:523
+msgid "On each card"
+msgstr ""
+
+#: admin/gallery-screen.php:517
+msgid "Every card shows the category and the title."
+msgstr ""
+
+#: admin/gallery-screen.php:519
+msgid "Facts on the photo: duration, recovery, results"
+msgstr ""
+
+#: admin/gallery-screen.php:520
+msgid "Small photos of the other views"
+msgstr ""
+
+#: admin/gallery-screen.php:521
+msgid "Progress photos badge"
+msgstr ""
+
+#: admin/gallery-screen.php:522
+msgid "New badge"
+msgstr ""
+
+#: admin/gallery-screen.php:523
+msgid "Visitors see who treated the case and how long it took before they open it."
+msgstr ""
+
+#: admin/gallery-screen.php:528
+#: admin/gallery-screen.php:545
+msgid "When a case opens"
+msgstr ""
+
+#: admin/gallery-screen.php:529
+msgid "Window"
+msgstr ""
+
+#: admin/gallery-screen.php:530
+msgid "Standard"
+msgstr ""
+
+#: admin/gallery-screen.php:531
+msgid "Full screen"
+msgstr ""
+
+#: admin/gallery-screen.php:532
+msgid "Comparison desk"
+msgstr ""
+
+#: admin/gallery-screen.php:533
+msgid "Case story"
+msgstr ""
+
+#: admin/gallery-screen.php:536
+msgid "Around the photo"
+msgstr ""
+
+#: admin/gallery-screen.php:537
+msgid "Blurred photo"
+msgstr ""
+
+#: admin/gallery-screen.php:538
+msgid "Black"
+msgstr ""
+
+#: admin/gallery-screen.php:539
+msgid "What fills the space beside a photo that is narrower than the window."
+msgstr ""
+
+#: admin/gallery-screen.php:541
+msgid "Patient and treatment details"
+msgstr ""
+
+#: admin/gallery-screen.php:542
+msgid "Progress timeline"
+msgstr ""
+
+#: admin/gallery-screen.php:542
+msgid "Your own photos of the healing, with their dates."
+msgstr ""
+
+#: admin/gallery-screen.php:543
+msgid "What to notice"
+msgstr ""
+
+#: admin/gallery-screen.php:543
+msgid "Leads through the notes you put on the photos."
+msgstr ""
+
+#: admin/gallery-screen.php:544
+msgid "Booking button"
+msgstr ""
+
+#: admin/gallery-screen.php:545
+msgid "Everything about the case in one window, with a button to ask for an appointment."
+msgstr ""
+
+#: admin/gallery-screen.php:551
+msgid "Blue"
+msgstr ""
+
+#: admin/gallery-screen.php:552
+msgid "Teal"
+msgstr ""
+
+#: admin/gallery-screen.php:553
+msgid "Gold"
+msgstr ""
+
+#: admin/gallery-screen.php:554
+msgid "Plum"
+msgstr ""
+
+#: admin/gallery-screen.php:555
+msgid "Sage"
+msgstr ""
+
+#: admin/gallery-screen.php:556
+msgid "Ink"
+msgstr ""
+
+#: admin/gallery-screen.php:559
+msgid "Purple Blue"
+msgstr ""
+
+#: admin/gallery-screen.php:560
+msgid "Pink Red"
+msgstr ""
+
+#: admin/gallery-screen.php:561
+msgid "Blue Cyan"
+msgstr ""
+
+#: admin/gallery-screen.php:562
+msgid "Green Teal"
+msgstr ""
+
+#: admin/gallery-screen.php:563
+msgid "Pink Yellow"
+msgstr ""
+
+#: admin/gallery-screen.php:564
+msgid "Mint Pink"
+msgstr ""
+
+#: admin/gallery-screen.php:572
+#: admin/gallery-screen.php:604
+msgid "Colours and movement"
+msgstr ""
+
+#: admin/gallery-screen.php:573
+msgid "Style"
+msgstr ""
+
+#: admin/gallery-screen.php:574
+msgid "Clear"
+msgstr ""
+
+#: admin/gallery-screen.php:575
+msgid "Clinical"
+msgstr ""
+
+#: admin/gallery-screen.php:576
+msgid "Luxury"
+msgstr ""
+
+#: admin/gallery-screen.php:577
+msgid "Spa"
+msgstr ""
+
+#: admin/gallery-screen.php:578
+msgid "Midnight"
+msgstr ""
+
+#: admin/gallery-screen.php:582
+msgid "Main colour"
+msgstr ""
+
+#: admin/gallery-screen.php:586
+msgid "Another colour"
+msgstr ""
+
+#: admin/gallery-screen.php:588
+msgid "Gradients"
+msgstr ""
+
+#: admin/gallery-screen.php:592
+msgid "Colour code"
+msgstr ""
+
+#: admin/gallery-screen.php:595
+msgid "For buttons, the chosen category and other accents. A hex code or a gradient."
+msgstr ""
+
+#: admin/gallery-screen.php:599
+msgid "Dark mode"
+msgstr ""
+
+#: admin/gallery-screen.php:600
+msgid "Off"
+msgstr ""
+
+#: admin/gallery-screen.php:601
+msgid "On"
+msgstr ""
+
+#: admin/gallery-screen.php:602
+msgid "Like the visitor"
+msgstr ""
+
+#: admin/gallery-screen.php:604
+msgid "Finished colour styles that go with your practice, also a dark one."
+msgstr ""
+
+#: admin/gallery-screen.php:609
+#: admin/gallery-screen.php:615
+msgid "More galleries"
+msgstr ""
+
+#: admin/gallery-screen.php:609
+msgid "Your website has one gallery. It can stand on as many pages as you like."
+msgstr ""
+
+#: admin/gallery-screen.php:610
+msgid "Examples"
+msgstr ""
+
+#: admin/gallery-screen.php:611
+msgid "Home page with a body map"
+msgstr ""
+
+#: admin/gallery-screen.php:612
+msgid "Smile page with large pairs"
+msgstr ""
+
+#: admin/gallery-screen.php:613
+msgid "A page for each doctor"
+msgstr ""
+
+#: admin/gallery-screen.php:615
+msgid "A gallery for each treatment page, each with its own look."
+msgstr ""
+
+#: admin/gallery-screen.php:620
+#: admin/gallery-screen.php:626
+msgid "Protect photos"
+msgstr ""
+
+#: admin/gallery-screen.php:621
+msgid "On the photos"
+msgstr ""
+
+#: admin/gallery-screen.php:622
+msgid "Watermark"
+msgstr ""
+
+#: admin/gallery-screen.php:623
+msgid "Cover sensitive photos"
+msgstr ""
+
+#: admin/gallery-screen.php:624
+msgid "Image protection"
+msgstr ""
+
+#: admin/gallery-screen.php:626
+msgid "Your clinic's name on the photos visitors see. Your original photos stay as they are."
+msgstr ""
+
+#: admin/gallery-screen.php:668
+msgid "The photo app shows you where to stand, so the after photo matches the before photo."
+msgstr ""
+
+#: admin/gallery-screen.php:668
+#: admin/pro-pages.php:128
+msgid "Photo app"
+msgstr ""
+
+#: admin/gallery-screen.php:678
+#: includes/shortcodes.php:236
+msgid "Close"
+msgstr ""
+
+#: admin/gallery-screen.php:681
+msgid "In the block editor"
+msgstr ""
+
+#: admin/gallery-screen.php:682
+msgid "Open the page, press the plus sign and choose “Before & After Gallery”."
+msgstr ""
+
+#: admin/gallery-screen.php:685
+msgid "With Elementor"
+msgstr ""
+
+#: admin/gallery-screen.php:686
+msgid "Drag “Before & After Gallery” onto the page."
+msgstr ""
+
+#: admin/gallery-screen.php:689
+msgid "Anywhere else"
+msgstr ""
+
+#: admin/gallery-screen.php:690
+msgid "Paste this shortcode where the gallery should be."
+msgstr ""
+
+#: admin/gallery-screen.php:692
+#: includes/embeds.php:129
+msgid "Which cases"
+msgstr ""
+
+#: admin/gallery-screen.php:696
+msgid "All cases, starting with"
+msgstr ""
+
+#: admin/gallery-screen.php:701
+msgid "Only"
+msgstr ""
+
+#: admin/gallery-screen.php:708
+#: includes/embeds.php:145
+msgid "Cases at first"
+msgstr ""
+
+#: admin/gallery-screen.php:716
+msgid "One gallery per page. The block and Elementor ask the same questions."
+msgstr ""
+
+#: admin/menu.php:80
+msgid "Dashboard"
+msgstr ""
+
+#: admin/menu.php:93
+#: admin/menu.php:101
+#: admin/menu.php:102
+#: includes/post-types.php:29
+msgid "All Cases"
+msgstr ""
+
+#: admin/metaboxes.php:20
+msgid "Before & After Image Pairs"
+msgstr ""
+
+#: admin/metaboxes.php:32
+msgid "Case Details"
+msgstr ""
+
+#: admin/metaboxes.php:43
+msgid "Gallery Shortcode"
+msgstr ""
+
+#: admin/metaboxes.php:73
+msgid "Add before and after images for this case."
+msgstr ""
+
+#: admin/metaboxes.php:74
+msgid "Under each saved photo: what screen readers say for it. It is made from the case (before or after, view, category), never from the title. Alt text you write for a photo in the Media Library is used instead."
+msgstr ""
+
+#: admin/metaboxes.php:79
+msgid "Main Before & After Images (Required)"
+msgstr ""
+
+#: admin/metaboxes.php:85
+#: admin/metaboxes.php:161
+#: admin/metaboxes.php:212
+msgid "Before Image"
+msgstr ""
+
+#: admin/metaboxes.php:94
+#: admin/metaboxes.php:167
+#: admin/metaboxes.php:215
+msgid "Upload Before Image"
+msgstr ""
+
+#: admin/metaboxes.php:101
+#: admin/metaboxes.php:173
+#: admin/metaboxes.php:221
+msgid "After Image"
+msgstr ""
+
+#: admin/metaboxes.php:110
+#: admin/metaboxes.php:179
+#: admin/metaboxes.php:224
+msgid "Upload After Image"
+msgstr ""
+
+#: admin/metaboxes.php:126
+msgid "Additional Image Pairs (Optional)"
+msgstr ""
+
+#: admin/metaboxes.php:128
+msgid "Add multiple before/after image pairs for different views or angles."
+msgstr ""
+
+#. translators: %d: number of the photo pair
+#: admin/metaboxes.php:154
+#, php-format
+msgid "Image Pair %d"
+msgstr ""
+
+#: admin/metaboxes.php:185
+#: admin/metaboxes.php:186
+#: admin/metaboxes.php:230
+#: admin/metaboxes.php:231
+msgid "View Label:"
+msgstr ""
+
+#: admin/metaboxes.php:186
+#: admin/metaboxes.php:231
+msgid "e.g. Front View"
+msgstr ""
+
+#: admin/metaboxes.php:196
+msgid "Add Additional Image Pair"
+msgstr ""
+
+#: admin/metaboxes.php:205
+msgid "Image Pair"
+msgstr ""
+
+#: admin/metaboxes.php:241
+msgid "The Pro add-on has a phone app that lines up the after photo with the before photo for you."
+msgstr ""
+
+#: admin/metaboxes.php:242
+msgid "See the photo app"
+msgstr ""
+
+#: admin/metaboxes.php:261
+msgid "These details will be used for filtering and displaying information about the case."
+msgstr ""
+
+#: admin/metaboxes.php:270
+msgid "Case details come with the Pro add-on."
+msgstr ""
+
+#: admin/metaboxes.php:279
+msgid "In the block editor or Elementor, add “Before & After Gallery” to a page. Anywhere else, use this shortcode:"
+msgstr ""
+
+#: admin/metaboxes.php:341
+msgid "A photo was not saved in this case. It belongs to a case you cannot edit, or your account may not use the Media Library. Ask an administrator to add it for you."
+msgstr ""
+
+#: admin/metaboxes.php:640
+#: admin/metaboxes.php:666
+msgid "Category Image"
+msgstr ""
+
+#: admin/metaboxes.php:644
+#: admin/metaboxes.php:675
+msgid "Upload Image"
+msgstr ""
+
+#: admin/metaboxes.php:645
+#: admin/metaboxes.php:676
+#: includes/post-types.php:249
+msgid "Remove Image"
+msgstr ""
+
+#: admin/metaboxes.php:647
+#: admin/metaboxes.php:678
+msgid "Upload an image for the category carousel. Recommended size: 120x120 pixels."
+msgstr ""
+
+#: admin/pro-pages.php:40
+#: admin/pro-pages.php:41
+msgid "Photo App (Pro)"
+msgstr ""
+
+#: admin/pro-pages.php:48
+#: admin/pro-pages.php:49
+#: admin/pro-pages.php:273
+msgid "Pro Features"
+msgstr ""
+
+#: admin/pro-pages.php:94
+msgid "See the Pro plan"
+msgstr ""
+
+#: admin/pro-pages.php:106
+msgid "Take the before photo"
+msgstr ""
+
+#: admin/pro-pages.php:107
+msgid "An outline shows where the patient should be. The app checks that the face is centred, the eyes are level and the light is good."
+msgstr ""
+
+#: admin/pro-pages.php:110
+msgid "Follow the directions for the after photo"
+msgstr ""
+
+#: admin/pro-pages.php:111
+msgid "\"Step closer\", \"Move left\", \"Turn the head slightly\". The frame turns green when the position matches the before photo, and the app can take the photo by itself."
+msgstr ""
+
+#: admin/pro-pages.php:114
+msgid "Check, then send"
+msgstr ""
+
+#: admin/pro-pages.php:115
+msgid "The two photos are lined up and cut to the same frame, ready for the slider. Send the case for review, or publish it once you confirm the patient agreed."
+msgstr ""
+
+#: admin/pro-pages.php:119
+msgid "No app store"
+msgstr ""
+
+#: admin/pro-pages.php:119
+msgid "It opens from your own website and can be added to the Home Screen of an Android phone, iPhone or iPad. Your website needs a secure (https) address."
+msgstr ""
+
+#: admin/pro-pages.php:120
+msgid "Already have the before photo?"
+msgstr ""
+
+#: admin/pro-pages.php:120
+msgid "Pick it from the phone, or use the one in the case on your website, and take only the after photo."
+msgstr ""
+
+#: admin/pro-pages.php:121
+msgid "Safe when the Wi-Fi drops"
+msgstr ""
+
+#: admin/pro-pages.php:121
+msgid "Photos you have taken wait in the app and are sent when the phone is online again."
+msgstr ""
+
+#: admin/pro-pages.php:122
+msgid "Photos stay between the phone and your website"
+msgstr ""
+
+#: admin/pro-pages.php:122
+msgid "Matching happens on the phone. Photos are not sent to an AI company and are not saved in the phone's photo gallery. The app removes its copy after your website has received it."
+msgstr ""
+
+#: admin/pro-pages.php:123
+msgid "For your staff"
+msgstr ""
+
+#: admin/pro-pages.php:123
+msgid "Connect a phone with a code. A photographer account can take photos and send them for review, but cannot publish."
+msgstr ""
+
+#: admin/pro-pages.php:124
+msgid "Only the position is matched"
+msgstr ""
+
+#: admin/pro-pages.php:124
+msgid "The app never retouches skin, colour or light. If the lighting is different, it tells you."
+msgstr ""
+
+#: admin/pro-pages.php:128
+#: admin/pro-pages.php:313
+msgid "Pro add-on"
+msgstr ""
+
+#: admin/pro-pages.php:132
+msgid "After photos that match the before photo"
+msgstr ""
+
+#: admin/pro-pages.php:133
+msgid "Your phone shows you where to stand, so the after photo has the same distance, angle and position. No more pairs that jump when a visitor moves the slider."
+msgstr ""
+
+#: admin/pro-pages.php:134
+msgid "The photo app is part of the separate Pro add-on. This page only shows what it does; everything you use in the free plugin stays as it is."
+msgstr ""
+
+#: admin/pro-pages.php:135
+msgid "Everything in Pro"
+msgstr ""
+
+#: admin/pro-pages.php:139
+#: admin/pro-pages.php:285
+msgid "The app shows the before photo's outline over the camera and says \"Step closer\"."
+msgstr ""
+
+#: admin/pro-pages.php:139
+msgid "It tells you what to change"
+msgstr ""
+
+#: admin/pro-pages.php:140
+#: admin/pro-pages.php:286
+msgid "The frame is green and the app says \"Good, hold steady\"."
+msgstr ""
+
+#: admin/pro-pages.php:140
+msgid "Green means it matches"
+msgstr ""
+
+#: admin/pro-pages.php:141
+msgid "The before and after photo in one slider, cut to the same frame."
+msgstr ""
+
+#: admin/pro-pages.php:141
+msgid "Ready for the slider"
+msgstr ""
+
+#: admin/pro-pages.php:146
+msgid "How it works"
+msgstr ""
+
+#: admin/pro-pages.php:156
+msgid "Good to know"
+msgstr ""
+
+#: admin/pro-pages.php:168
+msgid "Views: face, smile, nose, body, hair and skin close-ups. The pictures on this page show a demo photo, not a patient."
+msgstr ""
+
+#: admin/pro-pages.php:181
+msgid "Is something missing? Tell us what would help your clinic. A short form opens on our website; nothing from your site is sent."
+msgstr ""
+
+#: admin/pro-pages.php:193
+msgid "Show your cases"
+msgstr ""
+
+#: admin/pro-pages.php:195
+msgid "A wall of before photos with one switch that turns them all to after photos."
+msgstr ""
+
+#: admin/pro-pages.php:197
+msgid "Several galleries, each with its own name and design"
+msgstr ""
+
+#: admin/pro-pages.php:198
+msgid "More layouts: photo wall, collage grid, open rows, scroll story and more"
+msgstr ""
+
+#: admin/pro-pages.php:199
+msgid "Case windows: cinema, comparison desk, case story"
+msgstr ""
+
+#: admin/pro-pages.php:200
+msgid "Progress timeline with your own dated photos"
+msgstr ""
+
+#: admin/pro-pages.php:201
+msgid "Several photo pairs per case, and markers that point out what changed"
+msgstr ""
+
+#: admin/pro-pages.php:206
+msgid "Help visitors find the right case"
+msgstr ""
+
+#: admin/pro-pages.php:208
+msgid "A face map: the forehead is chosen and three matching cases are shown."
+msgstr ""
+
+#: admin/pro-pages.php:210
+msgid "A large body map: choose the face, body or smile and see its cases"
+msgstr ""
+
+#: admin/pro-pages.php:211
+msgid "Filters for age, gender, treatment, doctor or your own fields"
+msgstr ""
+
+#: admin/pro-pages.php:212
+msgid "\"Someone like you\": the closest results come first"
+msgstr ""
+
+#: admin/pro-pages.php:213
+msgid "Search, sorting, subcategories and links to a single case"
+msgstr ""
+
+#: admin/pro-pages.php:218
+msgid "Protect patients' photos"
+msgstr ""
+
+#: admin/pro-pages.php:220
+msgid "Blurred photos with the label \"Sensitive photo, Show\"."
+msgstr ""
+
+#: admin/pro-pages.php:222
+msgid "Your watermark on the photos visitors see; the originals are not changed"
+msgstr ""
+
+#: admin/pro-pages.php:223
+msgid "Sensitive photos stay covered until the visitor chooses to see them"
+msgstr ""
+
+#: admin/pro-pages.php:224
+msgid "Image protection against easy copying"
+msgstr ""
+
+#: admin/pro-pages.php:229
+msgid "Save time"
+msgstr ""
+
+#: admin/pro-pages.php:231
+msgid "A gallery with one of the ready-made designs."
+msgstr ""
+
+#: admin/pro-pages.php:233
+msgid "Setup guide, thirteen ready-made looks and a preview with your own cases"
+msgstr ""
+
+#: admin/pro-pages.php:234
+msgid "A checklist that shows what a case still needs before you publish it"
+msgstr ""
+
+#: admin/pro-pages.php:235
+msgid "Line up photos you already have, and make short before-and-after videos"
+msgstr ""
+
+#: admin/pro-pages.php:242
+msgid "Cases and categories"
+msgstr ""
+
+#: admin/pro-pages.php:242
+msgid "Up to 12 cases, 4 categories"
+msgstr ""
+
+#: admin/pro-pages.php:242
+msgid "No limit"
+msgstr ""
+
+#: admin/pro-pages.php:243
+msgid "Before and after slider, side by side and hover cards"
+msgstr ""
+
+#: admin/pro-pages.php:244
+msgid "Doctors, photo cropping, brand colour"
+msgstr ""
+
+#: admin/pro-pages.php:245
+msgid "Phone app for matching photos"
+msgstr ""
+
+#: admin/pro-pages.php:246
+msgid "Several galleries, each with its own design"
+msgstr ""
+
+#: admin/pro-pages.php:247
+msgid "More layouts, category styles and case windows"
+msgstr ""
+
+#: admin/pro-pages.php:248
+msgid "Several photo pairs and a progress timeline"
+msgstr ""
+
+#: admin/pro-pages.php:249
+msgid "Live map, filters, search and links to a case"
+msgstr ""
+
+#: admin/pro-pages.php:250
+msgid "Watermarks and covered sensitive photos"
+msgstr ""
+
+#: admin/pro-pages.php:251
+msgid "Booking button in the case window"
+msgstr ""
+
+#: admin/pro-pages.php:256
+msgid "Anonymous reviewer"
+msgstr ""
+
+#: admin/pro-pages.php:265
+msgid "Included"
+msgstr ""
+
+#: admin/pro-pages.php:265
+msgid "Not included"
+msgstr ""
+
+#: admin/pro-pages.php:274
+msgid "Pro is a separate add-on for this plugin. Your cases, photos and settings stay where they are, and the free plugin keeps working without it."
+msgstr ""
+
+#: admin/pro-pages.php:275
+msgid "Try the live demos"
+msgstr ""
+
+#: admin/pro-pages.php:279
+msgid "New: the photo app"
+msgstr ""
+
+#: admin/pro-pages.php:280
+msgid "Take the after photo with your phone. The app guides you to the same distance, angle and position as the before photo, so the pair lines up in the slider."
+msgstr ""
+
+#: admin/pro-pages.php:281
+msgid "See how the photo app works"
+msgstr ""
+
+#: admin/pro-pages.php:307
+msgid "Free and Pro"
+msgstr ""
+
+#: admin/pro-pages.php:311
+msgid "Feature"
+msgstr ""
+
+#: admin/pro-pages.php:312
+msgid "Free"
+msgstr ""
+
+#: admin/pro-pages.php:327
+msgid "What users say about the free plugin"
+msgstr ""
+
+#. translators: %s: reviewer's WordPress.org username
+#: admin/pro-pages.php:334
+#, php-format
+msgid "%s on WordPress.org"
+msgstr ""
+
+#: admin/settings.php:22
+msgid "Use the shortcode [medbeafgallery] to display your gallery on any page."
+msgstr ""
+
+#: includes/admin-functions.php:104
+msgid "Are you sure you want to delete this item? This cannot be undone."
+msgstr ""
+
+#: includes/admin-functions.php:105
+msgid "Please add at least one before-after image pair."
+msgstr ""
+
+#: includes/admin-functions.php:106
+msgid "Uploading..."
+msgstr ""
+
+#: includes/admin-functions.php:107
+msgid "Error uploading image."
+msgstr ""
+
+#: includes/admin-functions.php:138
+msgid "pair"
+msgid_plural "pairs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin-functions.php:140
+msgid "pairs"
+msgstr ""
+
+#. translators: %s: original image title
+#: includes/ajax-handlers.php:118
+#, php-format
+msgid "Cropped: %s"
+msgstr ""
+
+#: includes/case-photo-deletion.php:418
+msgid "Content"
+msgstr ""
+
+#. translators: %s: kind of content (Page, Post, Case)
+#: includes/case-photo-deletion.php:422
+#, php-format
+msgid "%s (someone else’s, not published)"
+msgstr ""
+
+#. translators: 1: kind of content (Page, Post, Case), 2: its title
+#. translators: 1: kind of group (Category, Doctor), 2: its name
+#: includes/case-photo-deletion.php:426
+#: includes/case-photo-deletion.php:435
+#, php-format
+msgid "%1$s “%2$s”"
+msgstr ""
+
+#: includes/case-photo-deletion.php:438
+msgid "A widget"
+msgstr ""
+
+#: includes/case-photo-deletion.php:440
+msgid "The theme’s settings"
+msgstr ""
+
+#: includes/case-photo-deletion.php:442
+msgid "The site’s logo, icon, watermark or “All” picture"
+msgstr ""
+
+#: includes/case-photo-deletion.php:444
+msgid "Another plugin or theme"
+msgstr ""
+
+#: includes/case-photo-deletion.php:646
+msgid "Deleting cases here permanently also deletes their photos that nothing else uses (no other case, category, doctor, page or post)."
+msgstr ""
+
+#: includes/case-photo-deletion.php:647
+msgid "Deleting cases here permanently keeps their photos in the Media Library."
+msgstr ""
+
+#: includes/case-photo-deletion.php:649
+msgid "Change this in the gallery settings"
+msgstr ""
+
+#: includes/doctors.php:167
+msgid "Choose a photo"
+msgstr ""
+
+#: includes/doctors.php:186
+msgid "Remove photo"
+msgstr ""
+
+#: includes/doctors.php:346
+msgid "No doctors yet."
+msgstr ""
+
+#: includes/doctors.php:346
+msgid "Add a doctor"
+msgstr ""
+
+#: includes/doctors.php:351
+msgid "Doctor who treated this case"
+msgstr ""
+
+#: includes/doctors.php:353
+msgid "— None —"
+msgstr ""
+
+#: includes/doctors.php:358
+msgid "Shown as a doctor card with this case."
+msgstr ""
+
+#: includes/doctors.php:358
+msgid "Manage doctors"
+msgstr ""
+
+#: includes/elementor.php:71
+msgid "Before & After Carousel"
+msgstr ""
+
+#: includes/elementor.php:89
+msgid "Before & After Case"
+msgstr ""
+
+#: includes/elementor/class-gallery-widget.php:22
+msgid "Before & After Gallery"
+msgstr ""
+
+#: includes/elementor/class-gallery-widget.php:101
+#: assets/js/blocks-editor.js:319
+msgid "Edit this gallery"
+msgstr ""
+
+#: includes/elementor/class-gallery-widget.php:117
+#: assets/js/blocks-editor.js:333
+msgid "Preview of the gallery"
+msgstr ""
+
+#. translators: %s: the value from the gallery settings, e.g. "Side by side"
+#: includes/embeds.php:67
+#, php-format
+msgid "%s (as in the gallery settings)"
+msgstr ""
+
+#: includes/embeds.php:137
+msgid "Show"
+msgstr ""
+
+#: includes/embeds.php:140
+msgid "Only this category"
+msgstr ""
+
+#: includes/embeds.php:141
+msgid "All, starting with this category"
+msgstr ""
+
+#: includes/embeds.php:151
+msgid "Visitors load more with a button."
+msgstr ""
+
+#: includes/embeds.php:424
+#: includes/settings-preview.php:55
+msgid "This preview can no longer be shown. Save your work and reload the page."
+msgstr ""
+
+#: includes/embeds.php:457
+msgid "No published cases yet. They appear here once you publish the first one."
+msgstr ""
+
+#: includes/photo-captions.php:89
+#: includes/photo-captions.php:118
+msgid "Progress photo"
+msgstr ""
+
+#: includes/photo-captions.php:116
+msgid "Before photo"
+msgstr ""
+
+#: includes/photo-captions.php:117
+msgid "After photo"
+msgstr ""
+
+#. translators: 1: time since treatment, e.g. "6 months", 2: treatment, e.g. "Rhinoplasty"
+#: includes/photo-captions.php:125
+#, php-format
+msgid "%1$s after %2$s"
+msgstr ""
+
+#. translators: %s: time since treatment, e.g. "6 months"
+#: includes/photo-captions.php:128
+#, php-format
+msgid "%s after treatment"
+msgstr ""
+
+#: includes/photo-captions.php:193
+msgid "(your alt text from the Media Library)"
+msgstr ""
+
+#: includes/photo-captions.php:195
+msgid "Read aloud as:"
+msgstr ""
+
+#: includes/photo-privacy.php:213
+msgid "Invalid post ID."
+msgstr ""
+
+#. translators: 1: user name, 2: number of photos.
+#: includes/photo-privacy.php:478
+#, php-format
+msgid "%1$s uploaded %2$s photo that the before and after gallery uses. It is kept, also with “Delete all content”, and given to you."
+msgid_plural "%1$s uploaded %2$s photos that the before and after gallery uses. They are kept, also with “Delete all content”, and given to you."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/post-types.php:20
+msgctxt "post type general name"
+msgid "Before After Cases"
+msgstr ""
+
+#: includes/post-types.php:21
+msgctxt "post type singular name"
+msgid "Case"
+msgstr ""
+
+#: includes/post-types.php:22
+msgctxt "admin menu"
+msgid "Before After Cases"
+msgstr ""
+
+#: includes/post-types.php:23
+msgctxt "add new on admin bar"
+msgid "Case"
+msgstr ""
+
+#: includes/post-types.php:24
+msgctxt "case"
+msgid "Add New"
+msgstr ""
+
+#: includes/post-types.php:26
+msgid "New Case"
+msgstr ""
+
+#: includes/post-types.php:27
+msgid "Edit Case"
+msgstr ""
+
+#: includes/post-types.php:28
+msgid "View Case"
+msgstr ""
+
+#: includes/post-types.php:30
+msgid "Search Cases"
+msgstr ""
+
+#: includes/post-types.php:31
+msgid "Parent Cases:"
+msgstr ""
+
+#: includes/post-types.php:32
+msgid "No cases found."
+msgstr ""
+
+#: includes/post-types.php:33
+msgid "No cases found in Trash."
+msgstr ""
+
+#: includes/post-types.php:58
+msgctxt "taxonomy general name"
+msgid "Case Categories"
+msgstr ""
+
+#: includes/post-types.php:59
+msgctxt "taxonomy singular name"
+msgid "Case Category"
+msgstr ""
+
+#: includes/post-types.php:60
+msgid "Search Case Categories"
+msgstr ""
+
+#: includes/post-types.php:61
+msgid "Popular Case Categories"
+msgstr ""
+
+#: includes/post-types.php:62
+msgid "All Case Categories"
+msgstr ""
+
+#: includes/post-types.php:63
+msgid "Parent Case Category"
+msgstr ""
+
+#: includes/post-types.php:64
+msgid "Parent Case Category:"
+msgstr ""
+
+#: includes/post-types.php:65
+msgid "Edit Case Category"
+msgstr ""
+
+#: includes/post-types.php:66
+msgid "Update Case Category"
+msgstr ""
+
+#: includes/post-types.php:67
+msgid "Add New Case Category"
+msgstr ""
+
+#: includes/post-types.php:68
+msgid "New Case Category Name"
+msgstr ""
+
+#: includes/post-types.php:69
+msgid "Separate case categories with commas"
+msgstr ""
+
+#: includes/post-types.php:70
+msgid "Add or remove case categories"
+msgstr ""
+
+#: includes/post-types.php:71
+msgid "Choose from the most used case categories"
+msgstr ""
+
+#: includes/post-types.php:72
+msgid "No case categories found."
+msgstr ""
+
+#: includes/post-types.php:73
+msgid "Case Categories"
+msgstr ""
+
+#: includes/post-types.php:93
+msgctxt "taxonomy general name"
+msgid "Doctors"
+msgstr ""
+
+#: includes/post-types.php:94
+msgctxt "taxonomy singular name"
+msgid "Doctor"
+msgstr ""
+
+#: includes/post-types.php:95
+msgid "Search Doctors"
+msgstr ""
+
+#: includes/post-types.php:96
+msgid "All Doctors"
+msgstr ""
+
+#: includes/post-types.php:97
+msgid "Edit Doctor"
+msgstr ""
+
+#: includes/post-types.php:98
+msgid "Update Doctor"
+msgstr ""
+
+#: includes/post-types.php:99
+msgid "Add New Doctor"
+msgstr ""
+
+#: includes/post-types.php:100
+msgid "Doctor Name"
+msgstr ""
+
+#: includes/post-types.php:101
+msgid "No doctors found."
+msgstr ""
+
+#: includes/post-types.php:102
+msgid "&larr; Back to Doctors"
+msgstr ""
+
+#: includes/post-types.php:105
+msgid "Doctors or other providers shown with their cases."
+msgstr ""
+
+#: includes/post-types.php:144
+msgid "Default category that shows all cases"
+msgstr ""
+
+#: includes/post-types.php:180
+msgid "You cannot delete the \"All\" category as it is a system category."
+msgstr ""
+
+#: includes/post-types.php:181
+msgid "Error: Cannot Delete"
+msgstr ""
+
+#: includes/post-types.php:193
+msgid "Default"
+msgstr ""
+
+#: includes/post-types.php:231
+msgid "All Categories Image"
+msgstr ""
+
+#: includes/post-types.php:234
+msgid "Select an image to represent the \"All\" categories option in the frontend."
+msgstr ""
+
+#: includes/post-types.php:246
+msgid "Select Image"
+msgstr ""
+
+#: includes/pro-compat.php:94
+msgid "Medical Before After Gallery:"
+msgstr ""
+
+#. translators: %1$s: installed Pro add-on version, %2$s: this free plugin's version, %3$s: Pro version it was built for
+#: includes/pro-compat.php:98
+#, php-format
+msgid "The Pro add-on is at version %1$s, but this version of the plugin (%2$s) is built for Pro %3$s or newer. Your galleries keep working; update the Pro add-on to get the fixes that need both plugins."
+msgstr ""
+
+#: includes/pro-compat.php:106
+msgid "Go to Plugins"
+msgstr ""
+
+#. translators: %s: shortcode tag, e.g. mba_case
+#: includes/pro-compat.php:173
+#, php-format
+msgid "[%s] is a Medical Before After Gallery Pro embed. Visitors see nothing here while the Pro add-on is inactive, unlicensed or waiting for an update; only people who can edit this page see this note."
+msgstr ""
+
+#: includes/rest/all-category-endpoints.php:45
+msgid "No image ID provided"
+msgstr ""
+
+#: includes/rest/all-category-endpoints.php:54
+msgid "Invalid attachment ID"
+msgstr ""
+
+#: includes/rest/all-category-endpoints.php:77
+msgid "Image removed successfully"
+msgstr ""
+
+#: includes/settings-preview.php:96
+msgid "Example: calmer skin"
+msgstr ""
+
+#: includes/settings-preview.php:97
+msgid "Example: a brighter smile"
+msgstr ""
+
+#: includes/settings-preview.php:98
+msgid "Example: body contouring"
+msgstr ""
+
+#: includes/settings-preview.php:99
+msgid "Example: veneers"
+msgstr ""
+
+#: includes/settings-preview.php:100
+msgid "Example: skin renewal"
+msgstr ""
+
+#: includes/settings-preview.php:101
+msgid "Example: a firmer waist"
+msgstr ""
+
+#: includes/shortcodes.php:91
+msgid "Treated by"
+msgstr ""
+
+#: includes/shortcodes.php:155
+msgid "Clear All"
+msgstr ""
+
+#: includes/shortcodes.php:196
+msgid "Loading gallery…"
+msgstr ""
+
+#: includes/shortcodes.php:202
+msgid "No results found. Please try different filter criteria."
+msgstr ""
+
+#: includes/shortcodes.php:208
+msgid "Load More"
+msgstr ""
+
+#: includes/shortcodes.php:219
+msgid "Case Study Title"
+msgstr ""
+
+#: includes/shortcodes.php:222
+msgid "Image comparison view"
+msgstr ""
+
+#: includes/shortcodes.php:223
+msgid "Slider view"
+msgstr ""
+
+#: includes/shortcodes.php:226
+msgid "Before view"
+msgstr ""
+
+#: includes/shortcodes.php:229
+msgid "After view"
+msgstr ""
+
+#: includes/shortcodes.php:234
+msgid "Main View"
+msgstr ""
+
+#: includes/shortcodes.php:242
+msgid "Image pairs"
+msgstr ""
+
+#: includes/shortcodes.php:243
+msgid "Previous image pair"
+msgstr ""
+
+#: includes/shortcodes.php:251
+msgid "Next image pair"
+msgstr ""
+
+#: includes/shortcodes.php:275
+msgid "Case information"
+msgstr ""
+
+#: includes/shortcodes.php:289
+msgid "Gender"
+msgstr ""
+
+#: includes/shortcodes.php:293
+msgid "Age"
+msgstr ""
+
+#: includes/shortcodes.php:297
+msgid "Recovery"
+msgstr ""
+
+#: includes/shortcodes.php:301
+msgid "Duration"
+msgstr ""
+
+#: includes/shortcodes.php:305
+msgid "Results"
+msgstr ""
+
+#: includes/shortcodes.php:309
+msgid "Procedure"
+msgstr ""
+
+#: includes/shortcodes.php:316
+msgid "Share:"
+msgstr ""
+
+#: includes/shortcodes.php:317
+msgid "Share on Facebook"
+msgstr ""
+
+#: includes/shortcodes.php:320
+msgid "Share on Twitter"
+msgstr ""
+
+#: includes/shortcodes.php:323
+msgid "Share via Email"
+msgstr ""
+
+#: includes/shortcodes.php:341
+msgid "Previous case"
+msgstr ""
+
+#: includes/shortcodes.php:350
+msgid "Case"
+msgstr ""
+
+#: includes/shortcodes.php:353
+msgid "of"
+msgstr ""
+
+#: includes/shortcodes.php:358
+msgid "Next case"
+msgstr ""
+
+#: includes/shortcodes.php:430
+msgid "Only one gallery can be shown on a page, so visitors do not see this second gallery."
+msgstr ""
+
+#: includes/shortcodes.php:432
+msgid "To show more cases here, use a category carousel or a single case instead."
+msgstr ""
+
+#: includes/shortcodes.php:557
+msgid "Browse by category"
+msgstr ""
+
+#: includes/shortcodes.php:573
+msgid "Scroll categories left"
+msgstr ""
+
+#: includes/shortcodes.php:576
+msgid "Scroll categories right"
+msgstr ""
+
+#. translators: %s: category name
+#: includes/shortcodes.php:672
+#, php-format
+msgid "Show %s"
+msgstr ""
+
+#. translators: %d: maximum number of cases allowed
+#: includes/utilities.php:45
+#, php-format
+msgid "You have reached the maximum limit of %d cases. Please upgrade to the Pro version to add unlimited cases."
+msgstr ""
+
+#. translators: %1$d: current number of cases, %2$d: maximum number of cases allowed
+#: includes/utilities.php:52
+#, php-format
+msgid "Cases: %1$d/%2$d"
+msgstr ""
+
+#. translators: %d: maximum number of categories allowed
+#: includes/utilities.php:114
+#, php-format
+msgid "You have reached the maximum limit of %d categories. Please upgrade to the Pro version to add unlimited categories."
+msgstr ""
+
+#. translators: %1$d: current number of categories, %2$d: maximum number of categories allowed
+#: includes/utilities.php:121
+#, php-format
+msgid "Categories: %1$d/%2$d"
+msgstr ""
+
+#: includes/utilities.php:330
+msgid "Carousel — image cards in one row that scrolls sideways"
+msgstr ""
+
+#: includes/utilities.php:331
+msgid "Grid — every category visible as image cards"
+msgstr ""
+
+#: includes/utilities.php:332
+msgid "Buttons — compact text buttons that wrap onto several lines"
+msgstr ""
+
+#: includes/utilities.php:333
+msgid "Drop-down menu — one compact list, good for many categories"
+msgstr ""
+
+#: includes/utilities.php:627
+msgid "Both ImageMagick and GD libraries are available."
+msgstr ""
+
+#: includes/utilities.php:629
+msgid "ImageMagick library is available."
+msgstr ""
+
+#: includes/utilities.php:631
+msgid "GD library is available."
+msgstr ""
+
+#: includes/utilities.php:633
+msgid "Warning: Neither ImageMagick nor GD libraries are available."
+msgstr ""
+
+#. translators: %1$s: required PHP version, %2$s: current PHP version
+#: medical-before-after-gallery.php:46
+#, php-format
+msgid "Medical Before After Gallery requires PHP version %1$s or higher. You are running version %2$s."
+msgstr ""
+
+#. translators: %1$s: required WordPress version, %2$s: current WordPress version
+#: medical-before-after-gallery.php:56
+#, php-format
+msgid "Medical Before After Gallery requires WordPress version %1$s or higher. You are running version %2$s."
+msgstr ""
+
+#: medical-before-after-gallery.php:66
 msgid "Medical Before After Gallery cannot be activated:"
 msgstr ""
 
-#: medical-before-after-gallery.php:118
-msgid "Security check failed"
-msgstr ""
-
-#: medical-before-after-gallery.php:118
-msgid "Security Error"
-msgstr ""
-
-#: medical-before-after-gallery.php:135
-msgid "Medical Before After Gallery Error: %s"
-msgstr ""
-
-#: medical-before-after-gallery.php:137
-msgid "Gallery temporarily unavailable. Please try again later."
-msgstr ""
-
-#: includes/shortcodes.php:25
+#: medical-before-after-gallery.php:328
 msgid "Loading..."
 msgstr ""
 
-#: includes/shortcodes.php:26
+#: medical-before-after-gallery.php:329
 msgid "An error occurred. Please try again."
 msgstr ""
 
-#: includes/shortcodes.php:27
+#: medical-before-after-gallery.php:330
 msgid "No results found."
+msgstr ""
+
+#. translators: %s: error message
+#: medical-before-after-gallery.php:367
+#, php-format
+msgid "Medical Before After Gallery Error: %s"
+msgstr ""
+
+#: medical-before-after-gallery.php:369
+msgid "Gallery temporarily unavailable. Please try again later."
+msgstr ""
+
+#: medical-before-after-gallery.php:441
+msgid "Medical Before After Gallery Warning:"
+msgstr ""
+
+#: medical-before-after-gallery.php:442
+msgid "Your server configuration may limit some functionality. Please contact your hosting provider if you experience issues."
+msgstr ""
+
+#: medical-before-after-gallery.php:486
+msgid "Medical Before After Gallery Health Check"
+msgstr ""
+
+#: medical-before-after-gallery.php:489
+msgid "⚠️ PHP version should be 7.4 or higher for optimal performance"
+msgstr ""
+
+#: medical-before-after-gallery.php:492
+msgid "⚠️ WordPress version should be 5.0 or higher"
+msgstr ""
+
+#: medical-before-after-gallery.php:495
+msgid "⚠️ No image processing library detected."
+msgstr ""
+
+#: medical-before-after-gallery.php:498
+msgid "⚠️ Memory limit may be too low for processing large images"
+msgstr ""
+
+#: medical-before-after-gallery.php:501
+msgid "⚠️ Upload directory is not writable"
+msgstr ""
+
+#. translators: %d: maximum number of categories allowed
+#: medical-before-after-gallery.php:680
+#, php-format
+msgid "You have reached the maximum limit of %d categories in the free version. Please upgrade to the Pro version to add unlimited categories."
+msgstr ""
+
+#. translators: %1$d: maximum cases, %2$s: upgrade link
+#: medical-before-after-gallery.php:714
+#, php-format
+msgid "You have reached the maximum limit of %1$d cases in the free version. %2$s to add unlimited cases."
+msgstr ""
+
+#. translators: %1$d: current cases, %2$d: maximum cases, %3$s: upgrade link
+#: medical-before-after-gallery.php:739
+#, php-format
+msgid "You are using %1$d of %2$d cases allowed in the free version. %3$s for unlimited cases, watermarking, advanced filters, and more."
+msgstr ""
+
+#. translators: %1$d: current cases, %2$d: maximum cases, %3$s: upgrade link
+#: medical-before-after-gallery.php:757
+#, php-format
+msgid "You are using %1$d of %2$d cases allowed in the free version. %3$s for unlimited cases and more features."
+msgstr ""
+
+#. translators: %1$d: current categories, %2$d: maximum categories, %3$s: upgrade link
+#: medical-before-after-gallery.php:784
+#, php-format
+msgid "You are using %1$d of %2$d categories allowed in the free version. %3$s for unlimited categories and more features."
+msgstr ""
+
+#. translators: %1$d: current categories, %2$d: maximum categories, %3$s: upgrade link
+#: medical-before-after-gallery.php:801
+#, php-format
+msgid "You are using %1$d of %2$d categories allowed in the free version. %3$s for unlimited categories."
+msgstr ""
+
+#. translators: %1$d: current cases, %2$d: max cases
+#. translators: 1: number of cases, 2: highest number of cases in the free version
+#: medical-before-after-gallery.php:895
+#: medical-before-after-gallery.php:903
+#, php-format
+msgid "Add New Case (%1$d/%2$d)"
+msgstr ""
+
+#: assets/js/blocks-editor.js:100
+msgid "Loading the preview…"
+msgstr ""
+
+#. translators: %s: a stored value, e.g. the name of a deleted category
+#: assets/js/blocks-editor.js:124
+#, js-format
+msgid "%s (not available now)"
+msgstr ""
+
+#: assets/js/blocks-editor.js:252
+msgid "All, starting with one category"
+msgstr ""
+
+#: assets/js/blocks-editor.js:253
+msgid "Only one category"
+msgstr ""
+
+#: includes/blocks/gallery/block.json
+msgctxt "block title"
+msgid "Before & After Gallery"
+msgstr ""
+
+#: includes/blocks/gallery/block.json
+msgctxt "block description"
+msgid "Your before and after cases, with your categories above them."
+msgstr ""
+
+#: includes/blocks/gallery/block.json
+msgctxt "block keyword"
+msgid "mba"
+msgstr ""
+
+#: includes/blocks/gallery/block.json
+msgctxt "block keyword"
+msgid "medical"
+msgstr ""
+
+#: includes/blocks/gallery/block.json
+msgctxt "block keyword"
+msgid "cases"
+msgstr ""
+
+#: includes/blocks/gallery/block.json
+msgctxt "block keyword"
+msgid "photos"
+msgstr ""
+
+#: includes/blocks/gallery/block.json
+msgctxt "block keyword"
+msgid "comparison"
 msgstr ""

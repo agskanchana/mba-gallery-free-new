@@ -45,6 +45,12 @@ function medbeafgallery_admin_page() {
         }
     }
 
+    // Without a Pro add-on: the settings beside the live gallery (admin/gallery-screen.php).
+    if (function_exists('medbeafgallery_gallery_screen') && medbeafgallery_gallery_screen_in_use()) {
+        medbeafgallery_gallery_screen($stats);
+        return;
+    }
+
     // Get current settings
     $settings = get_option('medbeafgallery_settings', array(
         'cropping_enabled' => false,
@@ -56,28 +62,7 @@ function medbeafgallery_admin_page() {
     ));
     ?>
     <div class="wrap medbeafgallery-admin-wrap">
-        <h1><?php esc_html_e('Medical Before After Gallery Dashboard', 'medical-before-after-gallery'); ?></h1>
-
-        <?php if ( ! apply_filters( 'medbeafgallery_has_valid_pro_license', false ) ) : ?>
-        <!-- Small CTA Banner -->
-        <div class="medbeafgallery-header-cta">
-            <div class="header-cta-content">
-                <div class="header-cta-icon">
-                    <span class="dashicons dashicons-star-filled"></span>
-                </div>
-                <div class="header-cta-text">
-                    <strong><?php esc_html_e('Upgrade to the Pro Add-on', 'medical-before-after-gallery'); ?></strong>
-                    <span><?php esc_html_e('One-time payment • Lifetime access • Unlimited cases', 'medical-before-after-gallery'); ?></span>
-                </div>
-                <div class="header-cta-button">
-                    <a href="https://medicalbeforeaftergallery.com/" target="_blank" class="button button-primary">
-                        <span class="dashicons dashicons-cart"></span>
-                        <?php esc_html_e('Get the Pro Add-on', 'medical-before-after-gallery'); ?>
-                    </a>
-                </div>
-            </div>
-        </div>
-        <?php endif; ?>
+        <h1 class="medbeafgallery-screen-title"><?php echo medbeafgallery_logo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped there. ?><?php esc_html_e('MBA Gallery', 'medical-before-after-gallery'); ?></h1>
 
         <div class="medbeafgallery-admin-header">
             <div class="medbeafgallery-admin-header-info">
@@ -91,10 +76,12 @@ function medbeafgallery_admin_page() {
                 <a href="<?php echo esc_url(medbeafgallery_categories_admin_url()); ?>" class="button">
                     <?php esc_html_e('Manage Categories', 'medical-before-after-gallery'); ?>
                 </a>
+                <?php if (!apply_filters('medbeafgallery_has_valid_pro_license', false)) : ?>
                 <a href="https://buymeacoffee.com/wpplugindev" target="_blank" class="button medbeafgallery-coffee-button">
                     <span class="dashicons dashicons-heart"></span>
                     <?php esc_html_e('Love this plugin? Support us!', 'medical-before-after-gallery'); ?>
                 </a>
+                <?php endif; ?>
             </div>
         </div>
 
@@ -162,6 +149,12 @@ function medbeafgallery_process_settings() {
 
         // Destructive-uninstall opt-in. Stays false unless the owner ticks it.
         $settings['delete_data_on_uninstall'] = isset($_POST['delete_data_on_uninstall']);
+
+        // Photos of deleted cases (1.6.0). Saved only when the form has the field,
+        // so a form without it never switches it off.
+        if (isset($_POST['medbeafgallery_photo_delete_field'])) {
+            $settings['delete_photos_with_case'] = isset($_POST['delete_photos_with_case']);
+        }
 
         // The consultation-button settings were removed (free never rendered the
         // button and had no field for its link); drop values older versions saved.
@@ -244,14 +237,14 @@ function medbeafgallery_display_settings_form_main($settings) {
                     </td>
                 </tr>
                 <tr class="medbeafgallery-crop-size-row">
-                    <th scope="row"><?php esc_html_e('Crop Width', 'medical-before-after-gallery'); ?></th>
+                    <th scope="row"><label for="cropping_width"><?php esc_html_e('Crop Width', 'medical-before-after-gallery'); ?></label></th>
                     <td>
                         <input type="number" name="cropping_width" id="cropping_width" min="1" max="4000" step="1" value="<?php echo esc_attr($settings['cropping_width']); ?>" class="small-text"> px
                         <p class="description"><?php esc_html_e('Output width for cropped images in pixels.', 'medical-before-after-gallery'); ?></p>
                     </td>
                 </tr>
                 <tr class="medbeafgallery-crop-size-row">
-                    <th scope="row"><?php esc_html_e('Crop Height', 'medical-before-after-gallery'); ?></th>
+                    <th scope="row"><label for="cropping_height"><?php esc_html_e('Crop Height', 'medical-before-after-gallery'); ?></label></th>
                     <td>
                         <input type="number" name="cropping_height" id="cropping_height" min="1" max="4000" step="1" value="<?php echo esc_attr($settings['cropping_height']); ?>" class="small-text"> px
                         <p class="description"><?php esc_html_e('Output height for cropped images in pixels.', 'medical-before-after-gallery'); ?></p>
@@ -374,16 +367,31 @@ function medbeafgallery_display_settings_form_main($settings) {
 
             <h3><?php esc_html_e('Data &amp; Uninstall', 'medical-before-after-gallery'); ?></h3>
             <table class="form-table">
+                <tr id="medbeafgallery-delete-photos-setting">
+                    <th scope="row"><?php esc_html_e('Deleted Cases', 'medical-before-after-gallery'); ?></th>
+                    <td>
+                        <input type="hidden" name="medbeafgallery_photo_delete_field" value="1">
+                        <label for="delete_photos_with_case">
+                            <input type="checkbox" name="delete_photos_with_case" id="delete_photos_with_case" value="1" <?php checked(!array_key_exists('delete_photos_with_case', (array) $settings) || !empty($settings['delete_photos_with_case'])); ?>>
+                            <?php esc_html_e('When a case is deleted permanently, also delete its photos', 'medical-before-after-gallery'); ?>
+                        </label>
+                        <p class="description">
+                            <?php esc_html_e('Only photos nothing else uses: never a photo another case, a category, a doctor, a page or a post still shows. When the plugin cannot tell, it keeps the photo.', 'medical-before-after-gallery'); ?>
+                            <?php esc_html_e('The Cases screen asks each time you delete a case permanently, ticked as set here. Everywhere WordPress does not ask (the classic case list, Empty Trash, and the automatic emptying of the trash) this setting decides.', 'medical-before-after-gallery'); ?>
+                        </p>
+                    </td>
+                </tr>
                 <tr>
                     <th scope="row"><?php esc_html_e('On Uninstall', 'medical-before-after-gallery'); ?></th>
                     <td>
                         <label for="delete_data_on_uninstall">
                             <input type="checkbox" name="delete_data_on_uninstall" id="delete_data_on_uninstall" value="1" <?php checked(!empty($settings['delete_data_on_uninstall'])); ?>>
-                            <?php esc_html_e('Also delete all cases, categories and their images when this plugin is deleted', 'medical-before-after-gallery'); ?>
+                            <?php esc_html_e('Also delete all cases, categories and doctors when this plugin is deleted', 'medical-before-after-gallery'); ?>
                         </label>
                         <p class="description">
                             <strong><?php esc_html_e('Leave this off unless you are sure.', 'medical-before-after-gallery'); ?></strong>
                             <?php esc_html_e('When off, deleting the plugin removes only its settings — every case and category is left untouched, so reinstalling restores your gallery. When on, deleting the plugin permanently erases your entire case library. This cannot be undone.', 'medical-before-after-gallery'); ?>
+                            <?php esc_html_e('Deleting the plugin never deletes photos: they stay in your Media Library; delete them there if they should go too.', 'medical-before-after-gallery'); ?>
                         </p>
                     </td>
                 </tr>
@@ -432,25 +440,25 @@ function medbeafgallery_dashboard_diagnostic() {
  */
 function medbeafgallery_display_pro_overview() {
     $features = array(
+        array('dashicons-smartphone', __('Phone app that lines up the after photo with the before photo', 'medical-before-after-gallery')),
         array('dashicons-images-alt2', __('Unlimited cases and categories', 'medical-before-after-gallery')),
         array('dashicons-filter', __('Case filters, search, sort and doctor filter', 'medical-before-after-gallery')),
         array('dashicons-welcome-view-site', __('Masonry layout and five case-window styles', 'medical-before-after-gallery')),
         array('dashicons-chart-line', __('Progress timeline with dated photos', 'medical-before-after-gallery')),
         array('dashicons-location', __('"Find by area" body map and "Help me choose"', 'medical-before-after-gallery')),
-        array('dashicons-camera', __('Ghost camera, photo line-up tool and transformation reels', 'medical-before-after-gallery')),
+        array('dashicons-camera', __('Line up photos you already have, and make before-and-after videos', 'medical-before-after-gallery')),
         array('dashicons-art', __('Watermarks that never touch your originals', 'medical-before-after-gallery')),
-        array('dashicons-screenoptions', __('Eight category styles, with icons you choose', 'medical-before-after-gallery')),
     );
     ?>
     <div class="medbeafgallery-admin-box medbeafgallery-pro-overview">
         <div class="medbeafgallery-pro-overview-head">
             <div>
                 <h2><?php esc_html_e('Do more with the Pro add-on', 'medical-before-after-gallery'); ?></h2>
-                <p><?php esc_html_e('One-time payment, lifetime updates. Your cases and settings carry over.', 'medical-before-after-gallery'); ?></p>
+                <p><?php esc_html_e('A separate add-on. Your cases and settings carry over.', 'medical-before-after-gallery'); ?></p>
             </div>
             <div class="medbeafgallery-pro-overview-actions">
                 <a href="<?php echo esc_url(admin_url('admin.php?page=medbeafgallery-gallery-pro-features')); ?>" class="button"><?php esc_html_e('See all Pro features', 'medical-before-after-gallery'); ?></a>
-                <a href="https://medicalbeforeaftergallery.com/" target="_blank" rel="noopener noreferrer" class="button button-primary"><?php esc_html_e('Get the Pro add-on', 'medical-before-after-gallery'); ?></a>
+                <a href="<?php echo esc_url(medbeafgallery_pro_pricing_url()); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary"><?php esc_html_e('See Pro plans', 'medical-before-after-gallery'); ?></a>
             </div>
         </div>
         <ul class="medbeafgallery-pro-overview-grid">

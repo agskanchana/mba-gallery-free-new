@@ -53,7 +53,7 @@ function medbeafgallery_crop_image_ajax() {
 
     // Get original attachment data
     $original_attachment = get_post($original_id);
-    if (!$original_attachment) {
+    if (!$original_attachment || 'attachment' !== $original_attachment->post_type) {
         if (defined('WP_DEBUG') && WP_DEBUG && defined('WP_DEBUG_LOG') && WP_DEBUG_LOG) {
             call_user_func('error_log', 'Medical Before After Gallery: Original attachment not found');
         }
@@ -90,7 +90,12 @@ function medbeafgallery_crop_image_ajax() {
 
     // test_form is off because this arrives via admin-ajax: $_POST['action'] is
     // our own action name, not the 'wp_handle_upload' value the check expects.
-    $id = media_handle_upload('file', 0, array(), array('test_form' => false));
+    // Attached to its case when it has one, so WordPress treats a draft's photo as a draft.
+    $post_id = isset($_POST['post_id']) ? absint($_POST['post_id']) : 0;
+    if (!$post_id || 'medbeafgallery_case' !== get_post_type($post_id) || !current_user_can('edit_post', $post_id)) {
+        $post_id = 0;
+    }
+    $id = media_handle_upload('file', $post_id, array(), array('test_form' => false));
 
     if (is_wp_error($id)) {
         if (defined('WP_DEBUG') && WP_DEBUG && defined('WP_DEBUG_LOG') && WP_DEBUG_LOG) {
@@ -114,7 +119,6 @@ function medbeafgallery_crop_image_ajax() {
     ));
 
     // If this is part of a case, save that reference
-    $post_id = isset($_POST['post_id']) ? intval($_POST['post_id']) : 0;
     if ($post_id > 0) {
         update_post_meta($attach_id, '_medbeafgallery_case_id', $post_id);
     }

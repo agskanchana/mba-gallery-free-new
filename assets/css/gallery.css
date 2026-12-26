@@ -25,6 +25,8 @@
   transform: translateY(-50%);
   display: none;
   justify-content: space-between;
+  /* "←" stays at the left end and "→" at the right end, also on right-to-left pages. */
+  direction: ltr;
   z-index: 10;
   pointer-events: none;
 }
@@ -251,9 +253,31 @@
 .medbeafgallery-carousel-item:focus {
   outline: none;
   border-color: #3b82f6;
+  border-color: var(--medbeafgallery-primary-solid, #3b82f6);
   box-shadow:
     0 0 0 3px rgba(59, 130, 246, 0.1),
     0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* The chosen category in light tints of the gallery's colour: with the standard blue the
+   same as the fixed blues above, which older browsers keep. */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .medbeafgallery-carousel-item.active {
+    background: color-mix(in srgb, var(--medbeafgallery-primary-solid, #3b82f6) 8%, #fff);
+    box-shadow:
+      0 10px 15px -3px color-mix(in srgb, var(--medbeafgallery-primary-solid, #2563eb) 10%, transparent),
+      0 4px 6px -2px color-mix(in srgb, var(--medbeafgallery-primary-solid, #2563eb) 5%, transparent);
+  }
+
+  .medbeafgallery-carousel-item.active img {
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--medbeafgallery-primary-solid, #2563eb) 20%, transparent);
+  }
+
+  .medbeafgallery-carousel-item:focus {
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--medbeafgallery-primary-solid, #3b82f6) 10%, transparent),
+      0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
 }
 
 /* Responsive Grid */
@@ -769,10 +793,10 @@
   line-height: 1.3;
   flex: 1;
   order: 3;
-  /* The close button is absolutely positioned at the right edge of the
+  /* The close button is absolutely positioned at the end of the
      header; keep a long title from running underneath it. */
   box-sizing: border-box;
-  padding-right: 48px;
+  padding-inline-end: 48px;
 }
 
 /* Image Controls in Header - Desktop first */
@@ -818,7 +842,7 @@
   transition: all 0.2s ease;
   position: absolute;
   top: 20px;
-  right: 25px;
+  inset-inline-end: 25px;
   flex-shrink: 0;
   line-height: 1;
 }
@@ -893,8 +917,10 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-/* Before-After Comparison Container */
+/* Before-After Comparison Container. Before is on the left and After on the right in
+   every language: the slider only works that way round, and the labels go with it. */
 .medbeafgallery-comparison-container {
+  direction: ltr;
   flex: 1.2;
   min-width: 0;
   position: relative;
@@ -1382,7 +1408,7 @@
   .medbeafgallery-modal-close {
     position: absolute;
     top: 15px;
-    right: 20px;
+    inset-inline-end: 20px;
     order: 4;
   }
 
@@ -2414,6 +2440,15 @@ html, body {
   background: var(--medbeafgallery-primary-20, #e0e7ff);
   color: var(--medbeafgallery-primary-solid, #4338ca);
   border-color: var(--medbeafgallery-primary-30, #a5b4fc);
+}
+
+/* The brand colour on a tint of itself: dark enough to read, whichever colour it is. */
+@supports (color: oklch(from red l c h)) {
+  .medbeafgallery-filter-tag,
+  .medbeafgallery-clear-filters,
+  .medbeafgallery-clear-filters:hover {
+    color: oklch(from var(--medbeafgallery-primary-solid, #4338ca) min(l, 0.48) c h);
+  }
 }
 
 /* ── Accessibility ─────────────────────────────────────────────────────────

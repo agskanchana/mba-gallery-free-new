@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <title>Sample illustration: face after treatment</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e6da"/><stop offset="1" stop-color="#e3c6b0"/></linearGradient>
+    <radialGradient id="skin" cx="0.42" cy="0.36" r="0.75"><stop offset="0" stop-color="#f2d2bb"/><stop offset="1" stop-color="#d1a286"/></radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <path d="M130 800 C150 650 280 598 400 598 C520 598 650 650 670 800 Z" fill="#2f6f73"/>
+  <path d="M350 470 L350 604 C372 628 428 628 450 604 L450 470 Z" fill="#cf9f83"/>
+  <ellipse cx="400" cy="335" rx="190" ry="220" fill="#4b3a2f"/>
+  <ellipse cx="400" cy="362" rx="150" ry="186" fill="url(#skin)"/>
+  <ellipse cx="318" cy="430" rx="46" ry="30" fill="#f3a991" opacity="0.35"/>
+  <ellipse cx="482" cy="430" rx="46" ry="30" fill="#f3a991" opacity="0.35"/>
+  <ellipse cx="360" cy="300" rx="70" ry="50" fill="url(#glow)"/>
+  <path d="M248 304 C256 182 338 140 410 146 C502 152 562 214 553 304 C512 242 442 222 382 232 C322 242 282 272 248 304 Z" fill="#4b3a2f"/>
+  <path d="M316 330 Q344 318 372 330" stroke="#4b3a2f" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M428 330 Q456 318 484 330" stroke="#4b3a2f" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="345" cy="362" rx="17" ry="9" fill="#33291f"/>
+  <ellipse cx="455" cy="362" rx="17" ry="9" fill="#33291f"/>
+  <circle cx="350" cy="359" r="3" fill="#ffffff" opacity="0.8"/>
+  <circle cx="460" cy="359" r="3" fill="#ffffff" opacity="0.8"/>
+  <path d="M400 372 Q391 420 406 432" stroke="#b98366" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M356 468 Q400 496 444 468" stroke="#a8554c" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <rect x="330" y="30" width="140" height="40" rx="20" fill="#111827" fill-opacity="0.55"/>
+  <text x="400" y="57" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#ffffff" text-anchor="middle">SAMPLE</text>
+</svg>

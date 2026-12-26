@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <title>Sample illustration: body before treatment</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfd3d8"/><stop offset="1" stop-color="#a7adb5"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a7806a"/><stop offset="0.5" stop-color="#c9a48d"/><stop offset="1" stop-color="#a7806a"/></linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <path d="M250 80 C300 120 340 130 400 130 C460 130 500 120 550 80 L590 140 C600 260 610 330 640 430 C660 520 650 600 620 690 L640 800 L160 800 L180 690 C150 600 140 520 160 430 C190 330 200 260 210 140 Z" fill="url(#skin)"/>
+  <path d="M232 150 C290 190 340 200 400 200 C460 200 510 190 568 150 L578 250 C520 285 460 295 400 295 C340 295 280 285 222 250 Z" fill="#4b5563"/>
+  <path d="M196 560 C290 600 510 600 604 560" stroke="#94705d" stroke-width="5" fill="none" opacity="0.55"/>
+  <path d="M206 500 C300 530 500 530 594 500" stroke="#94705d" stroke-width="4" fill="none" opacity="0.4"/>
+  <ellipse cx="400" cy="470" rx="9" ry="13" fill="#7f5e4c"/>
+  <path d="M168 690 L632 690 L640 800 L160 800 Z" fill="#374151"/>
+  <rect x="330" y="30" width="140" height="40" rx="20" fill="#111827" fill-opacity="0.55"/>
+  <text x="400" y="57" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="3" fill="#ffffff" text-anchor="middle">SAMPLE</text>
+</svg>

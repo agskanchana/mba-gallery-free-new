@@ -1,0 +1,7 @@
+{
+    "gallery.html": "[medbeafgallery]",
+    "gallery-options.html": "[medbeafgallery default_category=\"__CATEGORY__\" items_per_page=\"2\" show_filters=\"false\"]",
+    "gallery-pro-options.html": "[medbeafgallery default_category=\"__CATEGORY__\" gallery=\"smile-page\"]",
+    "gallery-elementor.json": "[medbeafgallery default_category=\"__CATEGORY__\" items_per_page=\"2\" show_filters=\"false\"]",
+    "gallery-pro-options-elementor.json": "[medbeafgallery default_category=\"__CATEGORY__\" gallery=\"smile-page\"]"
+}

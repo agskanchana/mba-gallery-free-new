@@ -1,0 +1,128 @@
+{
+    "blocks": [
+        "medbeafgallery/gallery"
+    ],
+    "block group": [
+        "mba-gallery"
+    ],
+    "medbeafgallery/gallery attributes": [
+        "addon_options",
+        "default_category",
+        "items_per_page",
+        "show_filters"
+    ],
+    "medbeafgallery/gallery add-on options": [
+        "gallery"
+    ],
+    "[medbeafgallery] options": [
+        "card_style",
+        "category_style",
+        "default_category",
+        "items_per_page",
+        "show_filters"
+    ],
+    "values of show_filters": [
+        "false"
+    ],
+    "values of category_style": [
+        "buttons",
+        "carousel",
+        "dropdown",
+        "grid"
+    ],
+    "values of card_style": [
+        "refined",
+        "reveal",
+        "split"
+    ],
+    "Elementor widgets": [
+        "mba_gallery_pro_carousel",
+        "mba_gallery_pro_case",
+        "medbeafgallery_gallery"
+    ],
+    "medbeafgallery_gallery settings": [
+        "default_category",
+        "gallery",
+        "items_per_page",
+        "show_filters"
+    ],
+    "mba_gallery_pro_carousel settings": [
+        "autoplay",
+        "autoplay_speed",
+        "category",
+        "gap",
+        "items_per_view",
+        "limit",
+        "loop",
+        "see_all",
+        "show_dots",
+        "show_navigation"
+    ],
+    "mba_gallery_pro_case settings": [
+        "case_id",
+        "heading",
+        "layout",
+        "photos_only",
+        "show_cta",
+        "show_details",
+        "show_stages",
+        "show_title",
+        "view"
+    ],
+    "mba_gallery_pro_carousel as a shortcode": [
+        "autoplay = autoplay",
+        "autoplay_speed = autoplay_speed",
+        "category = category",
+        "gap = gap",
+        "items_per_view = items_per_view",
+        "limit = limit",
+        "loop = loop",
+        "mba_category_carousel",
+        "see_all = see_all",
+        "show_dots = show_dots",
+        "show_navigation = show_navigation"
+    ],
+    "mba_gallery_pro_case as a shortcode": [
+        "case_id = id",
+        "heading = heading",
+        "layout = layout",
+        "mba_case",
+        "photos_only = photos_only",
+        "show_cta = show_cta",
+        "show_details = show_details",
+        "show_stages = show_stages",
+        "show_title = show_title",
+        "view = view"
+    ],
+    "functions the Pro add-on may call": [
+        "medbeafgallery_elementor_control",
+        "medbeafgallery_elementor_is_editing",
+        "medbeafgallery_embed_category_choices",
+        "medbeafgallery_embed_clean_atts",
+        "medbeafgallery_embed_normalise_options",
+        "medbeafgallery_embed_options_for_script",
+        "medbeafgallery_embed_preview_base_url",
+        "medbeafgallery_embed_preview_frame",
+        "medbeafgallery_embed_same_as",
+        "medbeafgallery_embed_shortcode",
+        "medbeafgallery_gallery_embed_edit_links",
+        "medbeafgallery_gallery_embed_options",
+        "medbeafgallery_post_has_gallery"
+    ],
+    "hooks": [
+        "medbeafgallery_blocks_supported",
+        "medbeafgallery_embed_preview",
+        "medbeafgallery_embed_preview_kinds",
+        "medbeafgallery_embed_preview_message",
+        "medbeafgallery_embed_preview_script_urls",
+        "medbeafgallery_gallery_embed_edit_links",
+        "medbeafgallery_gallery_embed_options"
+    ],
+    "window.medbeafgalleryBlocks": [
+        "Options",
+        "Preview",
+        "icon",
+        "isSet",
+        "register"
+    ]
+}

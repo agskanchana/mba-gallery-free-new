@@ -3,14 +3,13 @@
  * Plugin Name: Medical Before After Gallery
  * Plugin URI: https://medicalbeforeaftergallery.com/
  * Description: Professional before-after image gallery plugin with filtering and categories for healthcare professionals. Free version with core features.
- * Version: 1.5.0
+ * Version: 1.6.0
  * Author: Medical Before After Gallery
  * Text Domain: medical-before-after-gallery
  * Domain Path: /languages
  * License: GPL v2 or later
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
  * Requires at least: 5.0
- * Tested up to: 7.1
  * Requires PHP: 7.4
  *
  * @package Medical_Before_After_Gallery
@@ -134,6 +133,8 @@ function medbeafgallery_uninstall_site_cleanup() {
     delete_option('medbeafgallery_settings');
     delete_option('medbeafgallery_version');
     delete_option('medbeafgallery_db_version');
+    delete_option('medbeafgallery_color_hash');
+    delete_option('medbeafgallery_dynamic_css_url');
 
     // Remove transients
     delete_transient('medbeafgallery_library_warning');
@@ -143,6 +144,15 @@ function medbeafgallery_uninstall_site_cleanup() {
     // preserved unless the owner explicitly opted in on the settings screen.
     // Reinstalling the plugin then brings the whole gallery back.
     if ($delete_content) {
+        // The "All" category refuses to be deleted (with wp_die()), which used to
+        // stop the clean-up half-way.
+        remove_action('pre_delete_term', 'medbeafgallery_prevent_default_category_deletion', 10);
+
+        // Deleting the plugin never deletes photos, even where deleting a case
+        // permanently would (includes/case-photo-deletion.php).
+        remove_action('before_delete_post', 'medbeafgallery_plan_case_photo_deletion', 20);
+        remove_action('deleted_post', 'medbeafgallery_delete_planned_case_photos', 10);
+
         // Get and remove all custom post type data. Every status: 'any' leaves
         // out trashed cases (including those the free case limit trashes), so
         // they used to survive "delete all data".
@@ -153,13 +163,7 @@ function medbeafgallery_uninstall_site_cleanup() {
         ));
 
         foreach ($posts as $post) {
-            // Delete all meta data first
-            $meta_keys = get_post_meta($post->ID);
-            foreach ($meta_keys as $key => $value) {
-                delete_post_meta($post->ID, $key);
-            }
-
-            // Delete the post
+            // Deletes its meta data too.
             wp_delete_post($post->ID, true);
         }
 
@@ -181,6 +185,7 @@ function medbeafgallery_uninstall_site_cleanup() {
 
         // The "All" category pointer only means anything alongside the terms.
         delete_option('medbeafgallery_all_category_id');
+        delete_option('medbeafgallery_all_category_image');
     }
 
     // Clear our own cached data. Deliberately not wp_cache_flush() — that would
@@ -230,12 +235,12 @@ function medbeafgallery_advanced_filters_enabled() {
 
 
 // Define plugin constants
-define('MEDBEAFGALLERY_VERSION', '1.5.0');
+define('MEDBEAFGALLERY_VERSION', '1.6.0');
 define('MEDBEAFGALLERY_DB_VERSION', '1.0.0');
 // The Pro add-on release this version was built and tested with. An older Pro
 // keeps working; the owner is asked to update it (includes/pro-compat.php).
 // Raise it whenever a release depends on a matching Pro change.
-define('MEDBEAFGALLERY_RECOMMENDED_PRO_VERSION', '1.6.0');
+define('MEDBEAFGALLERY_RECOMMENDED_PRO_VERSION', '1.7.0');
 define('MEDBEAFGALLERY_PATH', plugin_dir_path(__FILE__));
 define('MEDBEAFGALLERY_URL', plugin_dir_url(__FILE__));
 define('MEDBEAFGALLERY_BASENAME', plugin_basename(__FILE__));
@@ -297,8 +302,9 @@ function medbeafgallery_enqueue_scripts() {
     // The registered shortcode tag is 'medbeafgallery' — matching on the plugin
     // slug here meant this whole function never fired. The shortcode callback
     // enqueues the same handles, so this path is belt-and-braces for the common
-    // case where the shortcode sits in the main post content.
-    if (!is_admin() && has_shortcode(get_post()->post_content ?? '', 'medbeafgallery')) {
+    // case where the gallery (shortcode, block or Elementor widget) sits in the
+    // main post content.
+    if (!is_admin() && medbeafgallery_post_has_gallery()) {
         // Register and enqueue CSS
         wp_register_style('medbeafgallery-css', MEDBEAFGALLERY_URL . 'assets/css/gallery.css', array(), MEDBEAFGALLERY_VERSION);
         wp_enqueue_style('medbeafgallery-css');
@@ -334,22 +340,6 @@ function medbeafgallery_enqueue_scripts() {
 }
 add_action('wp_enqueue_scripts', 'medbeafgallery_enqueue_scripts');
 }
-
-/**
- * Enhanced security: Add nonce verification for AJAX calls
- */
-function medbeafgallery_verify_ajax_nonce() {
-    $action = isset($_REQUEST['action']) ? sanitize_text_field(wp_unslash($_REQUEST['action'])) : '';
-
-    if (strpos($action, 'medical-before-after-gallery') !== false) {
-        $nonce = isset($_REQUEST['nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['nonce'])) : '';
-        if (!wp_verify_nonce($nonce, 'medical-before-after-gallery_nonce')) {
-            wp_die(esc_html__('Security check failed', 'medical-before-after-gallery'), esc_html__('Security Error', 'medical-before-after-gallery'), array('response' => 403));
-        }
-    }
-}
-add_action('wp_ajax_nopriv_medbeafgallery_get_cases', 'medbeafgallery_verify_ajax_nonce', 1);
-add_action('wp_ajax_medbeafgallery_get_cases', 'medbeafgallery_verify_ajax_nonce', 1);
 
 /**
  * Log errors for debugging (only in debug mode)
@@ -466,7 +456,8 @@ function medbeafgallery_health_check() {
         'php_version' => version_compare(PHP_VERSION, '7.4', '>='),
         'wp_version' => version_compare(get_bloginfo('version'), '5.0', '>='),
         'image_library' => function_exists('gd_info') || extension_loaded('imagick'),
-        'memory_limit' => wp_convert_hr_to_bytes(ini_get('memory_limit')) >= 134217728, // 128MB
+        // 128MB, or -1 for no limit
+        'memory_limit' => (int) ini_get('memory_limit') < 0 || wp_convert_hr_to_bytes(ini_get('memory_limit')) >= 134217728,
         'upload_dir_writable' => wp_is_writable(wp_upload_dir()['basedir']),
     );
 
@@ -482,7 +473,7 @@ function medbeafgallery_admin_health_notice() {
     }
 
     $screen = get_current_screen();
-    if ($screen->id !== 'toplevel_page_medbeafgallery') {
+    if (!$screen || $screen->id !== 'toplevel_page_medbeafgallery-gallery') {
         return;
     }
 
@@ -525,10 +516,21 @@ require_once MEDBEAFGALLERY_PATH . 'includes/admin-functions.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/rest.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/ajax-handlers.php';
 require_once MEDBEAFGALLERY_PATH . 'includes/pro-compat.php';
+require_once MEDBEAFGALLERY_PATH . 'includes/photo-privacy.php';
+require_once MEDBEAFGALLERY_PATH . 'includes/case-photo-deletion.php';
+require_once MEDBEAFGALLERY_PATH . 'includes/photo-captions.php';
+// The gallery as a block and as an Elementor widget (both draw the shortcode).
+require_once MEDBEAFGALLERY_PATH . 'includes/embeds.php';
+require_once MEDBEAFGALLERY_PATH . 'includes/blocks.php';
+require_once MEDBEAFGALLERY_PATH . 'includes/elementor.php';
+// The private preview beside the settings of the gallery screen.
+require_once MEDBEAFGALLERY_PATH . 'includes/settings-preview.php';
 
 // Include admin files
 if (is_admin()) {
     require_once MEDBEAFGALLERY_PATH . 'admin/metaboxes.php';
+    // The gallery screen: MBA Gallery's first screen where no Pro add-on is active.
+    require_once MEDBEAFGALLERY_PATH . 'admin/gallery-screen.php';
     // The Categories screen (also serves its admin-ajax actions).
     require_once MEDBEAFGALLERY_PATH . 'admin/categories-manager.php';
     // The Doctors and Cases screens (with their admin-ajax actions) and the case editor layout.
@@ -695,7 +697,7 @@ function medbeafgallery_display_limit_notices() {
         return;
     }
 
-    $pro_url = 'https://medicalbeforeaftergallery.com/';
+    $pro_url = medbeafgallery_pro_pricing_url();
     $pro_link = '<a href="' . esc_url($pro_url) . '" target="_blank" style="font-weight:bold;">' . esc_html__('Upgrade to Pro', 'medical-before-after-gallery') . '</a>';
 
     // Show case limit redirect notice
@@ -710,7 +712,7 @@ function medbeafgallery_display_limit_notices() {
                 printf(
                     /* translators: %1$d: maximum cases, %2$s: upgrade link */
                     esc_html__('You have reached the maximum limit of %1$d cases in the free version. %2$s to add unlimited cases.', 'medical-before-after-gallery'),
-                    $max_cases,
+                    (int) $max_cases,
                     $pro_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Already escaped above
                 );
                 ?>
@@ -735,8 +737,8 @@ function medbeafgallery_display_limit_notices() {
                         printf(
                             /* translators: %1$d: current cases, %2$d: maximum cases, %3$s: upgrade link */
                             esc_html__('You are using %1$d of %2$d cases allowed in the free version. %3$s for unlimited cases, watermarking, advanced filters, and more.', 'medical-before-after-gallery'),
-                            $total_cases,
-                            $max_cases,
+                            (int) $total_cases,
+                            (int) $max_cases,
                             $pro_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         );
                         ?>
@@ -753,8 +755,8 @@ function medbeafgallery_display_limit_notices() {
                         printf(
                             /* translators: %1$d: current cases, %2$d: maximum cases, %3$s: upgrade link */
                             esc_html__('You are using %1$d of %2$d cases allowed in the free version. %3$s for unlimited cases and more features.', 'medical-before-after-gallery'),
-                            $total_cases,
-                            $max_cases,
+                            (int) $total_cases,
+                            (int) $max_cases,
                             $pro_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         );
                         ?>
@@ -780,8 +782,8 @@ function medbeafgallery_display_limit_notices() {
                         printf(
                             /* translators: %1$d: current categories, %2$d: maximum categories, %3$s: upgrade link */
                             esc_html__('You are using %1$d of %2$d categories allowed in the free version. %3$s for unlimited categories and more features.', 'medical-before-after-gallery'),
-                            $total_categories,
-                            $max_categories,
+                            (int) $total_categories,
+                            (int) $max_categories,
                             $pro_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         );
                         ?>
@@ -797,8 +799,8 @@ function medbeafgallery_display_limit_notices() {
                         printf(
                             /* translators: %1$d: current categories, %2$d: maximum categories, %3$s: upgrade link */
                             esc_html__('You are using %1$d of %2$d categories allowed in the free version. %3$s for unlimited categories.', 'medical-before-after-gallery'),
-                            $total_categories,
-                            $max_categories,
+                            (int) $total_categories,
+                            (int) $max_categories,
                             $pro_link // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         );
                         ?>
@@ -897,6 +899,7 @@ function medbeafgallery_modify_submenu_labels() {
 
             if ($total_cases >= $max_cases) {
                 $item[0] = '<span style="opacity:0.5;">' . esc_html(sprintf(
+                    /* translators: 1: number of cases, 2: highest number of cases in the free version */
                     __('Add New Case (%1$d/%2$d)', 'medical-before-after-gallery'),
                     $total_cases,
                     $max_cases

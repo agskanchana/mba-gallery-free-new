@@ -1,0 +1,23 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "medbeafgallery/gallery",
+    "title": "Before & After Gallery",
+    "category": "mba-gallery",
+    "description": "Your before and after cases, with your categories above them.",
+    "keywords": ["mba", "medical", "cases", "photos", "comparison"],
+    "textdomain": "medical-before-after-gallery",
+    "attributes": {
+        "default_category": { "type": "string" },
+        "show_filters": { "type": "string" },
+        "items_per_page": { "type": "string" },
+        "addon_options": { "type": "object" }
+    },
+    "supports": {
+        "html": false,
+        "multiple": false,
+        "align": ["wide", "full"]
+    },
+    "editorScript": "medbeafgallery-blocks-editor",
+    "editorStyle": "medbeafgallery-blocks-editor"
+}

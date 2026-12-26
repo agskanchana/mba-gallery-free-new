@@ -18,7 +18,7 @@ function medbeafgallery_rest_get_all_category_image() {
     $image_url = '';
 
     if (!empty($image_id)) {
-        $image_url = wp_get_attachment_image_url($image_id, 'thumbnail');
+        $image_url = medbeafgallery_category_photo_url($image_id, 'thumbnail');
     }
 
     // If no custom image is set or it's not valid, use SVG placeholder

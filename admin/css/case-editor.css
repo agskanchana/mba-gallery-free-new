@@ -151,6 +151,11 @@
     font-weight: 600;
 }
 
+.medbeafgallery-ce-band.is-to-fix .medbeafgallery-ce-progress {
+    color: #8a4b00;
+    font-weight: 600;
+}
+
 /* Steps */
 .medbeafgallery-ce-steps-wrap {
     min-width: 0;
@@ -323,6 +328,18 @@
 .medbeafgallery-ce #titlediv #title::placeholder {
     color: #8c8f94;
     font-weight: 400;
+}
+
+/* WordPress lays the example title over the field: on the line where the title will be. */
+.medbeafgallery-ce #titlediv #title-prompt-text:not(.screen-reader-text) {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0 15px;
+    font-size: 1.55em;
+    line-height: 52px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* The area under the title (photos) ------------------------------------- */
@@ -675,6 +692,10 @@
         font-size: 1.3em;
     }
 
+    .medbeafgallery-ce #titlediv #title-prompt-text:not(.screen-reader-text) {
+        font-size: 14px;
+    }
+
     .medbeafgallery-ce #medbeafgallery_image_pairs .medbeafgallery-image-pair-column {
         min-width: 0;
         flex: 1 1 100%;
@@ -703,5 +724,40 @@
 @media (prefers-reduced-motion: reduce) {
     .medbeafgallery-ce-flash {
         animation: none;
+    }
+}
+
+/* Phones: all five steps at once, each word under its dot. */
+@media screen and (max-width: 600px) {
+    .medbeafgallery-ce-steps {
+        display: grid;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        justify-content: stretch;
+    }
+
+    .medbeafgallery-ce-step + .medbeafgallery-ce-step::before {
+        position: absolute;
+        top: 16px;
+        right: calc(50% + 15px);
+        left: calc(-50% + 15px);
+        width: auto;
+        margin: 0;
+    }
+
+    .medbeafgallery-ce-step a {
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+        padding: 6px 0 4px;
+        border-radius: 8px;
+        font-size: 12px;
+        line-height: 16px;
+    }
+
+    .medbeafgallery-ce-step-label {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 }

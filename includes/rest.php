@@ -63,7 +63,7 @@ function medbeafgallery_register_rest_routes() {
         'methods' => 'POST',
         'callback' => 'medbeafgallery_rest_update_all_category_image',
         'permission_callback' => function() {
-            return current_user_can('edit_posts');
+            return current_user_can('manage_categories');
         }
     ));
 
@@ -71,7 +71,7 @@ function medbeafgallery_register_rest_routes() {
         'methods' => 'DELETE',
         'callback' => 'medbeafgallery_rest_delete_all_category_image',
         'permission_callback' => function() {
-            return current_user_can('edit_posts');
+            return current_user_can('manage_categories');
         }
     ));
 }

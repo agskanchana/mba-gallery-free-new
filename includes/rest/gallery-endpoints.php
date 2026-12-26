@@ -22,6 +22,8 @@ class MedBeAfGalleryCaseQueryBuilder {
         $this->args = array(
             'post_type' => 'medbeafgallery_case',
             'post_status' => 'publish',
+            // A password-protected case is published too, but only for those with the password.
+            'has_password' => false,
             'orderby' => 'date',
             'order' => 'DESC',
         );
@@ -163,7 +165,11 @@ function medbeafgallery_rest_get_gallery_data($request) {
         // Get query parameters
         $category = $request->get_param('category');
         $per_page = $request->get_param('per_page') ? intval($request->get_param('per_page')) : -1;
-        $page = $request->get_param('page') ? intval($request->get_param('page')) : 1;
+        // WP_Query reads "-12" as 12, which would walk past the limit below.
+        if ($per_page < 1) {
+            $per_page = -1;
+        }
+        $page = $request->get_param('page') ? max(1, intval($request->get_param('page'))) : 1;
         $featured = $request->get_param('featured');
         $gender = $request->get_param('gender');
         $age_group = $request->get_param('age_group');
@@ -218,6 +224,15 @@ function medbeafgallery_rest_get_gallery_data($request) {
         // Get cases
         $query = new WP_Query($args);
         $cases = array();
+
+        // Load every photo of these cases at once instead of one query per photo.
+        $photo_ids = array();
+        foreach ($query->posts as $case_post) {
+            $photo_ids = array_merge($photo_ids, medbeafgallery_case_photo_ids($case_post->ID, true));
+        }
+        if ($photo_ids && function_exists('_prime_post_caches')) {
+            _prime_post_caches(array_unique($photo_ids), false, true);
+        }
 
         if ($query->have_posts()) {
             while ($query->have_posts()) {
@@ -311,19 +326,11 @@ function medbeafgallery_format_case_data($post_id) {
     $main_before_thumb = medbeafgallery_get_card_image_url($main_before_id);
     $main_after_thumb = medbeafgallery_get_card_image_url($main_after_id);
 
-    // Get alt text for the images
-    $main_before_alt = get_post_meta($main_before_id, '_wp_attachment_image_alt', true);
-    $main_after_alt = get_post_meta($main_after_id, '_wp_attachment_image_alt', true);
-
-    if (empty($main_before_alt)) {
-        /* translators: %s: case title */
-        $main_before_alt = sprintf(__('Before photo - %s', 'medical-before-after-gallery'), get_the_title($post_id));
-    }
-
-    if (empty($main_after_alt)) {
-        /* translators: %s: case title */
-        $main_after_alt = sprintf(__('After photo - %s', 'medical-before-after-gallery'), get_the_title($post_id));
-    }
+    // Alt text: the person's own from the Media Library, otherwise built from the
+    // case (before/after, view, treatment) and never from the title, which can be
+    // a patient reference or a name (includes/photo-captions.php).
+    $main_before_alt = medbeafgallery_photo_alt_text($main_before_id, $post_id, array('role' => 'before', 'pair' => 0));
+    $main_after_alt = medbeafgallery_photo_alt_text($main_after_id, $post_id, array('role' => 'after', 'pair' => 0));
 
     // Get additional image pairs
     $additional_pairs = get_post_meta($post_id, '_medbeafgallery_additional_image_pairs', true);
@@ -351,18 +358,9 @@ function medbeafgallery_format_case_data($post_id) {
                     continue;
                 }
 
-                $pair_before_alt = get_post_meta($before_id, '_wp_attachment_image_alt', true);
-                $pair_after_alt = get_post_meta($after_id, '_wp_attachment_image_alt', true);
-
-                if (empty($pair_before_alt)) {
-                    /* translators: %s: case title */
-                    $pair_before_alt = sprintf(__('Before photo - %s', 'medical-before-after-gallery'), get_the_title($post_id));
-                }
-
-                if (empty($pair_after_alt)) {
-                    /* translators: %s: case title */
-                    $pair_after_alt = sprintf(__('After photo - %s', 'medical-before-after-gallery'), get_the_title($post_id));
-                }
+                $pair_view = isset($pair['description']) ? $pair['description'] : '';
+                $pair_before_alt = medbeafgallery_photo_alt_text($before_id, $post_id, array('role' => 'before', 'pair' => (int) $index + 1, 'view' => $pair_view));
+                $pair_after_alt = medbeafgallery_photo_alt_text($after_id, $post_id, array('role' => 'after', 'pair' => (int) $index + 1, 'view' => $pair_view));
 
                 $image_pairs[] = array(
                     'beforeImg' => $pair_before_url,
@@ -389,7 +387,10 @@ function medbeafgallery_format_case_data($post_id) {
 
     // Determine age group
     $age_group = '';
-    if (!empty($age)) {
+    if (is_string($age) && in_array(trim($age), array('18-30', '31-45', '46-60', '60+'), true)) {
+        // Saved as a range already (Pro add-on): "60+" is not the number 60.
+        $age_group = trim($age);
+    } elseif (!empty($age)) {
         $age_num = intval($age);
         if ($age_num >= 18 && $age_num <= 30) {
             $age_group = '18-30';

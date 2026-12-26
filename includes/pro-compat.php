@@ -175,3 +175,16 @@ function medbeafgallery_pro_embed_placeholder($atts = array(), $content = null, 
         ))
     );
 }
+
+/**
+ * Whether MBA Gallery opens with the gallery screen (admin/gallery-screen.php): only
+ * where no Pro add-on is installed and switched on. With any version of Pro, with or
+ * without a licence, the first screen stays what that version was made for: Pro prints
+ * into it, moves its fields and, without a licence, asks for the licence there.
+ *
+ * @since 1.6.0
+ * @return bool
+ */
+function medbeafgallery_gallery_screen_in_use() {
+    return null === medbeafgallery_get_pro_version() && !apply_filters('medbeafgallery_has_valid_pro_license', false);
+}

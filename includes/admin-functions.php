@@ -19,6 +19,12 @@ function medbeafgallery_admin_enqueue_scripts($hook) {
         return;
     }
 
+    // The gallery screen has a stylesheet and a script of its own (admin/gallery-screen.php),
+    // and opening it writes nothing: the defaults below are saved by the other screens.
+    if ($hook === 'toplevel_page_medbeafgallery-gallery' && function_exists('medbeafgallery_gallery_screen_in_use') && medbeafgallery_gallery_screen_in_use()) {
+        return;
+    }
+
     // Debug information to troubleshoot script loading
     if (defined('WP_DEBUG') && WP_DEBUG && defined('WP_DEBUG_LOG') && WP_DEBUG_LOG) {
         call_user_func('error_log', 'Medical Before After Gallery: Enqueuing scripts for ' . $hook);
@@ -112,6 +118,7 @@ function medbeafgallery_admin_enqueue_scripts($hook) {
 add_action('admin_enqueue_scripts', 'medbeafgallery_admin_enqueue_scripts');
 
 // Include admin files
+require_once MEDBEAFGALLERY_PATH . 'admin/pro-pages.php';
 require_once MEDBEAFGALLERY_PATH . 'admin/menu.php';
 require_once MEDBEAFGALLERY_PATH . 'admin/dashboard.php';
 require_once MEDBEAFGALLERY_PATH . 'admin/settings.php';

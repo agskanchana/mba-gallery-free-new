@@ -241,6 +241,8 @@
             $(this).find('.medbeafgallery-before-id').attr('name', 'medbeafgallery_pairs[' + index + '][before_image]');
             $(this).find('.medbeafgallery-after-id').attr('name', 'medbeafgallery_pairs[' + index + '][after_image]');
             $(this).find('.medbeafgallery-image-description input').attr('name', 'medbeafgallery_pairs[' + index + '][description]');
+            // Where the row was when the editor loaded: travels with the row.
+            $(this).find('.medbeafgallery-pair-origin').attr('name', 'medbeafgallery_pairs[' + index + '][origin]');
         });
     }
 

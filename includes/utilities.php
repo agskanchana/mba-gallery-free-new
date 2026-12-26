@@ -445,7 +445,7 @@ function medbeafgallery_get_categories_with_images() {
     if ($all_category_id) {
         $all_image_id = get_term_meta($all_category_id, 'medbeafgallery_category_image', true);
         if ($all_image_id) {
-            $all_category_image = wp_get_attachment_image_url($all_image_id, 'thumbnail');
+            $all_category_image = medbeafgallery_category_photo_url($all_image_id, 'thumbnail');
         }
     }
 
@@ -474,7 +474,7 @@ function medbeafgallery_get_category_image_url($term_id, $size = 'thumbnail') {
     $image_id = get_term_meta($term_id, 'medbeafgallery_category_image', true);
 
     if ($image_id) {
-        $image_url = wp_get_attachment_image_url($image_id, $size);
+        $image_url = medbeafgallery_category_photo_url($image_id, $size);
         if ($image_url) {
             return $image_url;
         }
@@ -507,6 +507,9 @@ class MedBeAfGallerySettings {
         // Off by default: uninstalling must not destroy a practice's case library
         // unless the owner has explicitly asked for it.
         'delete_data_on_uninstall' => false,
+        // On by default (owner decision, 1.6.0): a case deleted permanently takes
+        // its photos with it, when nothing else uses them. Uninstalling never does.
+        'delete_photos_with_case' => true,
         // Off by default: turning this on changes the case numbers visitors see
         // on parent category tiles.
         'rollup_subcategory_counts' => false,
@@ -654,10 +657,134 @@ function medbeafgallery_check_image_libraries() {
  * @return string The image URL to display, or '' if the attachment is gone
  */
 function medbeafgallery_get_display_image_url($attachment_id, $size = 'full') {
+    $original = wp_get_attachment_image_url($attachment_id, $size);
     // Allow Pro add-on to substitute watermarked URL
-    $url = apply_filters('medbeafgallery_display_image_url', wp_get_attachment_image_url($attachment_id, $size), $attachment_id, $size);
+    $url = apply_filters('medbeafgallery_display_image_url', $original, $attachment_id, $size);
+
+    // A photo with privacy covers is shown only through the add-on's copy with
+    // the covers drawn on it. When the address still points at the original file
+    // (the add-on is deactivated or deleted, so nothing replaced it), or comes from
+    // an add-on that does not draw covers (Pro before 1.7.0), visitors get the
+    // placeholder instead.
+    if (is_string($url) && '' !== $url && medbeafgallery_photo_is_covered($attachment_id)
+        && (!medbeafgallery_covers_supported() || medbeafgallery_url_is_original_photo($url, $attachment_id))) {
+        return '';
+    }
 
     return is_string($url) ? $url : '';
+}
+
+/**
+ * Whether an address points at an attachment's own file: the upload, the
+ * original WordPress kept before scaling it down, or one of the sizes WordPress
+ * made from it. A copy made by an add-on (a watermarked or covered copy) has a
+ * file name of its own, so it is not one of them.
+ *
+ * @since 1.6.0
+ * @param string $url           Image address.
+ * @param int    $attachment_id Attachment ID.
+ * @return bool
+ */
+function medbeafgallery_url_is_original_photo($url, $attachment_id) {
+    $path = wp_parse_url((string) $url, PHP_URL_PATH);
+    $name = is_string($path) ? rawurldecode(wp_basename($path)) : '';
+    if ('' === $name) {
+        return false;
+    }
+    $names = array();
+    $file  = (string) get_post_meta($attachment_id, '_wp_attached_file', true);
+    if ('' !== $file) {
+        $names[] = wp_basename($file);
+    }
+    $meta = wp_get_attachment_metadata($attachment_id);
+    if (is_array($meta)) {
+        if (!empty($meta['file']) && is_string($meta['file'])) {
+            $names[] = wp_basename($meta['file']);
+        }
+        if (!empty($meta['original_image']) && is_string($meta['original_image'])) {
+            $names[] = wp_basename($meta['original_image']);
+        }
+        foreach (isset($meta['sizes']) && is_array($meta['sizes']) ? $meta['sizes'] : array() as $size) {
+            if (is_array($size) && !empty($size['file']) && is_string($size['file'])) {
+                $names[] = wp_basename($size['file']);
+            }
+        }
+    }
+    return in_array($name, $names, true);
+}
+
+/**
+ * Whether an add-on put privacy covers on this photo (a bar over the eyes, a
+ * blurred face, a tattoo…).
+ *
+ * The Pro add-on (1.7.0+) draws covers only on the copy it shows visitors and
+ * leaves the original file as it was, marking the photo with the attachment
+ * meta `_mba_gallery_pro_covered` = 1. The original must then never be shown:
+ * see medbeafgallery_get_display_image_url() and medbeafgallery_private_photo_ids().
+ *
+ * @since 1.6.0
+ * @param int $attachment_id Attachment ID.
+ * @return bool
+ */
+function medbeafgallery_photo_is_covered($attachment_id) {
+    $attachment_id = absint($attachment_id);
+    $covered       = $attachment_id && '1' === (string) get_post_meta($attachment_id, '_mba_gallery_pro_covered', true);
+
+    /**
+     * Filters whether a photo has privacy covers that only an add-on's copy shows.
+     *
+     * @since 1.6.0
+     * @param bool $covered       Whether the photo is covered.
+     * @param int  $attachment_id Attachment ID.
+     */
+    return (bool) apply_filters('medbeafgallery_photo_is_covered', $covered, $attachment_id);
+}
+
+/**
+ * Whether the active add-on draws privacy covers on the photos it shows.
+ *
+ * Without this answer (no add-on, or Pro before 1.7.0, which would show its own
+ * uncovered copy) a covered photo is not shown at all.
+ *
+ * @since 1.6.0
+ * @return bool
+ */
+function medbeafgallery_covers_supported() {
+    return (bool) apply_filters('medbeafgallery_covers_supported', false);
+}
+
+/**
+ * Every photo with privacy covers, as attachment IDs (see medbeafgallery_photo_is_covered()).
+ *
+ * @since 1.6.0
+ * @return int[]
+ */
+function medbeafgallery_covered_photo_ids() {
+    global $wpdb;
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one indexed meta lookup, only where the private photo list is worked out.
+    $ids = $wpdb->get_col("SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_mba_gallery_pro_covered' AND meta_value = '1'");
+
+    return array_values(array_unique(array_filter(array_map('absint', (array) $ids))));
+}
+
+/**
+ * Address of a picture chosen for a category (or the "All" tile).
+ *
+ * Usually the plain image address. A case photo with privacy covers goes through
+ * medbeafgallery_get_display_image_url(), so visitors get the covered copy, or
+ * nothing (the tile's drawn placeholder) when no add-on serves that copy.
+ *
+ * @since 1.6.0
+ * @param int    $image_id Attachment ID.
+ * @param string $size     Image size.
+ * @return string|false Image address, '' when hidden, false when the image is gone.
+ */
+function medbeafgallery_category_photo_url($image_id, $size = 'thumbnail') {
+    $url = wp_get_attachment_image_url($image_id, $size);
+    if ($url && medbeafgallery_photo_is_covered($image_id)) {
+        $url = medbeafgallery_get_display_image_url($image_id, $size);
+    }
+    return $url;
 }
 
 /**
@@ -785,6 +912,26 @@ function medbeafgallery_allowed_svg_html() {
  * @return string The image HTML
  */
 function medbeafgallery_get_display_image($attachment_id, $size = 'full', $attr = array()) {
+    // A photo with privacy covers is never shown as its original file: only the
+    // add-on's covered copy, or nothing.
+    if (medbeafgallery_photo_is_covered($attachment_id)) {
+        $url = medbeafgallery_get_display_image_url($attachment_id, $size);
+        if ('' === $url) {
+            return '';
+        }
+        $attr = wp_parse_args((array) $attr, array(
+            'alt'      => trim(wp_strip_all_tags((string) get_post_meta($attachment_id, '_wp_attachment_image_alt', true))),
+            'loading'  => 'lazy',
+            'decoding' => 'async',
+        ));
+        $attr['src'] = $url;
+        unset($attr['srcset'], $attr['sizes']);
+        $html = '<img';
+        foreach ($attr as $name => $value) {
+            $html .= ' ' . esc_attr($name) . '="' . ('src' === $name ? esc_url($value) : esc_attr($value)) . '"';
+        }
+        return $html . ' />';
+    }
     // Always return the original image
     return wp_get_attachment_image($attachment_id, $size, false, $attr);
 }
@@ -1021,6 +1168,15 @@ function medbeafgallery_output_custom_colors() {
             border-color: var(--medbeafgallery-primary-30) !important;
         }
 
+        /* The colour on a tint of itself: dark enough to read, whichever colour it is. */
+        @supports (color: oklch(from red l c h)) {
+            .medbeafgallery-filter-tag,
+            .medbeafgallery-clear-filters,
+            .medbeafgallery-clear-filters:hover {
+                color: oklch(from var(--medbeafgallery-primary-solid) min(l, 0.48) c h) !important;
+            }
+        }
+
         /* Image Pair Navigation */
         .medbeafgallery-pair-nav:hover {
             background: var(--medbeafgallery-primary-50) !important;
@@ -1050,8 +1206,7 @@ function medbeafgallery_output_custom_colors() {
         .medbeafgallery-modal-nav .medbeafgallery-cta-button,
         .medbeafgallery-accept-warning-btn,
         .medbeafgallery-apply-filters-btn,
-        .medbeafgallery-reset-filters-btn,
-        .medbeafgallery-clear-filters {
+        .medbeafgallery-reset-filters-btn {
             background: var(--medbeafgallery-primary) !important;
             background-image: var(--medbeafgallery-primary) !important;
         }
@@ -1059,6 +1214,14 @@ function medbeafgallery_output_custom_colors() {
         .medbeafgallery-carousel-item.active::after {
             background: var(--medbeafgallery-primary) !important;
             background-image: var(--medbeafgallery-primary) !important;
+        }';
+    }
+
+    // The picture of "All" keeps its own blue beside the two standard blues.
+    if (!in_array(strtolower($primary_solid), array('#3b82f6', '#2563eb'), true)) {
+        $custom_css .= '
+        .medbeafgallery-all-category-icon > rect {
+            fill: var(--medbeafgallery-primary-solid);
         }';
     }
 
@@ -1073,7 +1236,7 @@ function medbeafgallery_output_custom_colors() {
         } else {
             // Last resort: Create a standalone style tag
             add_action('wp_head', function() use ($custom_css) {
-                echo '<style id="medbeafgallery-custom-colors">' . $custom_css . '</style>';
+                echo '<style id="medbeafgallery-custom-colors">' . wp_strip_all_tags($custom_css) . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS made above from checked colour values.
             }, 100);
         }
     }
@@ -1092,7 +1255,7 @@ function medbeafgallery_fallback_custom_css() {
     global $post;
     $has_gallery = false;
 
-    if ($post && has_shortcode($post->post_content, 'medbeafgallery')) {
+    if ($post && medbeafgallery_post_has_gallery($post)) {
         $has_gallery = true;
     }
 
@@ -1164,7 +1327,7 @@ function medbeafgallery_create_dynamic_css() {
         }
 
         // Generate CSS content
-        $css_content = "/* Medical Before After Gallery Custom Colors - Generated " . date('Y-m-d H:i:s') . " */
+        $css_content = "/* Medical Before After Gallery Custom Colors - Generated " . gmdate('Y-m-d H:i:s') . " */
 body .medbeafgallery-nav-btn:hover { color: {$primary_color} !important; }
 body .medbeafgallery-carousel-item.active::after { background: {$primary_color} !important; }
 body .medbeafgallery-load-more { background: {$primary_color} !important; }

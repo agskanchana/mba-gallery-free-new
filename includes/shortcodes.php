@@ -36,6 +36,10 @@ function medbeafgallery_shortcode($atts) {
     // The third argument runs the core `shortcode_atts_medbeafgallery` filter, so an
     // add-on can declare attributes of its own.
     $atts = shortcode_atts($default_atts, $atts, 'medbeafgallery');
+    // A slug, nothing else: it is compared with category slugs and shown as the
+    // active filter when no category has it.
+    $atts['default_category'] = sanitize_title((string) $atts['default_category']) ?: 'all';
+    $atts['items_per_page']   = (int) $atts['items_per_page'] > 0 ? (int) $atts['items_per_page'] : 6;
     $show_filters = !in_array(strtolower((string) $atts['show_filters']), array('false', '0', 'no', 'off'), true);
 
     $settings       = medbeafgallery_get_settings();
@@ -50,6 +54,11 @@ function medbeafgallery_shortcode($atts) {
     }
     $photo_backdrop = (isset($settings['photo_backdrop']) && $settings['photo_backdrop'] === 'plain') ? 'plain' : 'blur';
     $category_mode  = medbeafgallery_get_category_display_mode($atts['category_style']);
+
+    // One gallery per page: the scripts drive one gallery (fixed ids, one
+    // configuration). A later one is kept back for visitors; editors see why.
+    $spare = medbeafgallery_gallery_is_spare();
+    $previous_atts = medbeafgallery_get_current_shortcode_atts();
 
     // Expose this gallery's attributes to add-ons while it renders
     // (medbeafgallery_get_current_shortcode_atts()): set first, so the
@@ -93,8 +102,11 @@ function medbeafgallery_shortcode($atts) {
         'categoryDescendants' => medbeafgallery_category_descendants_map() ?: new stdClass(),
     );
 
-    $gallery_config = apply_filters('medbeafgallery_gallery_config', $gallery_config);
-    wp_localize_script('medbeafgallery-js', 'medbeafgalleryGalleryConfig', $gallery_config);
+    // A kept-back gallery must not replace the shown gallery's configuration.
+    if (!$spare) {
+        $gallery_config = apply_filters('medbeafgallery_gallery_config', $gallery_config);
+        wp_localize_script('medbeafgallery-js', 'medbeafgalleryGalleryConfig', $gallery_config);
+    }
 
     // Start output buffering
     ob_start();
@@ -187,7 +199,7 @@ function medbeafgallery_shortcode($atts) {
                             <?php /* Gallery items will be loaded via JavaScript */ ?>
                         </div>
                         <div id="medbeafgallery-no-results" class="medbeafgallery-no-results" style="display: none;">
-                            <p>No results found. Please try different filter criteria.</p>
+                            <p><?php esc_html_e('No results found. Please try different filter criteria.', 'medical-before-after-gallery'); ?></p>
                         </div>
                     </div>
 
@@ -204,7 +216,7 @@ function medbeafgallery_shortcode($atts) {
     <div id="medbeafgallery-modal" class="medbeafgallery-modal<?php echo $photo_backdrop === 'blur' ? ' medbeafgallery-backdrop-blur' : ''; ?>" role="dialog" aria-modal="true" aria-labelledby="medbeafgallery-case-title" aria-hidden="true" tabindex="-1">
         <div class="medbeafgallery-modal-content">
             <div class="medbeafgallery-modal-header">
-                <h2 id="medbeafgallery-case-title">Case Study Title</h2>
+                <h2 id="medbeafgallery-case-title"><?php esc_html_e('Case Study Title', 'medical-before-after-gallery'); ?></h2>
 
                 <?php /* Image Controls moved to header */ ?>
                 <div class="medbeafgallery-image-controls" role="group" aria-label="<?php esc_attr_e('Image comparison view', 'medical-before-after-gallery'); ?>">
@@ -219,7 +231,7 @@ function medbeafgallery_shortcode($atts) {
                     </button>
                 </div>
 
-                <span class="medbeafgallery-pair-info medbeafgallery-pair-description" aria-live="polite">Main View</span>
+                <span class="medbeafgallery-pair-info medbeafgallery-pair-description" aria-live="polite"><?php esc_html_e('Main View', 'medical-before-after-gallery'); ?></span>
 
                 <button type="button" class="medbeafgallery-modal-close" aria-label="<?php esc_attr_e('Close', 'medical-before-after-gallery'); ?>"><span aria-hidden="true">&times;</span></button>
             </div>
@@ -252,8 +264,8 @@ function medbeafgallery_shortcode($atts) {
 
                     <?php /* Image View Labels */ ?>
                     <div class="medbeafgallery-labels">
-                        <div class="medbeafgallery-before-label">Before</div>
-                        <div class="medbeafgallery-after-label">After</div>
+                        <div class="medbeafgallery-before-label"><?php esc_html_e('Before', 'medical-before-after-gallery'); ?></div>
+                        <div class="medbeafgallery-after-label"><?php esc_html_e('After', 'medical-before-after-gallery'); ?></div>
                     </div>
                 </div>
 
@@ -355,10 +367,72 @@ function medbeafgallery_shortcode($atts) {
     </div>
     <?php
 
-    // Return the buffered content
-    return ob_get_clean();
+    /**
+     * Filter one gallery's finished markup. The last thing that runs for a
+     * gallery, so an add-on can also undo here what it set up while the gallery
+     * was drawn (from the `shortcode_atts_medbeafgallery` filter on).
+     *
+     * @since 1.6.0
+     * @param string $html  The gallery.
+     * @param array  $atts  This gallery's shortcode attributes.
+     * @param bool   $spare True when the page keeps this gallery back because it
+     *                      already shows one.
+     */
+    $html = (string) apply_filters('medbeafgallery_gallery_output', ob_get_clean(), $atts, $spare);
+    if (!$spare) {
+        return $html;
+    }
+
+    // Kept back: the first gallery's attributes stay the current ones, and the
+    // markup waits in a template that the script uses only when the first
+    // gallery never reached the page (a plugin that rendered it and threw it away).
+    medbeafgallery_set_current_shortcode_atts($previous_atts);
+    return medbeafgallery_spare_gallery_note() . '<template class="medbeafgallery-spare-gallery">' . $html . '</template>';
 }
 add_shortcode('medbeafgallery', 'medbeafgallery_shortcode');
+
+/**
+ * Count the galleries of this page view and say whether this one comes after
+ * the first. Renders outside the page itself (wp-admin, REST, AJAX, feeds and
+ * anything printed in wp_head, such as an SEO description) do not count.
+ *
+ * @since 1.6.0
+ * @return bool True for the second gallery on a page and later ones.
+ */
+function medbeafgallery_gallery_is_spare() {
+    static $rendered = 0;
+    if (is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST) || is_feed() || doing_action('wp_head')) {
+        return false;
+    }
+    $rendered++;
+    /**
+     * Whether a page shows only its first gallery. The gallery's script drives
+     * one gallery per page; return false only if your page handles that itself.
+     *
+     * @since 1.6.0
+     * @param bool $one_per_page True by default.
+     */
+    return $rendered > 1 && apply_filters('medbeafgallery_one_gallery_per_page', true);
+}
+
+/**
+ * The note in place of a kept-back gallery: for people who can edit the page,
+ * nothing for visitors.
+ *
+ * @since 1.6.0
+ * @return string
+ */
+function medbeafgallery_spare_gallery_note() {
+    $post_id = get_the_ID();
+    if (!is_user_logged_in() || !($post_id ? current_user_can('edit_post', $post_id) : current_user_can('edit_posts'))) {
+        return '';
+    }
+    $text = __('Only one gallery can be shown on a page, so visitors do not see this second gallery.', 'medical-before-after-gallery');
+    if (shortcode_exists('mba_category_carousel') || shortcode_exists('mba_case')) {
+        $text .= ' ' . __('To show more cases here, use a category carousel or a single case instead.', 'medical-before-after-gallery');
+    }
+    return '<p class="medbeafgallery-spare-gallery-note" style="padding:12px 16px;border-left:4px solid #dba617;background:#fcf9e8;color:#1d2327;font-size:14px;line-height:1.5;">' . esc_html($text) . '</p>';
+}
 
 /**
  * Remember the attributes of the gallery shortcode that is rendering.
