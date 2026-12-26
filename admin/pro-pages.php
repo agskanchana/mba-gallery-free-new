@@ -207,7 +207,7 @@ function medbeafgallery_pro_features_page() {
             'image' => 'pro-find.webp',
             'alt'   => __('A face map: the forehead is chosen and three matching cases are shown.', 'medical-before-after-gallery'),
             'items' => array(
-                __('A large body map: choose the face, body or smile and see its cases', 'medical-before-after-gallery'),
+                __('A large body map, or a dental map for dentists: choose an area and see its cases', 'medical-before-after-gallery'),
                 __('Filters for age, gender, treatment, doctor or your own fields', 'medical-before-after-gallery'),
                 __('"Someone like you": the closest results come first', 'medical-before-after-gallery'),
                 __('Search, sorting, subcategories and links to a single case', 'medical-before-after-gallery'),
@@ -230,7 +230,7 @@ function medbeafgallery_pro_features_page() {
             'image' => 'pro-time.webp',
             'alt'   => __('A gallery with one of the ready-made designs.', 'medical-before-after-gallery'),
             'items' => array(
-                __('Setup guide, thirteen ready-made looks and a preview with your own cases', 'medical-before-after-gallery'),
+                __('Setup guide, fourteen ready-made looks and a preview with your own cases', 'medical-before-after-gallery'),
                 __('A checklist that shows what a case still needs before you publish it', 'medical-before-after-gallery'),
                 __('Line up photos you already have, and make short before-and-after videos', 'medical-before-after-gallery'),
                 __('No limit on cases and categories', 'medical-before-after-gallery'),

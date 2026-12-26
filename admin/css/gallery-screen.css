@@ -56,7 +56,7 @@
 .medbeafgallery-gs-start h3 { margin-block-start: 10px; font-size: 15px; font-weight: 600; }
 .medbeafgallery-gs-start p { color: var(--quiet); }
 
-/* The look in use, and the twelve in Pro */
+/* The look in use, and the thirteen in Pro */
 .medbeafgallery-gs-now { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px; border: 1px solid var(--blue); border-radius: 12px; background: var(--tint); box-shadow: 0 0 0 1.5px var(--blue); }
 .medbeafgallery-gs-now img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .medbeafgallery-gs-now b { font-size: 16.5px; font-weight: 600; }
@@ -66,6 +66,7 @@
 .medbeafgallery-gs-look img { display: block; width: 100%; height: auto; border-block-end: 1px solid var(--line); filter: grayscale(1); opacity: .78; }
 .medbeafgallery-gs-look > span:not(.medbeafgallery-gs-tag) { display: block; padding: 7px 8px 9px; overflow-wrap: break-word; }
 .medbeafgallery-gs-look > .medbeafgallery-gs-tag { position: absolute; top: 6px; inset-inline-end: 6px; }
+.medbeafgallery-gs-look > span > .medbeafgallery-gs-tag { margin-block-start: 4px; } /* For whom it is */
 
 /* ── Choices ── */
 .medbeafgallery-gs-ctl { position: relative; min-width: 0; margin: 0 0 18px; }

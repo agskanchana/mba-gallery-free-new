@@ -45,8 +45,9 @@ The optional [Pro add-on](https://medicalbeforeaftergallery.com/) adds:
 * **A photo app for your phone** that lines up the after photo with the before photo: it tells you to step closer, move or turn, and both photos get the same frame. It runs from your own website (https needed), keeps the photos you took when the connection drops and sends them later, accepts a before photo you already have, and does the matching on the phone; no photo goes to an AI company
 * Unlimited cases and categories, multiple photo pairs (angles) per case
 * Case filters (age, gender, procedure and your own), search, sort, filter by doctor, shareable links
-* Several galleries, each with its own name and design: start with one of thirteen ready-made looks, change what you like while you see your own cases, and put the gallery on a page with a button
+* Several galleries, each with its own name and design: start with one of fourteen ready-made looks, change what you like while you see your own cases, and put the gallery on a page with a button
 * A body map, large above the results or beside them: visitors choose the face, body or smile and see those cases
+* A dental map for dentists: teeth and roots, the inside of a tooth, all teeth, or the face and jaw. Visitors choose an area, such as crowns or implants, and see those cases
 * Someone like you: the results closest to a visitor's gender, age and concern come first
 * Clean grid, Cards, Masonry, Rows by treatment, One per row, Flip wall and Open row layouts, style presets, slider, hover and switch cards
 * Case-window styles: Full screen, Comparison desk with a linked magnifier, Case story, and a swipeable story mode on phones

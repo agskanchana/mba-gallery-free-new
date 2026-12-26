@@ -364,7 +364,7 @@ function medbeafgallery_gs_overview($stats) {
     medbeafgallery_gs_close($more, medbeafgallery_gs_pro_url('time'), __('No limit on cases and categories', 'medical-before-after-gallery'));
 }
 
-/** Thirteen looks: the free one, and pictures of the twelve in Pro. */
+/** Fourteen looks: the free one, and pictures of the thirteen in Pro. */
 function medbeafgallery_gs_part_look() {
     $looks = array(
         'map-large' => __('Large body map', 'medical-before-after-gallery'),
@@ -374,12 +374,14 @@ function medbeafgallery_gs_part_look() {
         'open'      => __('Open row', 'medical-before-after-gallery'),
         'index'     => __('Treatment list', 'medical-before-after-gallery'),
         'doctors'   => __('Our doctors', 'medical-before-after-gallery'),
+        'dental'    => __('Dental map', 'medical-before-after-gallery'),
         'clean'     => __('Clean grid', 'medical-before-after-gallery'),
         'masonry'   => __('Masonry', 'medical-before-after-gallery'),
         'pairs'     => __('Large pairs', 'medical-before-after-gallery'),
         'rows'      => __('Rows by treatment', 'medical-before-after-gallery'),
         'story'     => __('One per row', 'medical-before-after-gallery'),
     );
+    $for = array('dental' => __('For dentists', 'medical-before-after-gallery'));
     $picture = static function ($file) {
         printf('<img src="%s" alt="" width="640" height="400" loading="lazy" decoding="async">', esc_url(MEDBEAFGALLERY_URL . 'admin/images/looks/' . $file . '.webp'));
     };
@@ -395,11 +397,11 @@ function medbeafgallery_gs_part_look() {
     </div>
     <div class="medbeafgallery-gs-looks" role="radiogroup" aria-label="<?php esc_attr_e('More looks, in the Pro add-on', 'medical-before-after-gallery'); ?>">
         <?php foreach ($looks as $file => $label) : ?>
-        <span class="medbeafgallery-gs-look is-pro" role="radio" aria-checked="false" aria-disabled="true"><?php $picture($file); ?><span><?php echo esc_html($label); ?></span><?php medbeafgallery_gs_tag(); ?></span>
+        <span class="medbeafgallery-gs-look is-pro" role="radio" aria-checked="false" aria-disabled="true"><?php $picture($file); ?><span><?php echo esc_html($label); ?><?php if (isset($for[$file])) : ?> <span class="medbeafgallery-gs-tag"><?php echo esc_html($for[$file]); ?></span><?php endif; ?></span><?php medbeafgallery_gs_tag(); ?></span>
         <?php endforeach; ?>
     </div>
     <?php
-    medbeafgallery_gs_close(__('Twelve more looks: choose one, and your own cases are in it.', 'medical-before-after-gallery'), 'https://medicalbeforeaftergallery.com/demo/', __('Look', 'medical-before-after-gallery'));
+    medbeafgallery_gs_close(__('Thirteen more looks: choose one, and your own cases are in it.', 'medical-before-after-gallery'), 'https://medicalbeforeaftergallery.com/demo/', __('Look', 'medical-before-after-gallery'));
 }
 
 /** What visitors see first, and the category bar. */
