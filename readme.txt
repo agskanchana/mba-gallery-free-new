@@ -19,7 +19,7 @@ Add your cases, pick a category for each, and put `[medbeafgallery]` on any page
 
 **See it in two minutes** (the designs in the video are part of the Pro add-on):
 
-https://www.youtube.com/watch?v=LHW8qlbSHco
+https://www.youtube.com/watch?v=KVAvGvVFMf4
 
 = Free features =
 
