@@ -21,6 +21,8 @@ Add your cases, pick a category for each, and put `[medbeafgallery]` on any page
 
 https://www.youtube.com/watch?v=KVAvGvVFMf4
 
+The people in the pictures and in the video are not patients: their photos were made with AI for our demo.
+
 = Free features =
 
 * **Comparison slider** — drag to compare, or switch to before-only and after-only views
