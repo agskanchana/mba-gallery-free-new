@@ -13,7 +13,9 @@ Before and after photo galleries for clinics: comparison slider, categories, hov
 
 == Description ==
 
-Showcase real patient results with a clean, fast before-and-after case gallery. Built for cosmetic surgery, dermatology, dental, hair restoration and aesthetic clinics.
+A free before and after gallery for WordPress, made for dentists, plastic and cosmetic surgeons, dermatologists and med spas. Make a category for each procedure, for example Nose, Breast or Veneers. Visitors choose a category and compare the photos with a slider. The free version shows up to 12 cases in 4 categories.
+
+It also fits hair restoration and other aesthetic clinics.
 
 Add your cases, pick a category for each, and put `[medbeafgallery]` on any page. Visitors browse by category and open each case in a case window with a draggable before/after slider.
 
